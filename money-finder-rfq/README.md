@@ -4,8 +4,8 @@ The scheduled collector reads only enabled public feeds whose
 `mf_rfq_source_registry.terms_status` is `approved`.
 
 - NetROQ: public Atom feed with conditional requests.
-- OROBO: documented incremental JSON changes API, RFQs only, starting from
-  the platform launch date and continuing with the returned `next_since` cursor.
+- OROBO: documented public RSS feed for new RFQs; HTTP validators prevent
+  redundant downloads when the feed has not changed.
 - Both sources are limited to public RFQ identifiers, titles, canonical
   same-host URLs and publication dates. No buyer contact details are retained.
 - Imported records receive a qualification row and a human-review route.
@@ -21,7 +21,7 @@ The scheduled collector reads only enabled public feeds whose
    automated collection for internal commercial review.
 2. Add the HTTPS endpoint and exact host to `mf_rfq_source_registry`.
 3. Keep the source disabled and in `review` until access terms are confirmed.
-4. The collector supports Atom/RSS feeds and the OROBO incremental JSON API.
+4. The collector supports Atom/RSS feeds and OROBO's incremental JSON API.
    Other JSON formats need a reviewed adapter before activation.
 
 No public-sector tender sources are enabled. Supplier outreach remains a

@@ -1,6 +1,6 @@
 """Read-only collector for terms-approved public RFQ feeds.
 
-NetROQ uses Atom. OROBO uses its documented incremental JSON changes API.
+NetROQ uses Atom. OROBO uses its documented public RFQ RSS feed.
 All imports start in a human review route; the collector never submits offers
 or stores buyer contact details.
 """
@@ -285,6 +285,8 @@ def source_request_url(source, feed_url, state):
     if source != "orobo":
         return feed_url
     parsed = urllib.parse.urlparse(feed_url)
+    if not parsed.path.endswith("/api/v1/changes.json"):
+        return feed_url
     params = urllib.parse.parse_qs(parsed.query)
     params["kinds"] = ["rfq"]
     params["since"] = [state.get("cursor") or OROBO_INITIAL_SINCE]
@@ -300,7 +302,7 @@ class SourceRateLimited(RuntimeError):
 def fetch_feed(source, feed_url, feed_host, state):
     request_url = source_request_url(source, feed_url, state)
     headers = {
-        "Accept": "application/json" if source == "orobo" else
+        "Accept": "application/json" if urllib.parse.urlparse(request_url).path.endswith("/api/v1/changes.json") else
                   "application/atom+xml, application/rss+xml, application/xml, text/xml",
         "User-Agent": USER_AGENT,
     }
@@ -435,7 +437,7 @@ def process_source(source_row):
         print(source + ": unchanged (HTTP 304); no RFQ records written.")
         return
 
-    if source == "orobo":
+    if urllib.parse.urlparse(feed_url).path.endswith("/api/v1/changes.json"):
         records, cursor = parse_orobo_changes(payload, feed_host)
     else:
         records, cursor = parse_atom_rss(payload, source, feed_host)
