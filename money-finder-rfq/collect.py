@@ -329,7 +329,7 @@ def fetch_feed(source, feed_url, feed_host, state):
         raise
 
 
-def upsert_rows(table, rows, conflict, *, resolution="merge-duplicates"):
+def upsert_rows(table, rows, conflict, *, resolution="resolution=merge-duplicates"):
     if not rows:
         return
     query = urllib.parse.urlencode({"on_conflict": conflict})
