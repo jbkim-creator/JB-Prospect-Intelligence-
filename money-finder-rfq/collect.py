@@ -133,9 +133,12 @@ def canonical_public_url(value, expected_host):
     return urllib.parse.urlunparse(("https", host, parsed.path or "/", "", "", ""))
 
 
-def make_record(source, external_id, title, link, published, deadline, country, host):
+def make_record(source, external_id, title, link, published, deadline, country, host, quantity=None):
     external_id = str(external_id or "").strip()
     title = html.unescape(str(title or "")).strip()
+    quantity = str(quantity).strip() if isinstance(quantity, (str, int, float)) and not isinstance(quantity, bool) else ""
+    if not re.search(r"[1-9]", quantity) or len(quantity) > 100:
+        quantity = ""
     source_url = canonical_public_url(link, host)
     if not external_id or not title or not source_url:
         return None
@@ -153,6 +156,7 @@ def make_record(source, external_id, title, link, published, deadline, country, 
             "source": source,
             "external_id": external_id,
             "title": title,
+            "feed_quantity": quantity or None,
             "source_url": source_url,
             "published_at": str(published).strip() if published else None,
             "last_seen_at": datetime.now(timezone.utc).isoformat(),
@@ -225,6 +229,7 @@ def parse_atom_rss(data, source, feed_host):
             deadline=child_text(entry, {"deadline", "closing_date", "closingdate", "expires"}),
             country=country_value(child_text(entry, {"country", "delivery_country", "destination_country"})),
             host=feed_host,
+            quantity=child_text(entry, {"quantity", "qty", "requested_quantity"}),
         )
         if record:
             records.append(record)
@@ -257,6 +262,7 @@ def parse_orobo_changes(data, feed_host):
                 item.get("country") or item.get("delivery_country") or item.get("destination_country")
             ),
             host=feed_host,
+            quantity=item.get("quantity") or item.get("qty") or item.get("requested_quantity"),
         )
         if record:
             records.append(record)
@@ -350,6 +356,8 @@ def upsert_rows(table, rows, conflict, *, resolution="resolution=merge-duplicate
 def ensure_review_rows(records):
     if not records:
         return
+    # A feed can repeat an entry within one poll. Postgres expects unique conflict keys.
+    records = list({(row["item"]["source"], row["item"]["external_id"]): row for row in records}.values())
     upsert_rows(
         "mf_rfq_items",
         [record["item"] for record in records],
