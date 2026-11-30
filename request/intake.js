@@ -48,6 +48,34 @@ let lastPayload = "";
 let requestKey = "";
 let errorCode = "";
 let pending = false;
+const emailFallback = document.createElement("a");
+error.after(emailFallback);
+emailFallback.hidden = true;
+
+function updateEmailFallback() {
+  emailFallback.hidden = !["unavailable", "limited"].includes(errorCode) || !form.elements.consent.checked || pending;
+  if (emailFallback.hidden) {
+    emailFallback.removeAttribute("href");
+    return;
+  }
+  const mode = modes[form.elements.kind.value];
+  const fields = [
+    [translate(["Company", "회사명"]), "company"],
+    [translate(["Contact", "담당자"]), "contact"],
+    [translate(["Business email", "업무용 이메일"]), "email"],
+    [translate(mode.item), "item"], [translate(["Quantity", "수량"]), "quantity"],
+    [translate(mode.location), "location"], [translate(mode.date), "neededBy"],
+    [translate(mode.condition), "condition"], [translate(["Notes", "추가 조건"]), "notes"],
+  ];
+  const body = fields.map(([label, key]) => label + ": " + form.elements[key].value).join("\r\n");
+  const subject = "JBRO / " + form.elements.kind.value;
+  emailFallback.href = "mailto:jbkim@jbrocap.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  emailFallback.textContent = translate(["Open this enquiry in my email app", "입력한 내용으로 이메일 작성"]);
+}
+form.addEventListener("input", updateEmailFallback);
+emailFallback.addEventListener("click", event => {
+  if (!form.reportValidity()) event.preventDefault();
+});
 
 function translate(copy) {
   return copy[language === "ko" ? 1 : 0];
@@ -65,6 +93,7 @@ function updateForm() {
   form.elements.authorized.required = isSale;
   submit.disabled = pending;
   submit.textContent = pending ? translate(["Submitting…", "접수 중…"]) : translate(["Submit enquiry", "의뢰 접수"]);
+  updateEmailFallback();
   error.hidden = !errorCode;
   error.textContent = errorCode ? translate(errors[errorCode]) : "";
 }
