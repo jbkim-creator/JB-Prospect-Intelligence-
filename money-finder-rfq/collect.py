@@ -293,6 +293,10 @@ def source_request_url(source, feed_url, state):
     )
 
 
+class SourceRateLimited(RuntimeError):
+    status_code = 429
+
+
 def fetch_feed(source, feed_url, feed_host, state):
     request_url = source_request_url(source, feed_url, state)
     headers = {
@@ -323,7 +327,7 @@ def fetch_feed(source, feed_url, feed_host, state):
             return 304, b"", state.get("etag"), state.get("last_modified")
         if error.code == 429:
             retry_after = error.headers.get("Retry-After", "unspecified")
-            raise RuntimeError(
+            raise SourceRateLimited(
                 "Source rate limited this poll; Retry-After=" + retry_after
             ) from error
         raise
@@ -384,7 +388,10 @@ def save_state(source, previous, etag, last_modified, status, count, cursor=None
 
 def save_failure(source, error):
     previous = load_feed_state(source)
-    status = error.code if isinstance(error, urllib.error.HTTPError) else None
+    status = (
+        error.code if isinstance(error, urllib.error.HTTPError)
+        else getattr(error, "status_code", None)
+    )
     row = {
         "source": source,
         "etag": previous.get("etag"),
