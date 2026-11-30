@@ -146,6 +146,21 @@ def parse_feed(data, source, feed_host):
     return list(rows.values())
 
 
+class SameHostRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, expected_host):
+        super().__init__()
+        self.expected_host = expected_host
+
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        destination = urllib.parse.urlparse(new_url)
+        host = (destination.hostname or "").lower().rstrip(".")
+        if destination.scheme.lower() != "https" or host != self.expected_host:
+            raise RuntimeError("Feed redirected outside its approved HTTPS host")
+        return super().redirect_request(
+            request, response, code, message, headers, new_url
+        )
+
+
 def fetch_feed(feed_url, feed_host, state):
     headers = {
         "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml",
@@ -158,7 +173,8 @@ def fetch_feed(feed_url, feed_host, state):
 
     request = urllib.request.Request(feed_url, headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        opener = urllib.request.build_opener(SameHostRedirectHandler(feed_host))
+        with opener.open(request, timeout=30) as response:
             payload = response.read(MAX_FEED_BYTES + 1)
             if len(payload) > MAX_FEED_BYTES:
                 raise RuntimeError("Feed exceeded the 5 MB safety limit")
