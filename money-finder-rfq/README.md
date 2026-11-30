@@ -1,23 +1,28 @@
 # JBRO RFQ collector
 
-The scheduled collector reads only public Atom/RSS feeds recorded in
-`mf_rfq_source_registry` with both `enabled = true` and
-`terms_status = 'approved'`. It stores public record IDs, titles,
-same-host canonical links, and publication dates in Supabase. It never
-submits offers, downloads attachments, or stores buyer contact details.
+The scheduled collector reads only enabled public feeds whose
+`mf_rfq_source_registry.terms_status` is `approved`.
+
+- NetROQ: public Atom feed with conditional requests.
+- OROBO: documented incremental JSON changes API, RFQs only, starting from
+  the platform launch date and continuing with the returned `next_since` cursor.
+- Both sources are limited to public RFQ identifiers, titles, canonical
+  same-host URLs and publication dates. No buyer contact details are retained.
+- Imported records receive a qualification row and a human-review route.
+  Expired records are excluded; records without deadline or destination stay
+  lower-priority review items. Existing human decisions are not overwritten.
+- Each source records its last success, last error, failure streak and poll
+  count. A failed source fails the workflow and leaves its cursor unchanged.
+- No offers or supplier messages are sent by the collector.
 
 ## Add a source
 
-1. Confirm the feed is publicly accessible and its terms permit read-only
+1. Confirm that a publicly documented feed/API and its terms allow read-only
    automated collection for internal commercial review.
-2. Create a source registry row with a stable lowercase ID, HTTPS feed URL,
-   exact feed hostname, the terms URL, and a concise access basis.
-3. Keep `enabled = false` and `terms_status = 'review'` until the review is
-   complete. Enable only after the terms allow this use.
-4. The collector accepts Atom and RSS 2.0. Feed links must use HTTPS and the
-   registered host; query strings and fragments are removed from record URLs.
-5. Public records enter the review route. Supplier outreach and offers are
-   always a separate, human-approved action.
+2. Add the HTTPS endpoint and exact host to `mf_rfq_source_registry`.
+3. Keep the source disabled and in `review` until access terms are confirmed.
+4. The collector supports Atom/RSS feeds and the OROBO incremental JSON API.
+   Other JSON formats need a reviewed adapter before activation.
 
-The only source pre-registered in this migration is NetROQ. Other sites must
-not be scraped or added until their feed access and terms are verified.
+No public-sector tender sources are enabled. Supplier outreach remains a
+separate, human-approved action.
