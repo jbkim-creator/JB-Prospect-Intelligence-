@@ -1,0 +1,2 @@
+export const apiUrl = "https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake";
+export const publishableKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g";

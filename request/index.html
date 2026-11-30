@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send an industrial sourcing RFQ or asset sale enquiry to Jbro Capital Ltd.">
+  <title>Industrial Deal Enquiries | JBRO Capital</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="intake.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brand-row">
+      <a class="brand" href="../">JBRO CAPITAL</a>
+      <div class="languages" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="ko" aria-pressed="false" lang="ko">한국어</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1 data-ko="산업 조달·매각 의뢰">Industrial deal enquiries</h1>
+    <p class="intro" data-ko="필요한 산업 부품이나 판매할 설비를 알려주세요. 검토 후 진행 가능 범위와 조건을 업무용 이메일로 안내합니다.">Tell us what you need to source or sell. We’ll review your request and reply to your business email with scope and terms.</p>
+    <noscript>Online intake requires JavaScript. Send your enquiry to <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a>.</noscript>
+    <form id="intake" method="post" hidden>
+      <fieldset class="request-types">
+        <legend data-ko="의뢰 유형">Request type</legend>
+        <label><input type="radio" name="kind" value="rfq" checked><span data-ko="긴급 구매 RFQ">Urgent sourcing RFQ</span></label>
+        <label><input type="radio" name="kind" value="asset-sale"><span data-ko="산업자산·재고 매각">Asset or surplus sale</span></label>
+        <label><input type="radio" name="kind" value="paid-sourcing"><span data-ko="단일 품번 유료 조사">Paid single-part sourcing</span></label>
+      </fieldset>
+      <p class="terms" id="terms" aria-live="polite"></p>
+      <div class="fields">
+        <label><span data-ko="회사명">Company</span><input name="company" autocomplete="organization" maxlength="120" required></label>
+        <label><span data-ko="담당자 이름">Contact name</span><input name="contact" autocomplete="name" maxlength="100" required></label>
+        <label class="wide"><span data-ko="업무용 이메일">Business email</span><input name="email" autocomplete="email" type="email" maxlength="200" required></label>
+        <label><span id="item-label"></span><input name="item" maxlength="180" required></label>
+        <label><span data-ko="수량">Quantity</span><input name="quantity" maxlength="40" required></label>
+        <label><span id="location-label"></span><input name="location" maxlength="100" required></label>
+        <label><span id="date-label"></span><input name="neededBy" type="date" required></label>
+        <label class="wide"><span id="condition-label"></span><input name="condition" maxlength="100" required></label>
+        <label class="wide"><span data-ko="추가 조건 (선택)">Additional terms (optional)</span><textarea name="notes" rows="3" maxlength="500"></textarea></label>
+      </div>
+      <label class="check" id="authority" hidden><input type="checkbox" name="authorized" disabled><span data-ko="자산 소유자이거나 소유자로부터 매각 협의 권한을 위임받았습니다.">I own the assets or have the owner’s authority to discuss their sale.</span></label>
+      <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="privacy" data-ko="구매자·판매자 신원, 비공개 도면이나 기밀 자료는 적지 마세요. 접수 내용은 JBRO 내부에서 검토하며 거래 상대방에게 공유하기 전에 동의를 구합니다.">Please omit counterparty identities, confidential drawings and sensitive records. JBRO reviews requests internally and asks for permission before sharing them with a counterparty.</p>
+      <p class="privacy" data-ko="Jbro Capital Ltd.는 의뢰 검토와 회신을 위해 회사명, 담당자 이름, 업무용 이메일과 의뢰 내용을 수집하고 접수일로부터 12개월간 보관합니다. 동의를 거부할 수 있으며, 동의하지 않으면 온라인 접수가 제한됩니다.">Jbro Capital Ltd. collects your company, name, business email and enquiry details to review and reply, and keeps these details for 12 months after receipt. You may decline consent. Consent is required to submit online.</p>
+      <label class="check"><input type="checkbox" name="consent" required><span data-ko="위 개인정보 수집 및 이용에 동의합니다.">I consent to the collection and use described above.</span></label>
+      <button type="submit" id="submit">Submit enquiry</button>
+      <p id="error" role="alert" hidden></p>
+    </form>
+    <section id="confirmation" class="confirmation" tabindex="-1" hidden>
+      <h2 data-ko="접수했습니다">Enquiry received</h2>
+      <p data-ko="회신 전까지 이 접수번호를 보관해 주세요.">Keep this reference until we reply.</p>
+      <output id="receipt"></output>
+      <button type="button" id="new-request" data-ko="새 의뢰 작성">Start another enquiry</button>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Jbro Capital Ltd. · South Korea</span>
+    <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a>
+  </footer>
+</body>
+</html>
