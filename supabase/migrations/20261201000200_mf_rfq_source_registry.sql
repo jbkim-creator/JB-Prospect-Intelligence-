@@ -27,7 +27,7 @@ insert into public.mf_rfq_source_registry
   (source, feed_url, feed_host, terms_url, terms_status, enabled, access_basis)
 values
   ('netroq', 'https://netroq.com/feed/rfq.xml', 'netroq.com',
-   'https://netroq.com/', 'approved', true,
+   null, 'approved', true,
    'Public Atom feed; read-only polling with conditional requests; no offers or buyer PII.')
 on conflict (source) do update
 set feed_url = excluded.feed_url,
