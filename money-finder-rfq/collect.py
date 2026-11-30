@@ -261,9 +261,9 @@ def parse_orobo_changes(data, feed_host):
         if record:
             records.append(record)
     cursor = payload.get("next_since")
-    if cursor is not None and not isinstance(cursor, str):
-        raise RuntimeError("OROBO next_since cursor was not a string")
-    return records, cursor
+    if not isinstance(cursor, str) or not cursor.strip():
+        raise RuntimeError("OROBO changes response did not provide next_since")
+    return records, cursor.strip()
 
 
 class SameHostRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -329,7 +329,7 @@ def fetch_feed(source, feed_url, feed_host, state):
         raise
 
 
-def upsert_rows(table, rows, conflict):
+def upsert_rows(table, rows, conflict, *, resolution="merge-duplicates"):
     if not rows:
         return
     query = urllib.parse.urlencode({"on_conflict": conflict})
@@ -337,7 +337,7 @@ def upsert_rows(table, rows, conflict):
         "POST",
         table + "?" + query,
         rows,
-        prefer="resolution=merge-duplicates,return=minimal",
+        prefer=resolution + ",return=minimal",
     )
 
 
@@ -354,11 +354,13 @@ def ensure_review_rows(records):
         "mf_rfq_qualification",
         [record["qualification"] for record in records],
         "source,external_id",
+        resolution="resolution=ignore-duplicates",
     )
     upsert_rows(
         "mf_rfq_routes",
         [record["route"] for record in records],
         "source,external_id",
+        resolution="resolution=ignore-duplicates",
     )
 
 
