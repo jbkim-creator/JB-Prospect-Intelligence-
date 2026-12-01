@@ -1,6 +1,8 @@
 name: Network migration staging tests
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [feature/jbro-global-network-portal]
   push:
     branches: [migration/supabase-only]
     paths:
