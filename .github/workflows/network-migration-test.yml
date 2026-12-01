@@ -1,0 +1,20 @@
+name: Network migration staging tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [migration/supabase-only]
+    paths:
+      - 'jbro-network-api/migration/**'
+      - '.github/workflows/network-migration-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno test jbro-network-api/migration/router_test.ts
