@@ -1,17 +1,18 @@
 # JBRO Supabase-only cutover
 
-Runtime target: GitHub Pages plus the existing Supabase Edge Function
-`jbro-network-staging`. Pull request #15 is a staging release candidate.
-Do not switch the production frontend before the cutover checks pass.
+Production uses GitHub Pages and the Supabase Edge Function
+`jbro-network-staging`. The existing function and private schema names were
+retained. Pull request #15 tracks the backend migration.
 
-## Staging database
+## Database
 
 The source was read directly from the existing Neon database `jbro_os`.
 The 23 source tables were reconciled in `jbro_network_staging`. The four
 populated tables had 8 closing-desk cases, 5 pilot candidates, 11 matching
 lines and 2 TradeQuest missions. The other 19 tables were empty at snapshot
 time. The import compared complete rows before committing and carried forward
-the identity sequences. Reconcile again at cutover to catch later source writes.
+the identity sequences. A second row-by-row reconciliation passed just before
+cutover.
 
 The Edge Function must use `jbro_network_staging_login`, which inherits the
 private API role. The adapter rejects any other database identity. The schema
@@ -37,21 +38,16 @@ Partner credentials are stored as hashes and are replaced on renewal. Intake
 has a database-backed rate limit and requires consent. RFQ submission requires
 explicit confirmation that it contains no confidential information.
 
-## Verification and release
+## Production release
 
-1. Run the Deno workflow. It checks request contracts and exercises the router
-   against PostgreSQL in PGlite with the restricted role. It includes tenant
-   isolation, credential rotation, revocation, RFQ review, closing-desk fee
-   evidence and matching.
-2. After adding Secrets, verify HTTPS readiness and repeat the application,
-   approval, issuance, RFQ, review and revocation flow over the deployed
-   staging endpoint. Use synthetic records and remove them from staging after
-   verification.
-3. This branch ports the server's core partner and admin endpoints, FIRST10K and
-   GMV reports, Closing Desk, matching, Sales Queue and TradeQuest. Port and verify the
-   rewards, promotion, contract, Deal Room and execution endpoints
-   before switching the existing admin and partner consoles.
-4. Verify database coverage, authorization, document integrity, commission
-   evidence rules, frontend form behavior and rollback. Compare the Neon source
-   with Supabase one final time, then update the GitHub Pages bindings and verify
-   the public page and authenticated journeys.
+- Backend: `e29e53c76c19bd02e2ca5914add55b9b3070d2b6`, Edge Function v5.
+- Pages: `27710631c488e5c481a372749e0ec286bd06eb0f` on `gh-pages`.
+- Production Pages links the partner application, partner console and admin
+  console to Supabase. The existing web and email inquiry flows remain available.
+- The restricted role was tested against the hosted database. The core,
+  TradeQuest and transaction checks covered access isolation, receipt-based
+  settlements, document hashes, sale assents, signed contract exports and
+  evidence-verified execution. Public Pages intake was verified in a browser.
+- Keep the old source available for reconciliation. If rollback is needed,
+  revert the Pages release with a forward commit and preserve all post-cutover
+  Supabase records before changing intake routing.
