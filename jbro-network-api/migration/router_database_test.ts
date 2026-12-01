@@ -1,3 +1,4 @@
+import { runTransactionFlow } from "./transaction_test_flow.ts";
 import { PGlite } from "npm:@electric-sql/pglite@0.3.15";
 import { router } from "./router.ts";
 import type { Database } from "./repository.ts";
@@ -44,6 +45,11 @@ Deno.test("partner approval, RFQ isolation, credential rotation and DB writes", 
     await pg.exec(
       await Deno.readTextFile(
         new URL("./staging_tradequest_grants.sql", import.meta.url),
+      ),
+    );
+    await pg.exec(
+      await Deno.readTextFile(
+        new URL("./staging_transactions_grants.sql", import.meta.url),
       ),
     );
     const db: Database = {
@@ -274,6 +280,7 @@ Deno.test("partner approval, RFQ isolation, credential rotation and DB writes", 
         .total_in_scope,
       0,
     );
+    await runTransactionFlow(call, admin, "syntheticqa");
   } finally {
     await pg.close();
   }

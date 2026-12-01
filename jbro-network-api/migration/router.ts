@@ -2,6 +2,12 @@
 import { handler } from "./intake_handler.ts";
 import { type Database, repository } from "./repository.ts";
 import { accessManager, authorizedAdmin, tokenHash } from "./access.ts";
+import { contracts } from "./contracts.ts";
+import { dealrooms } from "./dealrooms.ts";
+import { execution } from "./execution.ts";
+import { promotions } from "./promotions.ts";
+import { rewards } from "./rewards.ts";
+import { RouteError } from "./transaction_routes.ts";
 import { tradequest } from "./tradequest.ts";
 import { operations } from "./operations.ts";
 import { first10kFunnel, gmvKpis } from "./reports.ts";
@@ -80,6 +86,27 @@ export function router(
       const token = req.headers.get("Authorization")?.match(
         /^Bearer ([A-Za-z0-9_-]{40,200})$/,
       )?.[1];
+      const action = {
+        request: req,
+        secret,
+        method: req.method,
+        path,
+        payload,
+        credential: token,
+        reply,
+      };
+      for (
+        const transactionRoute of [
+          rewards,
+          contracts,
+          dealrooms,
+          execution,
+          promotions,
+        ]
+      ) {
+        const result = await transactionRoute(db, action);
+        if (result) return result;
+      }
       if (
         path.startsWith("/api/admin/tradequest/") ||
         path.startsWith("/api/partner/tradequest")
@@ -180,6 +207,7 @@ export function router(
       }
       return reply({ error: "not_found" }, 404);
     } catch (e) {
+      if (e instanceof RouteError) return reply({ error: e.message }, e.status);
       const code = e instanceof Error ? e.message : "";
       const statuses: Record<string, number> = {
         unauthorized: 401,
