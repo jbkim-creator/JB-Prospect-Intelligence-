@@ -48,8 +48,8 @@ explicit confirmation that it contains no confidential information.
    staging endpoint. Use synthetic records and remove them from staging after
    verification.
 3. This branch ports the server's core partner and admin endpoints, FIRST10K and
-   GMV reports, Closing Desk, matching and Sales Queue. Port and verify the
-   TradeQuest, rewards, promotion, contract, Deal Room and execution endpoints
+   GMV reports, Closing Desk, matching, Sales Queue and TradeQuest. Port and verify the
+   rewards, promotion, contract, Deal Room and execution endpoints
    before switching the existing admin and partner consoles.
 4. Verify database coverage, authorization, document integrity, commission
    evidence rules, frontend form behavior and rollback. Compare the Neon source

@@ -2,6 +2,7 @@
 import { handler } from "./intake_handler.ts";
 import { type Database, repository } from "./repository.ts";
 import { accessManager, authorizedAdmin, tokenHash } from "./access.ts";
+import { tradequest } from "./tradequest.ts";
 import { operations } from "./operations.ts";
 import { first10kFunnel, gmvKpis } from "./reports.ts";
 
@@ -79,6 +80,20 @@ export function router(
       const token = req.headers.get("Authorization")?.match(
         /^Bearer ([A-Za-z0-9_-]{40,200})$/,
       )?.[1];
+      if (
+        path.startsWith("/api/admin/tradequest/") ||
+        path.startsWith("/api/partner/tradequest")
+      ) {
+        const result = await tradequest(
+          db,
+          path,
+          req.method,
+          payload,
+          reply,
+          token,
+        );
+        if (result) return result;
+      }
       if (req.method === "GET") {
         if (path === "/api/admin/first10k-funnel") {
           return reply(await first10kFunnel(db));

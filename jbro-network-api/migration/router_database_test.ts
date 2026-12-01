@@ -41,6 +41,11 @@ Deno.test("partner approval, RFQ isolation, credential rotation and DB writes", 
         new URL("./staging_operations_grants.sql", import.meta.url),
       ),
     );
+    await pg.exec(
+      await Deno.readTextFile(
+        new URL("./staging_tradequest_grants.sql", import.meta.url),
+      ),
+    );
     const db: Database = {
       transaction: (fn) =>
         pg.transaction(async (tx) => {
@@ -145,6 +150,43 @@ Deno.test("partner approval, RFQ isolation, credential rotation and DB writes", 
         .opportunities[0].status,
       "qualified",
     );
+    const mission = await call(
+      "/api/admin/tradequest/missions",
+      "POST",
+      201,
+      admin,
+      {
+        title: "Synthetic mission",
+        description: "A synthetic mission for the staged TradeQuest workflow.",
+        category: "industrial",
+        reward_xp: 40,
+      },
+    );
+    const missionPath = "/api/admin/tradequest/missions/" + mission.mission_id;
+    equal(
+      (await call("/api/partner/tradequest", "GET", 200, first)).missions
+        .length,
+      0,
+    );
+    await call(missionPath, "PATCH", 200, admin, { state: "open" });
+    const missionClaim = "/api/partner/tradequest/" + mission.mission_id +
+      "/claim";
+    const answer = {
+      contribution: "This contribution contains only synthetic test data.",
+      nonconfidential: true,
+    };
+    const claim = await call(missionClaim, "POST", 201, first, answer);
+    await call(missionClaim, "POST", 409, first, answer);
+    equal(
+      (await call("/api/partner/tradequest", "GET", 200, second)).missions[0]
+        .my_claim_state,
+      null,
+    );
+    const review = "/api/admin/tradequest/claims/" + claim.claim_id;
+    await call(review, "PATCH", 200, admin, { state: "verified" });
+    await call(review, "PATCH", 409, admin, { state: "verified" });
+    equal((await call("/api/partner/tradequest", "GET", 200, first)).xp, 40);
+    equal((await call("/api/partner/tradequest", "GET", 200, second)).xp, 0);
     const replaced = await call(
       "/api/admin/applications/1/issue-access",
       "POST",

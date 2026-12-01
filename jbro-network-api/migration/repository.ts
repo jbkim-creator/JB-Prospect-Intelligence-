@@ -23,6 +23,16 @@ const categories = new Set([
   "project_opportunity",
   "service_capability",
 ]);
+export const partner = (tx: Tx, hash: string, lock = false) =>
+  tx.query(
+    `select a.id,a.organization,a.email,a.role,a.status from jbro_network_staging.partner_applications a
+   join jbro_network_staging.partner_access p on p.application_id=a.id
+   where p.token_sha256=$1 and p.revoked_at is null and a.status='approved'${
+      lock ? " for update of a,p" : ""
+    }`,
+    [hash],
+  );
+
 export function repository(db: Database) {
   const event = (tx: Tx, type: string, id: string, action: string) =>
     tx.query(
@@ -31,15 +41,6 @@ export function repository(db: Database) {
     );
   const opportunityFields =
     "id,category,title,summary,country,status,created_at";
-  const partner = (tx: Tx, hash: string, lock = false) =>
-    tx.query(
-      `select a.id,a.organization,a.email,a.role,a.status from jbro_network_staging.partner_applications a
-   join jbro_network_staging.partner_access p on p.application_id=a.id
-   where p.token_sha256=$1 and p.revoked_at is null and a.status='approved'${
-        lock ? " for update of a,p" : ""
-      }`,
-      [hash],
-    );
   return {
     applications: () =>
       db.transaction((tx) =>
