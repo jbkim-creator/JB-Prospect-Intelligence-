@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>Partner application | JBRO</title>
+  <link rel="stylesheet" href="../request/style.css">
+  <script src="./api-config.js" defer></script>
+  <script src="./apply.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap brand-row"><a class="brand" href="../">JBRO Capital</a></div></header>
+<main class="wrap">
+  <h1>Partner application <span lang="ko">파트너 참여 신청</span></h1>
+  <p class="intro">JBRO reviews each application before granting access. Provide only the information needed for review. Do not include confidential names, prices, or documents.</p>
+  <p class="intro" lang="ko">JBRO가 신청을 검토한 뒤 접속 권한을 부여합니다. 검토에 필요한 정보만 입력하고 비공개 업체명, 가격, 문서는 포함하지 마세요.</p>
+  <noscript>JavaScript is required for online applications. Contact <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a>.</noscript>
+  <form id="application" method="post" hidden>
+    <div class="fields">
+      <label>Organization · 회사명<input name="organization" required maxlength="120" autocomplete="organization"></label>
+      <label>Business email · 업무용 이메일<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+      <label>Country or region · 국가 또는 지역<input name="country" maxlength="80" autocomplete="country-name"></label>
+      <label>Partner role · 참여 유형
+        <select name="role" required>
+          <option value="">Choose a role · 유형 선택</option>
+          <option value="Buyer">Buyer · 구매자</option>
+          <option value="Supplier">Supplier · 공급사</option>
+          <option value="Opportunity contributor">Opportunity contributor · 기회 발굴</option>
+          <option value="Execution partner">Execution partner · 거래 실행</option>
+          <option value="Regional partner">Regional partner · 지역 파트너</option>
+          <option value="Service partner">Service partner · 서비스 파트너</option>
+        </select>
+      </label>
+      <label class="wide">Non-confidential summary · 비기밀 신청 내용<textarea name="summary" required minlength="10" maxlength="650" rows="5"></textarea></label>
+    </div>
+    <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="privacy">JBRO stores the details above in Supabase to review your application and reply. For access, correction, or deletion requests, contact <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a>.</p>
+    <p class="privacy" lang="ko">JBRO는 신청 검토와 회신을 위해 입력 정보를 Supabase에 저장합니다. 열람·정정·삭제 요청은 위 이메일로 보내주세요.</p>
+    <label class="check"><input name="consent" type="checkbox" required> I agree to this use of my information. · 위 목적의 정보 처리에 동의합니다.</label>
+    <button type="submit" id="submit">Submit application · 신청 제출</button>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <section id="confirmation" class="confirmation" aria-live="polite" hidden>
+    <h2>Application received · 신청 접수 완료</h2>
+    <p id="receipt"></p>
+    <a href="../">Return to JBRO · 홈으로 돌아가기</a>
+  </section>
+</main>
+<footer class="wrap"><a href="./partner.html">Partner sign-in · 파트너 로그인</a><a href="mailto:jbkim@jbrocap.com">Contact JBRO</a></footer>
+</body>
+</html>

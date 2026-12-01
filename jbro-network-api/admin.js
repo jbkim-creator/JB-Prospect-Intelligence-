@@ -6,7 +6,7 @@ const login=$('login'), dashboard=$('dashboard'), loginMessage=$('login-message'
 const statusOptions=['pending','reviewing','approved','rejected'];
 function showLogin(message=''){ token=null;applications=[];clearClosing();clearMatching();clearSalesQueue();$('token').value='';$('issued-key').value='';$('issued-key-panel').hidden=true;dashboard.hidden=true;login.hidden=false;loginMessage.textContent=message; }
 async function api(path,opts={}){
- const res=await fetch(path,{...opts,headers:{...(opts.headers||{}),'Authorization':'Bearer '+token},cache:'no-store',credentials:'omit'});
+ const res=await fetch(window.JBRO_NETWORK_API + path,{...opts,headers:{...(opts.headers||{}),'Authorization':'Bearer '+token},cache:'no-store',credentials:'omit'});
  let data={};try{data=await res.json()}catch(e){}
  if(res.status===401){showLogin('Access denied or session expired.');throw new Error('Not authorized')}
  if(!res.ok) throw new Error(data.error||'Request failed');
