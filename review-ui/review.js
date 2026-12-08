@@ -5,20 +5,63 @@ const apiKey = "sb_publishable_h8gqnHGUb4nSCEXA6xZkxg_uNFzDw4Y";
 let session;
 let review;
 let busy = false;
+let candidates = [];
+let pageToken = null;
+let expiryTimer;
+const expiredNotice = "검토 요청이 만료되었습니다. 재검토가 필요합니다.";
 
 function controls() {
   for (const field of el("form").elements) field.disabled = busy;
+  el("candidate").disabled = busy || candidates.length === 0;
   el("signOut").disabled = busy;
   el("confirm").disabled = busy;
   el("approve").disabled = busy || !review || !el("confirm").checked;
 }
 
 function reset() {
+  clearTimeout(expiryTimer);
   review = undefined;
   el("review").hidden = true;
   el("confirm").checked = false;
   controls();
 }
+
+function expire() {
+  reset();
+  el("status").textContent = expiredNotice;
+}
+
+async function loadCandidates(nextPage = false) {
+  if (busy || !session) return;
+  busy = true;
+  controls();
+  el("candidateStatus").textContent = "Gmail 검토 후보를 찾고 있습니다.";
+  try {
+    const data = await request({ action: "list_review_candidates", page_token: nextPage ? pageToken : null });
+    if (data.decision !== "review_candidates") throw new Error("후보 응답을 확인할 수 없습니다.");
+    candidates = data.candidates;
+    pageToken = data.next_page_token;
+    el("more").hidden = !pageToken;
+    el("candidate").replaceChildren(new Option("초안 선택", ""));
+    candidates.forEach((candidate, index) => {
+      el("candidate").add(new Option(candidate.subject + " · " + candidate.recipient, String(index)));
+    });
+    el("candidateStatus").textContent = candidates.length ? "검토할 초안을 선택하세요." : "이 페이지에 검토 후보가 없습니다.";
+  } catch {
+    el("candidateStatus").textContent = "후보를 불러올 수 없습니다. 다시 시도하거나 ID를 직접 입력하세요.";
+  } finally {
+    busy = false;
+    controls();
+  }
+}
+
+el("find").addEventListener("click", () => loadCandidates());
+el("more").addEventListener("click", () => loadCandidates(true));
+el("candidate").addEventListener("change", () => {
+  const candidate = candidates[el("candidate").value];
+  el("draft").value = candidate?.draft_id ?? "";
+  el("source").value = candidate?.source_message_id ?? "";
+});
 
 async function request(body) {
   const response = await fetch(endpoint, {
@@ -53,6 +96,7 @@ el("login").addEventListener("submit", async event => {
     el("login").hidden = true;
     el("form").hidden = false;
     el("signOut").hidden = false;
+    void loadCandidates();
   } catch (error) {
     session = undefined;
     el("authStatus").textContent = error.message;
@@ -62,6 +106,11 @@ el("login").addEventListener("submit", async event => {
 });
 el("signOut").addEventListener("click", () => {
   session = undefined;
+  candidates = [];
+  pageToken = null;
+  el("candidate").replaceChildren(new Option("초안 선택", ""));
+  el("candidateStatus").textContent = "";
+  el("more").hidden = true;
   reset();
   el("form").reset();
   el("form").hidden = true;
@@ -84,7 +133,10 @@ el("form").addEventListener("submit", async event => {
   try {
     const data = await request({ action: "preview" });
     if (data.decision !== "review_pending") throw new Error("검토 요청을 확인할 수 없습니다.");
+    const remaining = Date.parse(data.expires_at) - Date.now();
+    if (!Number.isFinite(remaining) || remaining <= 0) return expire();
     review = data;
+    expiryTimer = setTimeout(expire, remaining);
     el("details").textContent = [
       "보낸 사람  " + data.envelope.from,
       "받는 사람  " + data.envelope.to.join(", "),
@@ -105,7 +157,7 @@ el("form").addEventListener("submit", async event => {
     el("review").hidden = false;
     el("status").textContent = "";
   } catch (error) {
-    el("status").textContent = error.message;
+    el("status").textContent = error.message === "approval_expired" ? expiredNotice : error.message;
   } finally {
     busy = false;
     controls();
@@ -114,6 +166,7 @@ el("form").addEventListener("submit", async event => {
 
 el("approve").addEventListener("click", async () => {
   if (busy || !review || !el("confirm").checked) return;
+  if (Date.parse(review.expires_at) <= Date.now()) return expire();
   busy = true;
   controls();
   try {
@@ -124,9 +177,10 @@ el("approve").addEventListener("click", async () => {
     }
     el("status").textContent = "예약 완료. Gmail 발송은 실행되지 않았습니다. 승인 이벤트 " + data.event_id;
   } catch (error) {
-    el("status").textContent = "예약 결과  " + error.message;
+    el("status").textContent = error.message === "approval_expired" ? expiredNotice : "예약 결과  " + error.message;
   } finally {
     busy = false;
     reset();
   }
 });
+
