@@ -9,13 +9,16 @@
 body{font:16px system-ui,sans-serif;color:#18222d;background:#f2f4f7;margin:0}
 main{max-width:760px;margin:36px auto;padding:24px;background:white;border:1px solid #d5dce3;border-radius:12px}
 label{display:block;margin:12px 0}input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #778695;border-radius:4px}button{font:inherit;color:white;background:#173f64;border:0;padding:9px 15px;border-radius:4px}button:disabled{opacity:.45}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f7;padding:12px}a{color:#174e85}
+nav{display:flex;gap:16px;margin:12px 0 20px}.cash-table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.875rem}caption{text-align:left;font-weight:700;padding:8px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d5dce3;padding:8px;min-width:75px}td:first-child{min-width:185px}td p{margin:0 0 6px}#cash button:disabled{cursor:wait}#cash small{color:#415467}
+@media(max-width:600px){main{margin:0;padding:16px;border-radius:0}}
 </style>
 <main>
-<h1>거래 회신 검토</h1>
+<h1 id="pageTitle">거래 회신 검토</h1>
+<nav aria-label="운영 메뉴"><a href="#review">거래 회신 검토</a><a href="#cash">CEO CASH CONTROL</a></nav>
 <form id="login">
 <label>운영자 이메일 <input type="email" id="email" autocomplete="username" required></label>
 <label>Supabase 운영자 비밀번호 <input id="password" type="password" autocomplete="current-password" required></label>
-<button id="signIn" disabled>로그인 및 OAuth 확인</button>
+<button id="signIn" disabled>운영자 로그인</button>
 </form>
 <p id="authStatus" role="status"></p>
 <button type="button" id="signOut" hidden>이 화면에서 로그아웃</button>
@@ -38,7 +41,12 @@ label{display:block;margin:12px 0}input:not([type=checkbox]){display:block;box-s
 <label><input type="checkbox" id="confirm"> 위 초안의 전체 내용과 첨부를 확인했으며, 표시된 SHA-256의 회신 예약을 승인합니다.</label>
 <button type="button" id="approve" disabled>이 회신 승인 및 예약</button>
 </section>
+<section id="cash" hidden aria-labelledby="pageTitle">
+<p id="cashStatus" role="status"></p>
+<button type="button" id="cashRefresh" hidden>거래 원장 새로고침</button>
+<div id="cashContent"></div>
+</section>
 </main>
-<script type="module" src="./review.js?v=31"></script>
+<script type="module" src="./review.js?v=32"></script>
 </html>
 

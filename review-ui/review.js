@@ -1,3 +1,4 @@
+import { renderCash } from "./cash.js";
 const el = id => document.getElementById(id);
 const project = "https://qydiivrneuhzrhpbmbei.supabase.co";
 const endpoint = project + "/functions/v1/jbro-active-reply-review";
@@ -8,6 +9,8 @@ let busy = false;
 let candidates = [];
 let pageToken = null;
 let expiryTimer;
+let reviewVerified = false;
+let cashLoad = 0;
 const expiredNotice = "검토 요청이 만료되었습니다. 재검토가 필요합니다.";
 
 function controls() {
@@ -63,6 +66,70 @@ el("candidate").addEventListener("change", () => {
   el("source").value = candidate?.source_message_id ?? "";
 });
 
+function cashSelected() {
+  return location.hash === "#cash";
+}
+
+async function loadCash() {
+  const load = ++cashLoad;
+  const status = el("cashStatus");
+  el("cashRefresh").disabled = true;
+  status.textContent = "Supabase 거래 원장을 조회 중입니다.";
+  const content = el("cashContent");
+  content.replaceChildren();
+  try {
+    const response = await fetch(project + "/rest/v1/rpc/jbro_ceo_cash_control", {
+      method: "POST", redirect: "error", cache: "no-store",
+      headers: { authorization: "Bearer " + session, apikey: apiKey, "content-type": "application/json" },
+      body: "{}",
+    });
+    if (response.status === 401) throw new Error("세션이 만료되었습니다. 다시 로그인하세요.");
+    if (response.status === 403) throw new Error("CEO CASH CONTROL 조회 권한이 없습니다.");
+    if (!response.ok) throw new Error("거래 원장 조회에 실패했습니다.");
+    const ledger = await response.json();
+    if (load !== cashLoad || !session || !cashSelected()) return;
+    renderCash(content, ledger);
+    status.textContent = "운영 DB 조회 · " + new Date(ledger.as_of).toLocaleString("ko-KR", {timeZone: "Asia/Seoul"}) + " KST";
+  } catch (error) {
+    if (load === cashLoad) status.textContent = error.message;
+  } finally {
+    if (load === cashLoad) el("cashRefresh").disabled = false;
+  }
+}
+
+async function showPage() {
+  const cash = cashSelected();
+  el("pageTitle").textContent = cash ? "CEO CASH CONTROL" : "거래 회신 검토";
+  el("cash").hidden = !cash;
+  el("cashRefresh").hidden = !session;
+  el("form").hidden = cash || !reviewVerified;
+  if (cash) {
+    reset();
+    el("status").textContent = "";
+    if (session) await loadCash();
+    return;
+  }
+  if (session && !reviewVerified) {
+    el("authStatus").textContent = "Gmail 운영자 권한을 확인하고 있습니다.";
+    try {
+      const token = session;
+      const result = await request({ action: "verify_operator" });
+      if (session !== token || cashSelected()) return;
+      if (result.decision !== "operator_verified") throw new Error("Gmail 운영자 권한을 확인할 수 없습니다.");
+      reviewVerified = true;
+      const oauth = result.send_oauth === "refresh_scope_mailbox_verified"
+        ? "Gmail 토큰 갱신·발송 범위·메일함 확인 완료" : result.send_oauth;
+      el("authStatus").textContent = "운영자 확인 완료 · " + oauth;
+      el("form").hidden = false;
+      void loadCandidates();
+    } catch (error) {
+      if (!cashSelected()) el("authStatus").textContent = error.message;
+    }
+  }
+}
+window.addEventListener("hashchange", () => void showPage());
+el("cashRefresh").addEventListener("click", () => { if (session && cashSelected()) void loadCash(); });
+
 async function request(body) {
   const response = await fetch(endpoint, {
     method: "POST", redirect: "error", cache: "no-store",
@@ -88,15 +155,10 @@ el("login").addEventListener("submit", async event => {
     if (!response.ok) throw new Error("운영자 로그인에 실패했습니다.");
     session = (await response.json()).access_token;
     if (typeof session !== "string" || !session) throw new Error("운영자 로그인에 실패했습니다.");
-    const result = await request({ action: "verify_operator" });
-    if (result.decision !== "operator_verified") throw new Error("운영자 권한을 확인할 수 없습니다.");
-    const oauth = result.send_oauth === "refresh_scope_mailbox_verified"
-      ? "Gmail 토큰 갱신·발송 범위·메일함 확인 완료" : result.send_oauth;
-    el("authStatus").textContent = "운영자 확인 완료 · " + oauth;
+    el("authStatus").textContent = "운영자 로그인 완료";
     el("login").hidden = true;
-    el("form").hidden = false;
     el("signOut").hidden = false;
-    void loadCandidates();
+    void showPage();
   } catch (error) {
     session = undefined;
     el("authStatus").textContent = error.message;
@@ -106,6 +168,11 @@ el("login").addEventListener("submit", async event => {
 });
 el("signOut").addEventListener("click", () => {
   session = undefined;
+  reviewVerified = false;
+  ++cashLoad;
+  el("cashRefresh").hidden = true;
+  el("cashContent").replaceChildren();
+  el("cashStatus").textContent = "";
   candidates = [];
   pageToken = null;
   el("candidate").replaceChildren(new Option("초안 선택", ""));
@@ -120,18 +187,20 @@ el("signOut").addEventListener("click", () => {
   el("authStatus").textContent = "";
 });
 el("signIn").disabled = false;
+void showPage();
 
 el("form").addEventListener("input", () => { reset(); el("status").textContent = ""; });
 el("confirm").addEventListener("change", controls);
 el("form").addEventListener("submit", async event => {
   event.preventDefault();
-  if (busy) return;
+  if (busy || !reviewVerified || cashSelected()) return;
   reset();
   busy = true;
   controls();
   el("status").textContent = "Gmail 원본을 확인하고 있습니다.";
   try {
     const data = await request({ action: "preview" });
+    if (cashSelected()) return;
     if (data.decision !== "review_pending") throw new Error("검토 요청을 확인할 수 없습니다.");
     const remaining = Date.parse(data.expires_at) - Date.now();
     if (!Number.isFinite(remaining) || remaining <= 0) return expire();
