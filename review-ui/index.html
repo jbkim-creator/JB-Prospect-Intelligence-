@@ -20,6 +20,10 @@ label{display:block;margin:12px 0}input:not([type=checkbox]){display:block;box-s
 <p id="authStatus" role="status"></p>
 <button type="button" id="signOut" hidden>이 화면에서 로그아웃</button>
 <form id="form" hidden>
+<label>Gmail 검토 후보 <select id="candidate" disabled><option value="">초안 선택</option></select></label>
+<button type="button" id="find">검토 후보 새로고침</button>
+<button type="button" id="more" hidden>다음 후보 보기</button>
+<p id="candidateStatus" role="status"></p>
 <label>Gmail 초안 ID <input id="draft" required></label>
 <label>보호 근거 Gmail 메시지 ID <input id="source" required></label>
 <button id="preview">초안 불러오기</button>
@@ -35,5 +39,6 @@ label{display:block;margin:12px 0}input:not([type=checkbox]){display:block;box-s
 <button type="button" id="approve" disabled>이 회신 승인 및 예약</button>
 </section>
 </main>
-<script type="module" src="./review.js"></script>
+<script type="module" src="./review.js?v=31"></script>
 </html>
+
