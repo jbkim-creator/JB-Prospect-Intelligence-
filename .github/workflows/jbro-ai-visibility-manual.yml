@@ -19,6 +19,8 @@ permissions:
   contents: read
 jobs:
   pilot:
+    # The AI Visibility pilot has closed. Keep its run history and prevent execution.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
