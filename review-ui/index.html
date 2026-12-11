@@ -14,7 +14,7 @@ nav{display:flex;gap:16px;margin:12px 0 20px}.cash-table{overflow:auto}table{bor
 </style>
 <main>
 <h1 id="pageTitle">거래 회신 검토</h1>
-<nav aria-label="운영 메뉴"><a href="#review">거래 회신 검토</a><a href="#cash">CEO CASH CONTROL</a></nav>
+<nav aria-label="운영 메뉴"><a href="#review">거래 회신 검토</a><a href="#cash">CEO CASH CONTROL</a><a href="#diagnostic">Gmail 읽기 전용 진단</a></nav>
 <form id="login">
 <label>운영자 이메일 <input type="email" id="email" autocomplete="username" required></label>
 <label>Supabase 운영자 비밀번호 <input id="password" type="password" autocomplete="current-password" required></label>
@@ -46,7 +46,11 @@ nav{display:flex;gap:16px;margin:12px 0 20px}.cash-table{overflow:auto}table{bor
 <button type="button" id="cashRefresh" hidden>거래 원장 새로고침</button>
 <div id="cashContent"></div>
 </section>
+<section id="diagnostic" hidden aria-labelledby="pageTitle">
+<button type="button" id="diagnosticRun" hidden>읽기 전용 진단 실행</button>
+<p id="diagnosticStatus" role="status"></p>
+<pre id="diagnosticResult" hidden></pre>
+</section>
 </main>
-<script type="module" src="./review.js?v=32"></script>
+<script type="module" src="./review.js?v=33"></script>
 </html>
-

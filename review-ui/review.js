@@ -2,6 +2,8 @@ import { renderCash } from "./cash.js";
 const el = id => document.getElementById(id);
 const project = "https://qydiivrneuhzrhpbmbei.supabase.co";
 const endpoint = project + "/functions/v1/jbro-active-reply-review";
+const diagnosticEndpoint = project + "/functions/v1/jbro-admin-gmail/diagnostic";
+let diagnosticRequest = 0;
 const apiKey = "sb_publishable_h8gqnHGUb4nSCEXA6xZkxg_uNFzDw4Y";
 let session;
 let review;
@@ -97,7 +99,92 @@ async function loadCash() {
   }
 }
 
+function diagnosticSelected() {
+  return location.hash === "#diagnostic";
+}
+
+function clearDiagnostic() {
+  diagnosticRequest++;
+  el("diagnosticRun").disabled = false;
+  el("diagnosticStatus").textContent = "";
+  el("diagnosticResult").textContent = "";
+  el("diagnosticResult").hidden = true;
+}
+
+el("diagnosticRun").addEventListener("click", async () => {
+  if (!session || !diagnosticSelected() || el("diagnosticRun").disabled) return;
+  clearDiagnostic();
+  const attempt = diagnosticRequest;
+  const operator = session;
+  const current = () => attempt === diagnosticRequest && operator === session && diagnosticSelected();
+  el("diagnosticRun").disabled = true;
+  el("diagnosticStatus").textContent = "읽기 전용 진단 중";
+  try {
+    const response = await fetch(diagnosticEndpoint, {
+      method: "POST", redirect: "error", cache: "no-store",
+      headers: { authorization: "Bearer " + operator, apikey: apiKey },
+    });
+    if (!current()) return;
+    if (response.status === 401) {
+      signOut();
+      el("diagnosticStatus").textContent = "운영자 세션이 만료됐습니다.";
+      return;
+    }
+    const evidence = await response.json();
+    if (!current()) return;
+    if (!response.ok || evidence.reason !== "readonly_verified" || evidence.message_read !== true) {
+      el("diagnosticStatus").textContent = "읽기 전용 진단 실패 (HTTP " + response.status + ")";
+      return;
+    }
+    const timestamp = value => typeof value === "string" &&
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value);
+    const safeScopes = new Set(["https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.metadata", "openid",
+      "https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/userinfo.profile"]);
+    if (!timestamp(evidence.refreshed_at) || !timestamp(evidence.verified_at) ||
+        !Array.isArray(evidence.granted_scopes) ||
+        !evidence.granted_scopes.includes("https://www.googleapis.com/auth/gmail.readonly") ||
+        evidence.granted_scopes.some(scope => !safeScopes.has(scope)) ||
+        evidence.mailbox !== "jbkim@jbrocap.com" || evidence.message_id !== "1a2641e815c2544b" ||
+        evidence.message_format !== "full" || typeof evidence.worker_scope_compatible !== "boolean" ||
+        evidence.worker_runtime !== "not_verified") {
+      el("diagnosticStatus").textContent = "진단 증거 형식을 확인하지 못했습니다.";
+      return;
+    }
+    const result = {
+      refreshed_at: evidence.refreshed_at,
+      verified_at: evidence.verified_at,
+      granted_scopes: evidence.granted_scopes,
+      mailbox: evidence.mailbox,
+      message_id: evidence.message_id,
+      message_format: evidence.message_format,
+      message_read: evidence.message_read,
+      worker_scope_compatible: evidence.worker_scope_compatible,
+      worker_runtime: evidence.worker_runtime,
+    };
+    el("diagnosticResult").textContent = JSON.stringify(result, null, 2);
+    el("diagnosticResult").hidden = false;
+    el("diagnosticStatus").textContent = "읽기 전용 검증 완료";
+  } catch {
+    if (current()) el("diagnosticStatus").textContent = "진단 응답을 확인하지 못했습니다.";
+  } finally {
+    if (attempt === diagnosticRequest) el("diagnosticRun").disabled = false;
+  }
+});
+
 async function showPage() {
+  const diagnostic = diagnosticSelected();
+  el("diagnostic").hidden = !diagnostic;
+  el("diagnosticRun").hidden = !session;
+  if (diagnostic) {
+    el("pageTitle").textContent = "Gmail 읽기 전용 진단";
+    el("cash").hidden = true;
+    el("form").hidden = true;
+    reset();
+    el("status").textContent = "";
+    return;
+  }
+  clearDiagnostic();
   const cash = cashSelected();
   el("pageTitle").textContent = cash ? "CEO CASH CONTROL" : "거래 회신 검토";
   el("cash").hidden = !cash;
@@ -114,7 +201,7 @@ async function showPage() {
     try {
       const token = session;
       const result = await request({ action: "verify_operator" });
-      if (session !== token || cashSelected()) return;
+      if (session !== token || cashSelected() || diagnosticSelected()) return;
       if (result.decision !== "operator_verified") throw new Error("Gmail 운영자 권한을 확인할 수 없습니다.");
       reviewVerified = true;
       const oauth = result.send_oauth === "refresh_scope_mailbox_verified"
@@ -123,7 +210,7 @@ async function showPage() {
       el("form").hidden = false;
       void loadCandidates();
     } catch (error) {
-      if (!cashSelected()) el("authStatus").textContent = error.message;
+      if (!cashSelected() && !diagnosticSelected()) el("authStatus").textContent = error.message;
     }
   }
 }
@@ -166,11 +253,13 @@ el("login").addEventListener("submit", async event => {
     el("signIn").disabled = false;
   }
 });
-el("signOut").addEventListener("click", () => {
+function signOut() {
   session = undefined;
   reviewVerified = false;
   ++cashLoad;
   el("cashRefresh").hidden = true;
+  clearDiagnostic();
+  el("diagnosticRun").hidden = true;
   el("cashContent").replaceChildren();
   el("cashStatus").textContent = "";
   candidates = [];
@@ -185,7 +274,8 @@ el("signOut").addEventListener("click", () => {
   el("login").hidden = false;
   el("status").textContent = "";
   el("authStatus").textContent = "";
-});
+}
+el("signOut").addEventListener("click", signOut);
 el("signIn").disabled = false;
 void showPage();
 
@@ -193,14 +283,14 @@ el("form").addEventListener("input", () => { reset(); el("status").textContent =
 el("confirm").addEventListener("change", controls);
 el("form").addEventListener("submit", async event => {
   event.preventDefault();
-  if (busy || !reviewVerified || cashSelected()) return;
+  if (busy || !reviewVerified || cashSelected() || diagnosticSelected()) return;
   reset();
   busy = true;
   controls();
   el("status").textContent = "Gmail 원본을 확인하고 있습니다.";
   try {
     const data = await request({ action: "preview" });
-    if (cashSelected()) return;
+    if (cashSelected() || diagnosticSelected()) return;
     if (data.decision !== "review_pending") throw new Error("검토 요청을 확인할 수 없습니다.");
     const remaining = Date.parse(data.expires_at) - Date.now();
     if (!Number.isFinite(remaining) || remaining <= 0) return expire();
@@ -234,7 +324,7 @@ el("form").addEventListener("submit", async event => {
 });
 
 el("approve").addEventListener("click", async () => {
-  if (busy || !review || !el("confirm").checked) return;
+  if (busy || !review || !el("confirm").checked || diagnosticSelected()) return;
   if (Date.parse(review.expires_at) <= Date.now()) return expire();
   busy = true;
   controls();
@@ -252,4 +342,3 @@ el("approve").addEventListener("click", async () => {
     reset();
   }
 });
-
