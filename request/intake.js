@@ -24,6 +24,18 @@ const modes = {
   },
 };
 
+const categories = new Map([
+  ["industrial-equipment", { kind: "rfq", item: ["Manufacturer and equipment model","제조사와 설비 모델"] }],
+  ["industrial-parts-mro", { kind: "rfq" }],
+  ["semiconductor-storage", { kind: "rfq", item: ["Manufacturer and exact part number","제조사와 정확한 품번"] }],
+  ["asset-inventory-sale", { kind: "asset-sale" }],
+  ["k-beauty-buying", { kind: "rfq", item: ["Brands, products or SKUs","브랜드·제품·SKU"], condition: ["Shelf life, batch or compliance requirements","유통기한·로트·규제 요건"] }],
+  ["k-beauty-supply", { kind: "rfq", item: ["Brand, products or private label capabilities","브랜드·제품·OEM 역량"], condition: ["Shelf life, supply authorization or export readiness","유통기한·공급 권한·수출 가능 조건"] }],
+  ["distribution-partnership", { kind: "rfq", item: ["Brand, product range or distribution proposal","브랜드·제품군·유통 제안"], condition: ["Distribution rights or commercial requirements","유통 권리·상업 조건"] }],
+  ["special-transaction", { kind: "rfq", item: ["Asset, item or transaction scope","자산·품목·거래 범위"], condition: ["Condition or key commercial constraint","상태 또는 주요 거래 조건"] }],
+  ["paid-sourcing", { kind: "paid-sourcing" }],
+]);
+
 const errors = {
   invalid: ["Check the required fields and enter a valid email address and date.", "필수 항목과 이메일 주소, 날짜를 확인해 주세요."],
   conflict: ["This attempt could not be reused. Please submit again.", "이전 접수 시도를 사용할 수 없습니다. 다시 제출해 주세요."],
@@ -42,7 +54,21 @@ const params = new URLSearchParams(location.search);
 const originPage = ["home", "company", "source-rescue"].includes(params.get("from")) ? params.get("from") : "direct";
 const medium = (params.get("utm_medium") || "").toLowerCase();
 const channel = ["email", "whatsapp"].includes(medium) ? medium : "direct";
-const initialKind = Object.hasOwn(modes, params.get("type")) ? params.get("type") : "rfq";
+const initialType = params.get("type");
+const initialCategory = categories.has(initialType) ? initialType :
+  initialType === "asset-sale" ? "asset-inventory-sale" :
+  initialType === "rfq" ? "industrial-parts-mro" : "industrial-equipment";
+const categoryField = form.elements.category;
+if (initialCategory === "paid-sourcing") {
+  const option = new Option("Paid single-part sourcing", initialCategory);
+  option.dataset.ko = "단일 품번 유료 조사";
+  translatedElements.set(option, option.textContent);
+  categoryField.add(option);
+}
+function activeMode() {
+  const selected = categories.get(categoryField.value);
+  return { ...modes[selected.kind], ...selected };
+}
 let language = ["ko", "en"].includes(params.get("lang")) ? params.get("lang") : navigator.language.toLowerCase().startsWith("ko") ? "ko" : "en";
 let lastPayload = "";
 let requestKey = "";
@@ -58,7 +84,7 @@ function updateEmailFallback() {
     emailFallback.removeAttribute("href");
     return;
   }
-  const mode = modes[form.elements.kind.value];
+  const mode = activeMode();
   const fields = [
     [translate(["Company", "회사명"]), "company"],
     [translate(["Contact", "담당자"]), "contact"],
@@ -68,7 +94,7 @@ function updateEmailFallback() {
     [translate(mode.condition), "condition"], [translate(["Notes", "추가 조건"]), "notes"],
   ];
   const body = fields.map(([label, key]) => label + ": " + form.elements[key].value).join("\r\n");
-  const subject = "JBRO / " + form.elements.kind.value;
+  const subject = "JBRO / " + categoryField.selectedOptions[0].textContent;
   emailFallback.href = "mailto:jbkim@jbrocap.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   emailFallback.textContent = translate(["Open this enquiry in my email app", "입력한 내용으로 이메일 작성"]);
 }
@@ -82,12 +108,12 @@ function translate(copy) {
 }
 
 function updateForm() {
-  const mode = modes[form.elements.kind.value];
+  const mode = activeMode();
   document.querySelector("#terms").textContent = translate(mode.terms);
   for (const key of ["item", "location", "date", "condition"]) {
     document.querySelector(`#${key}-label`).textContent = translate(mode[key]);
   }
-  const isSale = mode === modes["asset-sale"];
+  const isSale = mode.kind === "asset-sale";
   authority.hidden = !isSale;
   form.elements.authorized.disabled = !isSale;
   form.elements.authorized.required = isSale;
@@ -100,7 +126,7 @@ function updateForm() {
 
 function applyLanguage() {
   document.documentElement.lang = language;
-  document.title = translate(["Industrial Deal Enquiries | JBRO Capital", "산업 조달·매각 의뢰 | JBRO Capital"]);
+  document.title = translate(["Trade Enquiries | JBRO Capital", "거래 문의 | JBRO Capital"]);
   for (const button of languages) button.setAttribute("aria-pressed", String(button.dataset.language === language));
   for (const [element, english] of translatedElements) element.textContent = language === "ko" ? element.dataset.ko : english;
   updateForm();
@@ -110,14 +136,17 @@ for (const button of languages) button.addEventListener("click", () => {
   language = button.dataset.language;
   applyLanguage();
 });
-form.querySelectorAll('[name="kind"]').forEach((input) => input.addEventListener("change", updateForm));
+categoryField.addEventListener("change", updateForm);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (pending) return;
-  const fields = Object.fromEntries(new FormData(form));
+  const { category, ...fields } = Object.fromEntries(new FormData(form));
+  const { kind } = activeMode();
   const payload = {
     ...fields,
+    kind,
+    ...(kind !== "paid-sourcing" && { category }),
     notes: fields.notes.trim(),
     language,
     originPage,
@@ -160,9 +189,9 @@ form.addEventListener("submit", async (event) => {
 });
 
 document.querySelector("#new-request").addEventListener("click", () => {
-  const kind = form.elements.kind.value;
+  const selectedCategory = categoryField.value;
   form.reset();
-  form.elements.kind.value = kind;
+  categoryField.value = selectedCategory;
   requestKey = "";
   lastPayload = "";
   errorCode = "";
@@ -172,6 +201,6 @@ document.querySelector("#new-request").addEventListener("click", () => {
   form.elements.company.focus();
 });
 
-form.elements.kind.value = initialKind;
+categoryField.value = initialCategory;
 applyLanguage();
 form.hidden = false;

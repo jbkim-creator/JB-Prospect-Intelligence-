@@ -7,7 +7,7 @@ body { margin: 0; background: #f4f8f7; color: var(--ink); font: 16px/1.55 system
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
 .brand { color: inherit; font-weight: 800; letter-spacing: .07em; text-decoration: none; }
 .languages { display: flex; gap: 6px; }
-button, input, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .7; }
 .languages button { min-height: 40px; padding: 5px 11px; border: 1px solid #8fa5ae; border-radius: 6px; background: transparent; color: white; }
@@ -26,7 +26,7 @@ input[type="radio"], input[type="checkbox"] { width: 17px; height: 17px; margin:
 .terms { margin: 12px 0 22px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 16px; }
 .fields label { display: grid; gap: 5px; font-weight: 650; }
-.fields input, .fields textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #8ca6a7; border-radius: 7px; background: white; color: var(--ink); font-weight: 400; }
+.fields input, .fields select, .fields textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #8ca6a7; border-radius: 7px; background: white; color: var(--ink); font-weight: 400; }
 .fields textarea { resize: vertical; }
 .wide { grid-column: 1 / -1; }
 .check { margin: 14px 0; font-size: .94rem; }

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Send an industrial sourcing RFQ or asset sale enquiry to Jbro Capital Ltd.">
-  <title>Industrial Deal Enquiries | JBRO Capital</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="intake.js"></script>
+  <meta name="description" content="Send a sourcing, asset sale, distribution or partnership enquiry to Jbro Capital Ltd.">
+  <title>Trade Enquiries | JBRO Capital</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="intake.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap brand-row">
-      <a class="brand" href="../">JBRO CAPITAL</a>
+      <a class="brand" href="../source-rescue/">JBRO CAPITAL</a>
       <div class="languages" aria-label="Language">
         <button type="button" data-language="en" aria-pressed="true">EN</button>
         <button type="button" data-language="ko" aria-pressed="false" lang="ko">한국어</button>
@@ -19,16 +19,24 @@
     </div>
   </header>
   <main class="wrap">
-    <h1 data-ko="산업 조달·매각 의뢰">Industrial deal enquiries</h1>
-    <p class="intro" data-ko="필요한 산업 부품이나 판매할 설비를 알려주세요. 검토 후 진행 가능 범위와 조건을 업무용 이메일로 안내합니다.">Tell us what you need to source or sell. We’ll review your request and reply to your business email with scope and terms.</p>
+    <h1 data-ko="거래 문의">Trade enquiries</h1>
+    <p class="intro" data-ko="구매, 매각 또는 제휴 문의를 접수하면 검토 후 업무용 이메일로 회신합니다.">Submit a sourcing, sale or partnership enquiry. We’ll review your request and reply to your business email.</p>
     <noscript>Online intake requires JavaScript. Send your enquiry to <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a>.</noscript>
     <form id="intake" method="post" hidden>
-      <fieldset class="request-types">
-        <legend data-ko="의뢰 유형">Request type</legend>
-        <label><input type="radio" name="kind" value="rfq" checked><span data-ko="긴급 구매 RFQ">Urgent sourcing RFQ</span></label>
-        <label><input type="radio" name="kind" value="asset-sale"><span data-ko="산업자산·재고 매각">Asset or surplus sale</span></label>
-        <label><input type="radio" name="kind" value="paid-sourcing"><span data-ko="단일 품번 유료 조사">Paid single-part sourcing</span></label>
-      </fieldset>
+      <div class="fields">
+        <label class="wide"><span data-ko="의뢰 유형">Request type</span>
+          <select name="category" required>
+            <option value="industrial-equipment" data-ko="산업설비 구매 RFQ">Industrial Equipment RFQ</option>
+            <option value="industrial-parts-mro" data-ko="산업부품·MRO 구매 RFQ">Industrial Parts &amp; MRO RFQ</option>
+            <option value="semiconductor-storage" data-ko="반도체·스토리지 구매 RFQ">Semiconductor &amp; Storage RFQ</option>
+            <option value="asset-inventory-sale" data-ko="자산·재고 매각">Asset &amp; Inventory Sale</option>
+            <option value="k-beauty-buying" data-ko="K-Beauty 구매 의뢰">K-Beauty Buying Request</option>
+            <option value="k-beauty-supply" data-ko="K-Beauty 공급 제휴">K-Beauty Supply Partnership</option>
+            <option value="distribution-partnership" data-ko="유통 제휴">Distribution Partnership</option>
+            <option value="special-transaction" data-ko="특수거래 문의">Special Transaction Inquiry</option>
+          </select>
+        </label>
+      </div>
       <p class="terms" id="terms" aria-live="polite"></p>
       <div class="fields">
         <label><span data-ko="회사명">Company</span><input name="company" autocomplete="organization" maxlength="120" required></label>
