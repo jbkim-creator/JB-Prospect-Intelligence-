@@ -1,4 +1,8 @@
-const origins = new Set(["https://jbkim-creator.github.io"]);
+const origins = new Set([
+  "https://jbkim-creator.github.io",
+  "https://jbrocap.com",
+  "https://www.jbrocap.com",
+]);
 const maxBodyBytes = 8_192;
 const kinds = new Set(["rfq", "asset-sale", "paid-sourcing"]);
 const pages = new Set(["home", "company", "source-rescue", "direct"]);
