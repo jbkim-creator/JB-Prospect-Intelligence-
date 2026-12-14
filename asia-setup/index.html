@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F172A">
+<meta name="referrer" content="strict-origin">
+<title>Asia Setup Desk — Korea &amp; Singapore | JBRO Capital</title>
+<meta name="description" content="One desk for setting up in Korea or Singapore: visa route diagnostic, company formation, bank account, office and landing support. Free 15-minute diagnostic, written route memo, partner quotes.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#F7F9FC; --surface:#FFFFFF; --surface-2:#F1F5F9; --ink:#0F172A; --ink-2:#1E293B;
+    --muted:#556075; --line:rgba(15,23,42,.10); --line-strong:rgba(15,23,42,.18);
+    --blue:#1D4ED8; --blue-soft:rgba(29,78,216,.08); --teal:#0F766E; --teal-soft:rgba(15,118,110,.09);
+    --danger:#9C251B; --shadow:0 1px 2px rgba(15,23,42,.05), 0 18px 40px -24px rgba(15,23,42,.35);
+    --max:1120px; --radius:16px;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A101C; --surface:#111B2E; --surface-2:#16223A; --ink:#E9EEF7; --ink-2:#CBD5E1;
+      --muted:#94A3B8; --line:rgba(226,232,240,.12); --line-strong:rgba(226,232,240,.22);
+      --blue:#7EA6FF; --blue-soft:rgba(126,166,255,.12); --teal:#5EEAD4; --teal-soft:rgba(94,234,212,.10);
+      --danger:#FF9A8F; --shadow:0 1px 2px rgba(0,0,0,.4), 0 22px 48px -26px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  a{color:var(--blue)}
+  .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;z-index:60;background:var(--surface);padding:10px 14px;border-radius:8px}
+
+  header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-row{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;letter-spacing:.08em;font-size:.95rem}
+  .brand .mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#1D4ED8,#0F766E);color:#fff;font-size:.8rem;letter-spacing:0}
+  nav.top-nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
+  nav.top-nav a{color:var(--ink-2);text-decoration:none}
+  nav.top-nav a:hover{color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:10px;border:1px solid transparent;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.small{min-height:38px;padding:7px 14px;font-size:.9rem}
+
+  .hero{padding:clamp(40px,7vw,84px) 0 clamp(28px,4vw,48px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 16px;max-width:20ch}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#1D4ED8,#0F766E);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(1rem,1.5vw,1.16rem);color:var(--muted);max-width:62ch;margin:0 0 26px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0;list-style:none;color:var(--muted);font-size:.88rem}
+  .trust li{display:flex;align-items:center;gap:7px}
+  .trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+  section{padding:clamp(28px,4.5vw,56px) 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:70ch}
+
+  .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .path{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .path .flag{font-size:1.6rem;line-height:1}
+  .path h3{margin:12px 0 6px;font-size:1.22rem;letter-spacing:-.01em}
+  .path p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 16px;list-style:none}
+  .chips li{font:600 .78rem/1 var(--mono);padding:7px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+  .path dl{margin:0;font-size:.9rem}
+  .path dt{font-weight:700;margin-top:10px}
+  .path dd{margin:2px 0 0;color:var(--muted)}
+
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+  .steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+  .steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-weight:800;margin-bottom:12px}
+  .steps strong{display:block;margin-bottom:4px}
+  .steps span{color:var(--muted);font-size:.92rem}
+
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .plan.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow)}
+  .plan .code{font:700 .74rem/1 var(--mono);letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+  .plan h3{margin:10px 0 6px;font-size:1.18rem}
+  .price{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .price small{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .plan ul{margin:14px 0 20px;padding-left:18px;color:var(--muted);font-size:.92rem}
+  .plan ul li{margin-bottom:6px}
+  .plan .btn{margin-top:auto}
+  .plan-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+  .notice{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--teal-soft);border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);border-radius:14px;padding:18px 20px;font-size:.93rem;color:var(--ink-2)}
+  .notice b{color:var(--ink)}
+
+  /* form */
+  form#diagnostic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3.4vw,36px);box-shadow:var(--shadow)}
+  fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+  fieldset:last-of-type{margin-bottom:12px}
+  legend{font-weight:800;font-size:1.02rem;padding:0;margin-bottom:2px}
+  .legend-note{display:block;color:var(--muted);font-size:.86rem;font-weight:400;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .field{display:grid;gap:5px;font-weight:650;font-size:.92rem}
+  .field.wide{grid-column:1 / -1}
+  .field .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+  input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+    width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;
+    background:var(--surface);color:var(--ink);font:400 1rem/1.35 var(--sans)
+  }
+  textarea{resize:vertical;min-height:84px}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .radios label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-weight:600;font-size:.92rem;cursor:pointer;background:var(--surface)}
+  .radios label:has(:checked){border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px}
+  .checks label{display:flex;align-items:flex-start;gap:9px;font-weight:600;font-size:.92rem;cursor:pointer;padding:6px 0}
+  input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+  .consent{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface-2);margin-bottom:12px}
+  .consent label{display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:.94rem;cursor:pointer}
+  .consent p{margin:8px 0 0 28px;color:var(--muted);font-size:.85rem;line-height:1.55}
+  .consent .tag{display:inline-block;font:700 .7rem/1 var(--mono);letter-spacing:.08em;margin-left:6px;padding:4px 6px;border-radius:5px;background:var(--blue-soft);color:var(--blue);vertical-align:middle}
+  .consent .tag.opt{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+  .submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+  .submit-row small{color:var(--muted);font-size:.85rem;max-width:44ch}
+  #error{margin:16px 0 0;color:var(--danger);font-weight:600;font-size:.93rem}
+  #error a{color:var(--danger)}
+  #confirmation{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3.4vw,34px);box-shadow:var(--shadow)}
+  #receipt{display:block;margin:12px 0 18px;font:800 1.15rem/1.2 var(--mono);overflow-wrap:anywhere}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  details.faq{border-top:1px solid var(--line);padding:16px 0}
+  details.faq summary{cursor:pointer;font-weight:700;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";float:right;color:var(--muted)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{color:var(--muted);font-size:.94rem;margin:10px 0 0;max-width:78ch}
+
+  footer.site{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.88rem}
+  footer.site .foot-row{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+  footer.site a{color:var(--muted)}
+  footer.site a:hover{color:var(--blue)}
+
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  @media (max-width:720px){
+    nav.top-nav{display:none}
+    .grid,.grid.three{grid-template-columns:1fr}
+    h1{max-width:none}
+    .consent p{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#diagnostic">Skip to the diagnostic form</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../"><span class="mark">JB</span>JBRO CAPITAL</a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#paths">Korea / Singapore</a>
+      <a href="#packages">Packages</a>
+      <a href="#diagnostic">Free diagnostic</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+    <a class="btn small" href="#diagnostic">Start free diagnostic</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Asia setup desk · Korea &amp; Singapore</span>
+      <h1>Set up in Korea or Singapore. <em>One desk, two countries.</em></h1>
+      <p class="lede">
+        Answer nine questions about your goal, budget and timeline. Within one business day you get a written route
+        memo — which visa or pass fits, what incorporation and banking actually take, what it costs — plus quotes
+        from licensed local partners when you want them.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#diagnostic">Start the free 15-minute diagnostic</a>
+        <a class="btn secondary" href="#packages">See packages &amp; fees</a>
+      </div>
+      <ul class="trust">
+        <li>Singapore-incorporated desk (UEN 202410383Z) with a Seoul base</li>
+        <li>Replies in English, Korean, Chinese or Japanese</li>
+        <li>Filings and visa applications handled by licensed partners</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="paths">
+    <div class="wrap">
+      <h2>Two directions, one process</h2>
+      <p class="sub">We work both ways: a founder moving into Korea, and a Korea-based founder or company moving into Singapore. Tell us the direction and we map the route before you spend on anything.</p>
+      <div class="paths">
+        <article class="path">
+          <div class="flag" aria-hidden="true">🇰🇷</div>
+          <h3>Into Korea</h3>
+          <p>For foreign founders and overseas headquarters setting up a Korean entity, branch or liaison office — and for the people who need to stay legally while it happens.</p>
+          <ul class="chips" aria-label="Routes we map">
+            <li>D-8-1</li><li>D-8-4 · OASIS</li><li>D-10-2</li><li>F-1-D</li><li>D-7</li>
+          </ul>
+          <dl>
+            <dt>We do</dt>
+            <dd>Route diagnostic, document checklist, English communication, translation coordination through licensed translators, schedule and appointment accompaniment.</dd>
+            <dt>Licensed partners do</dt>
+            <dd>Corporate registration, investment filing, and any immigration application — filed by a registered immigration agent or law firm you contract with directly.</dd>
+          </dl>
+        </article>
+        <article class="path">
+          <div class="flag" aria-hidden="true">🇸🇬</div>
+          <h3>Into Singapore</h3>
+          <p>For founders and small companies incorporating a Singapore entity, opening a corporate account, or moving an existing company's accounting and registered office.</p>
+          <ul class="chips" aria-label="Routes we map">
+            <li>Employment Pass</li><li>EntrePass</li><li>ONE Pass</li><li>Pte Ltd</li><li>Corporate account</li>
+          </ul>
+          <dl>
+            <dt>We do</dt>
+            <dd>Route comparison, cost and timeline modelling, document preparation support, introductions to a shortlist of licensed corporate service providers and banks, and coordination until the account is open.</dd>
+            <dt>Licensed partners do</dt>
+            <dd>ACRA filing, registered office and nominee arrangements, work pass submission by MOM-licensed providers.</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>What happens after you send the form</h2>
+      <p class="sub">Every enquiry gets a human answer. No automated quote, no sales call before you ask for one.</p>
+      <ol class="steps">
+        <li><strong>Reply within 24 hours</strong><span>In your language, with the two or three questions we still need answered.</span></li>
+        <li><strong>Written route memo</strong><span>Which visa or pass fits, the steps in order, realistic durations and a cost range — including government fees.</span></li>
+        <li><strong>Two partner quotes</strong><span>If you want to proceed, we request itemised quotes from two licensed partners within three business days and put them side by side.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2>Packages</h2>
+      <p class="sub">The diagnostic and the first reply are free. Below is what paid work costs; you choose after you have seen the route memo.</p>
+      <div class="plans">
+        <article class="plan">
+          <span class="code">ASIA-1</span>
+          <h3>Landing Brief</h3>
+          <p class="price">$300 <small>/ ₩400,000</small></p>
+          <ul>
+            <li>60-minute video diagnostic</li>
+            <li>Written route memo: visa, entity, timeline, cost range</li>
+            <li>Partner quotes collected and summarised</li>
+          </ul>
+          <a class="btn secondary" href="#diagnostic" data-pkg="asia1">Ask about ASIA-1</a>
+        </article>
+        <article class="plan featured">
+          <span class="code">ASIA-2 · most chosen</span>
+          <h3>Setup Concierge</h3>
+          <p class="price">$900 <small>/ ₩1,200,000</small></p>
+          <ul>
+            <li>Everything in ASIA-1</li>
+            <li>Document checklist and English communication handled for you</li>
+            <li>Translation and apostille coordination</li>
+            <li>Bank account and office set-up</li>
+            <li>One appointment accompanied in person</li>
+          </ul>
+          <a class="btn" href="#diagnostic" data-pkg="asia2">Ask about ASIA-2</a>
+        </article>
+        <article class="plan">
+          <span class="code">ASIA-3</span>
+          <h3>Relocation Desk</h3>
+          <p class="price">$1,500 <small>/ ₩2,000,000</small></p>
+          <ul>
+            <li>Everything in ASIA-2</li>
+            <li>Two days on the ground with you: bank, immigration, office</li>
+            <li>Housing, insurance and mobile set-up</li>
+            <li>Three check-ins over the first 90 days</li>
+          </ul>
+          <a class="btn secondary" href="#diagnostic" data-pkg="asia3">Ask about ASIA-3</a>
+        </article>
+      </div>
+      <p class="plan-note">Government fees, partner professional fees and third-party costs are separate and shown item by item in the quotes. If a route turns out to be closed to you, we say so before you pay for a package.</p>
+    </div>
+  </section>
+
+  <section id="disclosure">
+    <div class="wrap">
+      <div class="notice">
+        <span aria-hidden="true">ℹ️</span>
+        <p>
+          <b>How we are paid.</b> JBRO is an independent setup and relocation desk. We may receive a referral fee from a
+          licensed partner when you become their client. It does not change what you pay them, and we tell you which
+          partners pay us before we introduce you. Where a referral fee is not permitted — for example with Korean law
+          firms — we make introductions only and charge you nothing for them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostic">
+    <div class="wrap">
+      <h2>Free 15-minute diagnostic</h2>
+      <p class="sub">Nine questions. Takes under four minutes. Nothing is filed and nothing is shared with a partner unless you tick the box that says so.</p>
+
+      <noscript>
+        <p>This form needs JavaScript. You can email the same answers to <a href="mailto:jbkim@jbrocap.com?subject=Asia%20setup%20diagnostic">jbkim@jbrocap.com</a> and we will reply within one business day.</p>
+      </noscript>
+
+      <form id="diagnostic" method="post" action="mailto:jbkim@jbrocap.com" novalidate hidden>
+        <fieldset>
+          <legend>1. Your plan</legend>
+          <span class="legend-note">What are you trying to get done in the next six months?</span>
+          <div class="grid">
+            <label class="field wide">Goal
+              <select name="goal" required>
+                <option value="">Choose one</option>
+                <option value="Start a company">Start a company / incorporate</option>
+                <option value="Visa only">Visa or pass only — I already have a company</option>
+                <option value="Relocate and settle">Relocate and settle (family, housing, daily life)</option>
+                <option value="Office or account only">Office address or bank account only</option>
+                <option value="Not sure yet">Not sure yet — I need the options</option>
+              </select>
+            </label>
+            <label class="field">Where you are now
+              <select name="currentCountry" required data-countries></select>
+            </label>
+            <label class="field">Nationality
+              <select name="nationality" required data-countries></select>
+            </label>
+            <div class="field wide">Target country
+              <div class="radios">
+                <label><input type="radio" name="target" value="Korea" required> Korea</label>
+                <label><input type="radio" name="target" value="Singapore"> Singapore</label>
+                <label><input type="radio" name="target" value="Korea and Singapore"> Both</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Your business</legend>
+          <span class="legend-note">Rough answers are fine — this decides which route is realistic.</span>
+          <div class="grid">
+            <label class="field">Stage
+              <select name="stage" required>
+                <option value="">Choose one</option>
+                <option value="Idea">Idea — nothing registered yet</option>
+                <option value="Pre-revenue">Registered or not, no revenue yet</option>
+                <option value="Revenue">Revenue, no local entity yet</option>
+                <option value="Company operating">Company operating, expanding</option>
+              </select>
+            </label>
+            <label class="field">Industry or product <span class="hint">A few words is enough</span>
+              <input type="text" name="industry" maxlength="80" required placeholder="e.g. B2B SaaS, food import, design studio">
+            </label>
+            <label class="field">Team size <span class="hint">Optional</span>
+              <select name="team">
+                <option value="">Not specified</option>
+                <option value="1">Just me</option>
+                <option value="2-5">2–5</option>
+                <option value="6-20">6–20</option>
+                <option value="21+">21 or more</option>
+              </select>
+            </label>
+            <label class="field">Capital available for this move
+              <select name="budget" required>
+                <option value="">Choose one</option>
+                <option value="Under KRW 10M">Under ₩10 million / S$10k</option>
+                <option value="KRW 10M-100M">₩10–100 million / S$10–100k</option>
+                <option value="KRW 100M+">₩100 million+ / S$100k+</option>
+                <option value="Not decided">Not decided</option>
+              </select>
+            </label>
+            <label class="field">Timing
+              <select name="timing" required>
+                <option value="">Choose one</option>
+                <option value="1 month">Within 1 month</option>
+                <option value="3 months">Within 3 months</option>
+                <option value="6 months">Within 6 months</option>
+                <option value="Not decided">Not decided</option>
+              </select>
+            </label>
+            <label class="field">Coming with family <span class="hint">Optional</span>
+              <select name="family">
+                <option value="">Prefer not to say</option>
+                <option value="None">No, on my own</option>
+                <option value="Spouse">Spouse</option>
+                <option value="Children">Spouse and children</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Route and services</legend>
+          <span class="legend-note">Optional, but it saves a round of questions.</span>
+          <div class="grid">
+            <label class="field">Korea visa you are considering
+              <select name="krVisa">
+                <option value="">Not sure</option>
+                <option value="D-8-1">D-8-1 — foreign-invested company</option>
+                <option value="D-8-4">D-8-4 — technology startup (OASIS)</option>
+                <option value="D-10-2">D-10-2 — startup preparation</option>
+                <option value="F-1-D">F-1-D — workation</option>
+                <option value="D-7">D-7 — intra-company transfer</option>
+              </select>
+            </label>
+            <label class="field">Singapore pass you are considering
+              <select name="sgPass">
+                <option value="">Not sure</option>
+                <option value="Employment Pass">Employment Pass</option>
+                <option value="EntrePass">EntrePass</option>
+                <option value="ONE Pass">ONE Pass</option>
+                <option value="No pass needed">No pass needed</option>
+              </select>
+            </label>
+            <div class="field wide">What you need us to cover
+              <div class="checks">
+                <label><input type="checkbox" name="needs" value="incorporation"> Company formation</label>
+                <label><input type="checkbox" name="needs" value="office"> Business address / office</label>
+                <label><input type="checkbox" name="needs" value="bank"> Bank or fintech account</label>
+                <label><input type="checkbox" name="needs" value="accounting"> Accounting and tax</label>
+                <label><input type="checkbox" name="needs" value="translation"> Translation / apostille</label>
+                <label><input type="checkbox" name="needs" value="housing"> Housing</label>
+              </div>
+            </div>
+            <label class="field">Working language
+              <select name="language" required>
+                <option value="English">English</option>
+                <option value="Korean">한국어</option>
+                <option value="Chinese">中文</option>
+                <option value="Japanese">日本語</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="field">Anything we should know <span class="hint">Optional</span>
+              <input type="text" name="note" maxlength="140" placeholder="Deadline, existing entity, a rejection you had before…">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Where to reply</legend>
+          <span class="legend-note">Only your name and email are required.</span>
+          <div class="grid">
+            <label class="field">Name
+              <input type="text" name="contact" maxlength="100" autocomplete="name" required>
+            </label>
+            <label class="field">Email
+              <input type="email" name="email" maxlength="200" autocomplete="email" required>
+            </label>
+            <label class="field">Phone <span class="hint">With country code</span>
+              <input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="+82 10 0000 0000">
+            </label>
+            <label class="field">Company or venture <span class="hint">Optional</span>
+              <input type="text" name="company" maxlength="120" autocomplete="organization">
+            </label>
+            <label class="field wide">Website or LinkedIn <span class="hint">Optional</span>
+              <input type="url" name="websiteUrl" maxlength="200" placeholder="https://">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Consent</legend>
+          <span class="legend-note">Three separate choices under Korea's Personal Information Protection Act. You can proceed with the first one alone.</span>
+
+          <div class="consent">
+            <label>
+              <input type="checkbox" name="consentPrivacy" required>
+              <span>I agree to JBRO collecting and using my information to answer this enquiry.<span class="tag">Required</span></span>
+            </label>
+            <p>Items: name, email, phone, nationality, current country, target country, business stage, industry, capital range, timing, family, service needs, language, notes. Purpose: replying to this enquiry, preparing a route memo, and follow-up about this enquiry. Retention: 6 months from submission, then deleted. You may refuse; without this consent we cannot reply through the form. Contact <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a> for access, correction or deletion.</p>
+          </div>
+
+          <div class="consent">
+            <label>
+              <input type="checkbox" name="consentPartner">
+              <span>I agree that JBRO may share my enquiry with the licensed partners listed below.<span class="tag opt">Optional</span></span>
+            </label>
+            <p>Recipients: Sleek Tech Pte Ltd; Osome Pte Ltd; Aspire FT Pte Ltd; Airwallex; Lanturn Pte Ltd; JustCo; Fastfive Co., Ltd.; K-Visa; A1 Administrative Office (InvestKorea); Vision Administrative Office (VISAS KOREA); Hope Ilho Administrative Office. Shared items: name, email, phone, nationality, target country, business stage, capital range, timing and service needs. Purpose: preparing a quote, consultation and service guidance. Retention: 6 months from the date of provision. You may refuse, and JBRO will proceed on its own without sharing your details.</p>
+          </div>
+
+          <div class="consent">
+            <label>
+              <input type="checkbox" name="consentMarketing">
+              <span>Send me occasional guides and updates on Korea and Singapore set-up.<span class="tag opt">Optional</span></span>
+            </label>
+            <p>Email only, roughly once a month, unsubscribe any time from the link in the email.</p>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="submit-row">
+          <button class="btn" type="submit" id="submit">Send my diagnostic</button>
+          <small>We reply to every enquiry within one business day. No payment is taken here.</small>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </form>
+
+      <section id="confirmation" hidden aria-live="polite" tabindex="-1">
+        <h2>Enquiry received</h2>
+        <p>Thank you — your diagnostic is with us. Keep this reference:</p>
+        <span id="receipt"></span>
+        <p>We reply within one business day, in the language you chose. If you do not hear from us, email <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a> with this reference.</p>
+        <p><a class="btn secondary" href="../">Back to JBRO Capital</a></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions we get before the first call</h2>
+      <details class="faq"><summary>Do you file the visa or company documents yourselves?</summary><p>No. In Korea, immigration applications are filed only by a registered immigration agent or a lawyer, and corporate registration by a licensed professional; in Singapore, incorporation and work-pass submission are done by ACRA-registered corporate service providers and MOM-licensed agencies. We prepare, coordinate and accompany — the licensed partner files, and you contract with them directly.</p></details>
+      <details class="faq"><summary>How much capital do I need for a Korean D-8 visa?</summary><p>In principle a foreign-invested company needs an investment of at least KRW 100 million, and the origin of the funds and the substance of the business are examined together. Smaller or staged structures exist for some routes, and we tell you honestly when a route is not open at your budget.</p></details>
+      <details class="faq"><summary>I am not in Korea yet — can I still use the startup (D-8-4) route?</summary><p>The OASIS programme that earns points for D-8-4 requires lawful residence in Korea, so most founders arrive on a short-stay or D-10-2 basis first. That makes the order of steps matter, and it is one of the first things the route memo covers.</p></details>
+      <details class="faq"><summary>What does the free part actually include?</summary><p>A reply within one business day and answers to your specific route questions. The written route memo, the side-by-side partner quotes and any hands-on coordination are the paid packages — you decide after you have read the free reply.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-row">
+    <span>JBRO CAPITAL PTE. LTD. · Singapore UEN 202410383Z · Seoul desk · <a href="mailto:jbkim@jbrocap.com">jbkim@jbrocap.com</a></span>
+    <span><a href="../">jbrocap.com</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../corporate-verification.html">Corporate verification</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const API = "https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g";
+
+  const form = document.getElementById("diagnostic");
+  const submit = document.getElementById("submit");
+  const error = document.getElementById("error");
+  const confirmation = document.getElementById("confirmation");
+  const receipt = document.getElementById("receipt");
+
+  // ---- country lists -------------------------------------------------------
+  const countries = [
+    ["United States","United States"],["United Kingdom","United Kingdom"],["Canada","Canada"],["Australia","Australia"],
+    ["New Zealand","New Zealand"],["Ireland","Ireland"],["Germany","Germany"],["France","France"],["Netherlands","Netherlands"],
+    ["Belgium","Belgium"],["Spain","Spain"],["Portugal","Portugal"],["Italy","Italy"],["Switzerland","Switzerland"],
+    ["Austria","Austria"],["Sweden","Sweden"],["Norway","Norway"],["Denmark","Denmark"],["Finland","Finland"],
+    ["Poland","Poland"],["Czechia","Czechia"],["Hungary","Hungary"],["Romania","Romania"],["Greece","Greece"],
+    ["Ukraine","Ukraine"],["Russia","Russia"],["Turkey","Türkiye"],["Israel","Israel"],["United Arab Emirates","United Arab Emirates"],
+    ["Saudi Arabia","Saudi Arabia"],["Qatar","Qatar"],["Egypt","Egypt"],["Morocco","Morocco"],["Nigeria","Nigeria"],
+    ["Kenya","Kenya"],["South Africa","South Africa"],["India","India"],["Pakistan","Pakistan"],["Bangladesh","Bangladesh"],
+    ["Sri Lanka","Sri Lanka"],["Nepal","Nepal"],["China","China"],["Hong Kong","Hong Kong SAR"],["Taiwan","Taiwan"],
+    ["Japan","Japan"],["South Korea","South Korea"],["Mongolia","Mongolia"],["Singapore","Singapore"],["Malaysia","Malaysia"],
+    ["Indonesia","Indonesia"],["Philippines","Philippines"],["Thailand","Thailand"],["Vietnam","Vietnam"],["Cambodia","Cambodia"],
+    ["Myanmar","Myanmar"],["Kazakhstan","Kazakhstan"],["Uzbekistan","Uzbekistan"],["Brazil","Brazil"],["Argentina","Argentina"],
+    ["Chile","Chile"],["Colombia","Colombia"],["Peru","Peru"],["Mexico","Mexico"],["Other","Other"]
+  ];
+  for (const select of document.querySelectorAll("select[data-countries]")) {
+    select.add(new Option("Choose a country", ""));
+    for (const [value, label] of countries) select.add(new Option(label, value));
+  }
+
+  // ---- attribution ---------------------------------------------------------
+  const params = new URLSearchParams(location.search);
+  const pkg = ["asia1","asia2","asia3"].includes((params.get("pkg") || "").toLowerCase()) ? (params.get("pkg") || "").toLowerCase() : "";
+  const ref = (params.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
+  const utm = ["source","medium","campaign"].map(k => {
+    const v = (params.get("utm_" + k) || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 24);
+    return v ? "utm_" + k + "=" + v : "";
+  }).filter(Boolean).join("&");
+
+  for (const link of document.querySelectorAll("[data-pkg]")) {
+    link.addEventListener("click", () => { form.dataset.pkg = link.dataset.pkg; });
+  }
+
+  // ---- helpers -------------------------------------------------------------
+  const value = name => {
+    const el = form.elements[name];
+    if (!el) return "";
+    if (el instanceof RadioNodeList) return el.value || "";
+    return (el.value || "").trim();
+  };
+  const checked = name => {
+    const el = form.elements[name];
+    return el instanceof RadioNodeList ? [...el].some(i => i.checked) ? [...el].find(i => i.checked).value : "" : (el.checked ? "yes" : "no");
+  };
+  const cut = (text, limit) => text.length > limit ? text.slice(0, limit) : text;
+  const neededBy = () => {
+    const timing = value("timing");
+    const days = timing === "1 month" ? 30 : timing === "3 months" ? 90 : timing === "6 months" ? 180 : 180;
+    const d = new Date(Date.now() + days * 86400000);
+    return d.toISOString().slice(0, 10);
+  };
+  const answers = () => ({
+    goal: value("goal"),
+    currentCountry: value("currentCountry"),
+    nationality: value("nationality"),
+    target: value("target"),
+    stage: value("stage"),
+    industry: value("industry"),
+    team: value("team") || "not specified",
+    budget: value("budget"),
+    timing: value("timing"),
+    family: value("family") || "not specified",
+    krVisa: value("krVisa") || "not sure",
+    sgPass: value("sgPass") || "not sure",
+    needs: [...form.querySelectorAll("input[name=needs]:checked")].map(i => i.value),
+    language: value("language"),
+    note: value("note"),
+    contact: value("contact"),
+    email: value("email"),
+    phone: value("phone"),
+    company: value("company"),
+    websiteUrl: value("websiteUrl"),
+    consentPrivacy: form.elements.consentPrivacy.checked,
+    consentPartner: form.elements.consentPartner.checked,
+    consentMarketing: form.elements.consentMarketing.checked
+  });
+
+  function summary(a) {
+    return [
+      "Goal: " + a.goal,
+      "Now in / nationality: " + a.currentCountry + " / " + a.nationality,
+      "Target: " + a.target,
+      "Stage: " + a.stage + " · Industry: " + a.industry,
+      "Team: " + a.team + " · Capital: " + a.budget + " · Timing: " + a.timing + " · Family: " + a.family,
+      "Considering: Korea " + a.krVisa + " / Singapore " + a.sgPass,
+      "Needs: " + (a.needs.length ? a.needs.join(", ") : "not specified"),
+      "Language: " + a.language,
+      a.note ? "Note: " + a.note : "",
+      "Name: " + a.contact,
+      "Email: " + a.email,
+      a.phone ? "Phone: " + a.phone : "",
+      a.company ? "Company: " + a.company : "",
+      a.websiteUrl ? "Web: " + a.websiteUrl : "",
+      "Consent: privacy=" + (a.consentPrivacy ? "yes" : "no") + " partner-share=" + (a.consentPartner ? "yes" : "no") + " marketing=" + (a.consentMarketing ? "yes" : "no"),
+      (ref ? "ref=" + ref : ""),
+      utm
+    ].filter(Boolean).join("\r\n");
+  }
+
+  function mailtoHref() {
+    const a = answers();
+    const subject = "Asia setup diagnostic" + (ref ? " (" + ref + ")" : "");
+    return "mailto:jbkim@jbrocap.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary(a));
+  }
+
+  // ---- payload for the JBRO intake function --------------------------------
+  let lastPayload = "";
+  let requestKey = "";
+
+  function payload() {
+    const a = answers();
+    const activePkg = form.dataset.pkg || pkg;
+    const target = a.target || "Korea or Singapore";
+    const item = cut("[ASIA-SETUP" + (activePkg ? " " + activePkg.toUpperCase() : "") + "] " + target + " - " + a.goal, 180);
+    const location = cut(a.currentCountry + " -> " + target, 100);
+    const condition = cut("Budget " + a.budget + "; Needs " + (a.needs.length ? a.needs.join(", ") : "not specified"), 100);
+    const notes = cut([
+      "Phone: " + (a.phone || "-"),
+      "Nationality: " + a.nationality,
+      "Stage: " + a.stage,
+      "Industry: " + a.industry,
+      "Team: " + a.team,
+      "Timing: " + a.timing,
+      "Family: " + a.family,
+      "KR visa: " + a.krVisa,
+      "SG pass: " + a.sgPass,
+      "Language: " + a.language,
+      "Company: " + (a.company || "-"),
+      "Web: " + (a.websiteUrl || "-"),
+      "Note: " + (a.note || "-"),
+      "Consent: privacy=yes partner=" + (a.consentPartner ? "yes" : "no") + " marketing=" + (a.consentMarketing ? "yes" : "no"),
+      "ref=" + (ref || "-"),
+      utm
+    ].filter(Boolean).join(" | "), 500);
+    return {
+      requestKey,
+      kind: "rfq",
+      language: "en",
+      originPage: "direct",
+      channel: "direct",
+      consent: true,
+      authorized: false,
+      website: value("website"),
+      company: cut(a.company || a.contact || "Individual", 120),
+      contact: cut(a.contact, 100),
+      email: a.email.toLowerCase(),
+      item,
+      quantity: cut("Team " + a.team, 40),
+      location,
+      neededBy: neededBy(),
+      condition,
+      notes
+    };
+  }
+
+  function showError(html) {
+    error.innerHTML = html;
+    error.hidden = false;
+  }
+
+  form.hidden = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    error.hidden = true;
+
+    if (!form.reportValidity()) {
+      showError("Please complete the highlighted fields.");
+      return;
+    }
+    if (value("website")) return; // honeypot
+
+    const body = payload();
+    const serialized = JSON.stringify(body);
+    if (serialized !== lastPayload || !requestKey) {
+      requestKey = (crypto.randomUUID && crypto.randomUUID()) || fallbackUuid();
+      body.requestKey = requestKey;
+    }
+    lastPayload = JSON.stringify(body);
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+
+    try {
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && /^JB-[0-9A-F]{16}$/.test(result.receipt || "")) {
+        receipt.textContent = result.receipt;
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+        return;
+      }
+      if (response.status === 400) {
+        showError("Something in the form was not accepted. Please check the required fields and try again, or <a href=\"" + mailtoHref() + "\">send the same answers by email</a>.");
+        requestKey = "";
+        return;
+      }
+      if (response.status === 429) {
+        showError("Too many enquiries from this connection just now. Try again in a few minutes, or <a href=\"" + mailtoHref() + "\">send the same answers by email</a>.");
+        return;
+      }
+      showError("We could not confirm receipt. Please try again, or <a href=\"" + mailtoHref() + "\">send the same answers by email</a>.");
+      requestKey = "";
+    } catch (failure) {
+      showError("The connection failed. Please try again, or <a href=\"" + mailtoHref() + "\">send the same answers by email</a>.");
+      requestKey = "";
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Send my diagnostic";
+    }
+  });
+
+  function fallbackUuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+})();
+</script>
+</body>
+</html>
