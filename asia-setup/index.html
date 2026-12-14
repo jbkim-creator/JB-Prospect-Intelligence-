@@ -310,7 +310,7 @@
         <p>This form needs JavaScript. You can email the same answers to <a href="mailto:jbkim@jbrocap.com?subject=Asia%20setup%20diagnostic">jbkim@jbrocap.com</a> and we will reply within one business day.</p>
       </noscript>
 
-      <form id="diagnostic" method="post" action="mailto:jbkim@jbrocap.com" novalidate hidden>
+      <form id="diagnosticForm" method="post" action="mailto:jbkim@jbrocap.com" novalidate hidden>
         <fieldset>
           <legend>1. Your plan</legend>
           <span class="legend-note">What are you trying to get done in the next six months?</span>
@@ -540,7 +540,7 @@
   const API = "https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake";
   const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g";
 
-  const form = document.getElementById("diagnostic");
+  const form = document.getElementById("diagnosticForm");
   const submit = document.getElementById("submit");
   const error = document.getElementById("error");
   const confirmation = document.getElementById("confirmation");
@@ -586,10 +586,6 @@
     if (!el) return "";
     if (el instanceof RadioNodeList) return el.value || "";
     return (el.value || "").trim();
-  };
-  const checked = name => {
-    const el = form.elements[name];
-    return el instanceof RadioNodeList ? [...el].some(i => i.checked) ? [...el].find(i => i.checked).value : "" : (el.checked ? "yes" : "no");
   };
   const cut = (text, limit) => text.length > limit ? text.slice(0, limit) : text;
   const neededBy = () => {
