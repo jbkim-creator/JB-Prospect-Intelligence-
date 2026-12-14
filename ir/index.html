@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F172A">
+<title>JBRO · 48시간 영문 IR·바이어 제안서 제작</title>
+<meta name="description" content="국문 소개서·홈페이지 링크만 주시면 해외 바이어가 3분 만에 이해하는 영문 IR·제안서로 48시간 안에 완성합니다. JBRO GLOBAL DECK · 48H EXPRESS.">
+<style>
+  /* ============ tokens ============ */
+  :root{
+    color-scheme: light dark;
+    --bg:#F8FAFC;
+    --bg-soft:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F5F9;
+    --ink:#0F172A;
+    --ink-2:#1E293B;
+    --muted:#5A6478;
+    --muted-2:#7C879B;
+    --line:rgba(15,23,42,.10);
+    --line-strong:rgba(15,23,42,.16);
+    --blue:#2563EB;
+    --blue-strong:#1D4ED8;
+    --btn-blue:#2563EB;
+    --btn-blue-hover:#1D4ED8;
+    --blue-soft:rgba(37,99,235,.09);
+    --head-bg:rgba(248,250,252,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 36px -12px rgba(15,23,42,.14);
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:Pretendard,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --max:1140px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B1220;
+      --bg-soft:#0F172A;
+      --surface:#111B2E;
+      --surface-2:#16223A;
+      --ink:#F8FAFC;
+      --ink-2:#E2E8F0;
+      --muted:#9AA8BE;
+      --muted-2:#7E8DA5;
+      --line:rgba(248,250,252,.10);
+      --line-strong:rgba(248,250,252,.18);
+      --blue:#60A5FA;
+      --blue-strong:#3B82F6;
+      --btn-blue:#2563EB;
+      --btn-blue-hover:#1D4ED8;
+      --blue-soft:rgba(96,165,250,.13);
+      --head-bg:rgba(11,18,32,.82);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+
+  /* ============ base ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--blue-soft);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+  .mono{font-family:var(--mono);letter-spacing:0;font-variant-ligatures:none}
+  .section{padding:clamp(52px,7.5vw,92px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);margin:0;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;flex:0 0 auto}
+  h2{
+    font-size:clamp(23px,3.3vw,33px);line-height:1.3;letter-spacing:-.032em;
+    font-weight:750;margin:14px 0 0;
+  }
+  h3{letter-spacing:-.02em}
+  .sec-lead{color:var(--muted);margin:12px 0 0;font-size:clamp(14.5px,1.5vw,16px);max-width:44em}
+  .sec-head{max-width:46rem}
+
+  /* ============ header ============ */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:var(--head-bg);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;gap:18px;min-height:60px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;flex:0 0 auto;min-width:0}
+  .brand-mark{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.2em}
+  .brand-sub{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .head-nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--muted)}
+  .head-nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+  .head-nav a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+  .head-cta{margin-left:auto;flex:0 0 auto}
+  .head-nav + .head-cta{margin-left:0}
+  @media (max-width:859px){
+    .head-nav{display:none}
+    .head-cta{margin-left:auto}
+  }
+
+  /* ============ buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 20px;border-radius:10px;border:1px solid transparent;
+    font-size:14.5px;font-weight:650;line-height:1.2;text-decoration:none;
+    cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease,color .18s ease;
+    min-width:0;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--btn-blue);color:#fff;box-shadow:0 6px 18px -8px rgba(37,99,235,.7)}
+  .btn-primary:hover{background:var(--btn-blue-hover);color:#fff}
+  .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-sm{padding:9px 14px;font-size:13px;border-radius:9px}
+  .btn .arr{font-family:var(--mono);font-size:13px;opacity:.75}
+
+  /* ============ hero ============ */
+  .hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,74px) 0 clamp(40px,5vw,64px)}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:78%;
+    background:
+      radial-gradient(46% 60% at 22% 30%, var(--blue-soft), transparent 70%),
+      radial-gradient(38% 52% at 84% 12%, rgba(37,99,235,.06), transparent 72%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+    opacity:.32;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,5vw,54px);align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;
+    color:var(--ink-2);text-transform:uppercase;box-shadow:0 1px 0 rgba(15,23,42,.03);
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);flex:0 0 auto}
+  h1{
+    font-size:clamp(28px,4.6vw,46px);line-height:1.26;letter-spacing:-.038em;
+    font-weight:800;margin:20px 0 0;text-wrap:balance;
+  }
+  h1 .em{
+    background:linear-gradient(transparent 64%, var(--blue-soft) 64%);
+    padding:0 .04em;
+  }
+  .lede{font-size:clamp(14.8px,1.6vw,17px);line-height:1.75;color:var(--muted);margin:18px 0 0;max-width:33em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:26px;padding-top:18px;
+    border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px;min-width:0}
+  .hero-meta b{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--ink);letter-spacing:0}
+
+  /* hero art */
+  .hero-art{width:100%;height:auto;max-width:520px;margin:0 auto;color:var(--ink)}
+  .art-sheet{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  .art-sheet-back{fill:var(--surface);stroke:var(--line);stroke-width:1;opacity:.55}
+  .art-rule{stroke:var(--line-strong);stroke-width:1}
+  .art-title{fill:var(--ink)}
+  .art-line{fill:var(--line-strong)}
+  .art-line-soft{fill:var(--line)}
+  .art-accent{fill:var(--blue)}
+  .art-blue-block{fill:var(--blue-soft);stroke:none}
+  .art-label{fill:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.16em}
+  .art-mono{fill:var(--ink);font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .art-pill{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  .art-pill-text{fill:var(--ink-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
+  .art-tick{stroke:var(--blue);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:879px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-art{max-width:400px;margin:8px auto 0;order:2}
+    .hero-copy{order:1}
+  }
+
+  /* ============ stats ============ */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    overflow:hidden;box-shadow:var(--shadow);margin-top:clamp(30px,5vw,48px);
+  }
+  .stat{padding:20px 22px;border-right:1px solid var(--line);min-width:0}
+  .stat:last-child{border-right:0}
+  .stat-num{font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .stat-num small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .stat-label{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  @media (max-width:639px){
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .stat{border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;padding:15px 18px}
+    .stat:last-child{border-bottom:0}
+    .stat-label{margin-top:0}
+  }
+
+  /* ============ why ============ */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(26px,4vw,38px)}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:11px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(20px,2.4vw,26px);
+  }
+  .card:hover{border-color:var(--line-strong)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card-icon{width:34px;height:34px;color:var(--blue);flex:0 0 auto}
+  .card-num{font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:.12em}
+  .card h3{font-size:16.5px;line-height:1.45;margin:2px 0 0;font-weight:700}
+  .card p{margin:0;font-size:14px;line-height:1.72;color:var(--muted)}
+  @media (max-width:859px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+  /* ============ compare ============ */
+  .compare{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);
+  }
+  .compare-col{padding:clamp(20px,2.6vw,26px);min-width:0}
+  .compare-col + .compare-col{border-left:1px solid var(--line)}
+  .compare-col.is-jbro{background:var(--blue-soft)}
+  .compare-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:8px;
+  }
+  .compare-col.is-jbro .compare-label{color:var(--blue)}
+  .compare ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .compare li{display:flex;gap:10px;font-size:13.8px;line-height:1.6;color:var(--muted);min-width:0}
+  .compare-col.is-jbro li{color:var(--ink-2)}
+  .mark{flex:0 0 auto;width:15px;height:15px;margin-top:4px;color:var(--muted-2)}
+  .compare-col.is-jbro .mark{color:var(--blue)}
+  @media (max-width:679px){
+    .compare{grid-template-columns:minmax(0,1fr)}
+    .compare-col + .compare-col{border-left:0;border-top:1px solid var(--line)}
+  }
+
+  /* ============ packages ============ */
+  .tier-switch{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    margin-top:clamp(24px,3.6vw,34px);padding:6px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  }
+  .tier-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:13px 8px;border:0;border-radius:9px;background:transparent;
+    color:var(--muted);cursor:pointer;min-width:0;text-align:center;
+    transition:background .18s ease,color .18s ease;
+  }
+  .tier-btn:hover{color:var(--ink);background:var(--surface-2)}
+  .tier-btn .t-name{font-size:13.5px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+  .tier-btn .t-price{font-family:var(--mono);font-size:10.5px;letter-spacing:0;opacity:.85}
+  .tier-btn[aria-selected="true"]{background:var(--btn-blue);color:#fff;box-shadow:0 6px 16px -10px rgba(37,99,235,.9)}
+  .tier-btn[aria-selected="true"] .t-price{opacity:.9}
+  .tier-btn .t-flag{
+    font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:1px 6px;border-radius:999px;
+    background:var(--blue-soft);color:var(--blue);margin-top:3px;
+  }
+  .tier-btn[aria-selected="true"] .t-flag{background:rgba(255,255,255,.18);color:#fff}
+
+  .panel{
+    margin-top:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);
+    padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);
+  }
+  .panel:focus{outline:none}
+  .panel-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,3.6vw,40px)}
+  .panel-head{min-width:0}
+  .panel-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .panel-kicker h3{font-size:clamp(19px,2.4vw,24px);margin:0;font-weight:750;letter-spacing:-.025em}
+  .pill{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
+  .pill.is-rec{background:var(--btn-blue);border-color:transparent;color:#fff}
+  .panel-tagline{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+  .price{font-family:var(--mono);font-size:clamp(27px,4vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+  .price .won{font-size:.46em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .price-note{font-size:12px;color:var(--muted-2);margin-top:8px}
+  .kv{display:grid;gap:0;margin:18px 0 0;border-top:1px solid var(--line)}
+  .kv div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .kv dt{color:var(--muted);margin:0;flex:0 0 auto}
+  .kv dd{margin:0;text-align:right;font-weight:600;min-width:0}
+  .kv dd.mono{font-family:var(--mono);font-weight:600;letter-spacing:0}
+  .deliv-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .deliv{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+  .deliv li{display:flex;gap:10px;font-size:14.3px;line-height:1.6;min-width:0}
+  .deliv .chk{flex:0 0 auto;width:16px;height:16px;margin-top:4px;color:var(--blue)}
+  .fit{
+    display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-2);
+    font-size:13px;color:var(--ink-2);line-height:1.6;margin:0 0 18px;
+  }
+  .fit b{font-weight:650;color:var(--muted);flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .note-line{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+    margin-top:14px;padding:12px 16px;border-radius:12px;
+    border:1px dashed var(--line-strong);background:var(--bg-soft);
+    font-size:12.8px;color:var(--muted);
+  }
+  .note-line b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  @media (max-width:819px){.panel-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:559px){
+    .tier-switch{grid-template-columns:minmax(0,1fr);gap:4px}
+    .tier-btn{flex-direction:row;justify-content:space-between;padding:11px 14px;text-align:left;gap:10px}
+    .tier-btn .t-name{flex:1 1 auto}
+    .tier-btn .t-flag{margin-top:0}
+  }
+
+  /* ============ matrix ============ */
+  .table-wrap{
+    margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;
+  }
+  table{border-collapse:collapse;width:100%;min-width:600px;font-size:13.6px}
+  caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:14px 16px 0}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap}
+  thead th small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:2px}
+  tbody th{font-weight:500;color:var(--ink-2);width:34%}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.cell{text-align:center;width:22%}
+  .yes{display:inline-flex;width:18px;height:18px;color:var(--blue)}
+  .na{color:var(--muted-2);font-family:var(--mono);font-size:12px}
+  .col-pro{background:var(--blue-soft)}
+  tfoot td,tfoot th{border-top:1px solid var(--line);background:var(--surface-2);font-weight:650}
+  tfoot td.cell{font-family:var(--mono);font-size:12.5px}
+
+  /* ============ steps ============ */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
+  .step{
+    position:relative;min-width:0;padding:22px;border:1px solid var(--line);
+    border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px;
+  }
+  .step::before{
+    content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--blue),transparent);
+  }
+  .step-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .step-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--blue)}
+  .step-tag{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:2px 7px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);white-space:nowrap;
+  }
+  .step h3{font-size:15.5px;margin:0;line-height:1.4;font-weight:700}
+  .step p{margin:0;font-size:13.5px;line-height:1.68;color:var(--muted)}
+  @media (max-width:899px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:559px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+  /* ============ samples ============ */
+  .seg{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    margin-top:clamp(24px,3.6vw,32px);padding:6px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  }
+  .seg-btn{
+    padding:12px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);
+    font-size:12.8px;font-weight:600;line-height:1.35;cursor:pointer;min-width:0;
+    transition:background .18s ease,color .18s ease;
+  }
+  .seg-btn:hover{color:var(--ink);background:var(--surface-2)}
+  .seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  .doc{
+    margin-top:12px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .doc-bar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:11px 16px;border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .doc-bar .dots{display:flex;gap:4px;flex:0 0 auto}
+  .doc-bar .dots i{width:6px;height:6px;border-radius:50%;background:var(--line-strong);display:block}
+  .doc-bar .spacer{margin-left:auto}
+  .doc-body{padding:clamp(20px,3.6vw,40px);min-width:0}
+  .sample-meta{
+    display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;
+  }
+  .sample-meta .blue{color:var(--blue)}
+  .sample-title{font-size:clamp(19px,2.7vw,26px);line-height:1.35;letter-spacing:-.028em;margin:0;font-weight:750;text-wrap:balance}
+  .sample-sub{color:var(--muted);font-size:14px;margin:8px 0 0}
+  .sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3.2vw,36px);margin-top:22px;border-top:1px solid var(--line)}
+  .sample-sec{padding:18px 0 0;min-width:0}
+  .sample-sec h4{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 8px;font-weight:600;
+  }
+  .sample-sec p{margin:0;font-size:14px;line-height:1.72;color:var(--ink-2)}
+  .sample-sec ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .sample-sec li{position:relative;padding-left:14px;font-size:14px;line-height:1.65;color:var(--ink-2)}
+  .sample-sec li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+  .ph{
+    font-family:var(--mono);font-size:.92em;color:var(--blue);background:var(--blue-soft);
+    padding:0 3px;border-radius:3px;white-space:nowrap;
+  }
+  .sample-foot{
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted-2);display:flex;flex-wrap:wrap;gap:6px 16px;
+  }
+  .slides{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+  .slides li{
+    display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;
+    padding:12px 0;border-bottom:1px solid var(--line);min-width:0;
+  }
+  .slides .n{font-family:var(--mono);font-size:11.5px;color:var(--blue);letter-spacing:.06em;padding-top:2px}
+  .slides .t{font-size:14.4px;font-weight:650;line-height:1.45;display:block}
+  .slides .d{font-size:12.8px;color:var(--muted);line-height:1.55;display:block;margin-top:2px}
+  .mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px;min-width:0}
+  .mail-head{display:grid;gap:0;background:var(--surface-2);border-bottom:1px solid var(--line);padding:12px 16px;font-size:12.5px}
+  .mail-row{display:flex;gap:10px;padding:2px 0;color:var(--muted);min-width:0}
+  .mail-row b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);flex:0 0 52px;padding-top:2px}
+  .mail-row span{color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+  .mail-body{padding:16px;font-size:14px;line-height:1.78;color:var(--ink-2)}
+  .mail-body p{margin:0 0 12px}
+  .mail-body p:last-child{margin-bottom:0}
+  .mail-sign{color:var(--muted);font-size:13px;line-height:1.7}
+  @media (max-width:699px){
+    .sample-grid{grid-template-columns:minmax(0,1fr)}
+    .seg{grid-template-columns:minmax(0,1fr);gap:4px}
+    .seg-btn{text-align:left;padding:11px 14px}
+  }
+
+  /* ============ faq ============ */
+  .faq{margin-top:clamp(24px,3.4vw,32px);border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;
+    padding:17px 2px;font-size:15px;font-weight:650;line-height:1.5;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;font-family:var(--mono);font-size:16px;color:var(--blue);line-height:1.3}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{margin:0;padding:0 2px 20px;color:var(--muted);font-size:14.2px;line-height:1.75;max-width:52em}
+
+  /* ============ cta ============ */
+  .cta-section{padding:clamp(40px,6vw,72px) 0 calc(28px + env(safe-area-inset-bottom))}
+  .cta-card{
+    position:relative;overflow:hidden;border-radius:22px;
+    padding:clamp(26px,5vw,56px);
+    background:linear-gradient(152deg,#0F172A 0%,#1E293B 62%,#16233D 100%);
+    color:#F8FAFC;border:1px solid rgba(248,250,252,.14);
+    box-shadow:0 30px 70px -34px rgba(15,23,42,.55);
+  }
+  .cta-card::before{
+    content:"";position:absolute;inset:auto -20% -60% 40%;height:120%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(37,99,235,.42), transparent 70%);
+    pointer-events:none;
+  }
+  .cta-card::after{
+    content:"48H";position:absolute;top:-10px;right:12px;
+    font-family:var(--mono);font-size:clamp(80px,16vw,150px);font-weight:700;
+    color:rgba(248,250,252,.045);letter-spacing:-.06em;line-height:1;pointer-events:none;
+  }
+  .cta-inner{position:relative;z-index:1;max-width:44rem}
+  .cta-card .eyebrow{color:#93C5FD}
+  .cta-card h2{color:#F8FAFC;margin-top:12px}
+  .cta-card p{color:#C9D5E8;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.75;margin:14px 0 0}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .cta-card .btn-primary{background:#2563EB}
+  .cta-card .btn-primary:hover{background:#3B82F6}
+  .btn-outline-light{border-color:rgba(248,250,252,.28);color:#F8FAFC;background:transparent}
+  .btn-outline-light:hover{border-color:rgba(248,250,252,.6);background:rgba(248,250,252,.06)}
+  .cta-mail-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#9FB3D1;margin-top:12px}
+  .cta-sig{
+    display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:flex-end;
+    margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:1px solid rgba(248,250,252,.16);
+    position:relative;z-index:1;
+  }
+  .sig-name{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+  .sig-role{font-size:12.5px;color:#A9BAD4;margin-top:2px}
+  .sig-mail{font-family:var(--mono);font-size:12px;color:#C9D5E8;text-decoration:none;border-bottom:1px solid rgba(201,213,232,.35);padding-bottom:2px}
+  .sig-mail:hover{color:#fff;border-bottom-color:#fff}
+  .prompt-line{margin:16px 0 0;font-size:12.8px;position:relative;z-index:1}
+  .prompt-line a{color:#BBD1FF;text-decoration:none;border-bottom:1px solid rgba(187,209,255,.42);padding-bottom:1px}
+  .prompt-line a:hover{color:#fff;border-bottom-color:#fff}
+  .site-footer{padding:22px 0 10px;border-top:1px solid var(--line);margin-top:clamp(28px,4vw,40px)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:11.5px;color:var(--muted-2);font-family:var(--mono);letter-spacing:.03em}
+  .foot-in span{min-width:0}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="JBRO GLOBAL DECK 홈으로">
+      <span class="brand-mark">JBRO</span>
+      <span class="brand-sub">Global Deck · 48H</span>
+    </a>
+    <nav class="head-nav" aria-label="섹션 바로가기">
+      <a href="#why">왜 JBRO</a>
+      <a href="#packages">패키지</a>
+      <a href="#process">프로세스</a>
+      <a href="#samples">샘플</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="#contact">48H 문의</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="dot" aria-hidden="true"></span>JBRO GLOBAL DECK · 48H EXPRESS</p>
+          <h1>해외 바이어가 <span class="em">3분</span> 만에 이해하는 영문 IR·제안서,<br><span class="em">48시간</span> 안에 완성합니다.</h1>
+          <p class="lede">국문 소개서나 홈페이지 링크만 주시면, 무역·B2B 실무 맥락을 살린 영문 바이어 덱으로 즉시 재구조화합니다. 문장을 옮기는 번역이 아니라, 바이어가 다음 단계를 결정하도록 만드는 문서입니다.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#packages">패키지 보기 <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#contact">제작 문의하기</a>
+          </div>
+          <div class="hero-meta">
+            <span>납기 <b>48H – 5영업일</b></span>
+            <span>산출물 <b>PDF · PPT · WEB</b></span>
+            <span>언어 <b>EN</b> (JP·CN 옵션)</span>
+          </div>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 560 440" role="img" aria-labelledby="artTitle artDesc">
+          <title id="artTitle">국문 자료가 영문 바이어 브리프로 바뀌는 모습</title>
+          <desc id="artDesc">국문 소개서에서 영문 바이어 1페이지 브리프로 재구성되고, 48시간 납기 표시가 붙은 예시 그림입니다.</desc>
+          <g transform="rotate(-7 300 230)" opacity=".9">
+            <rect class="art-sheet-back" x="150" y="70" width="290" height="340" rx="14"/>
+          </g>
+          <g transform="rotate(-3.5 320 220)" opacity=".95">
+            <rect class="art-sheet-back" x="178" y="56" width="290" height="340" rx="14"/>
+          </g>
+          <g>
+            <rect class="art-sheet" x="196" y="38" width="300" height="356" rx="14"/>
+            <text class="art-label" x="220" y="72">JBRO · BUYER BRIEF</text>
+            <text class="art-label" x="448" y="72" text-anchor="end">01 / 01</text>
+            <line class="art-rule" x1="220" y1="84" x2="472" y2="84"/>
+            <rect class="art-title" x="220" y="100" width="196" height="13" rx="2.5"/>
+            <rect class="art-title" x="220" y="121" width="140" height="13" rx="2.5" opacity=".62"/>
+            <rect class="art-accent" x="220" y="150" width="40" height="4" rx="2"/>
+            <rect class="art-blue-block" x="400" y="98" width="72" height="72" rx="8"/>
+            <path class="art-tick" d="M415 134 l7 7 14-16"/>
+            <text class="art-label" x="436" y="160" text-anchor="middle">CERT.</text>
+
+            <rect class="art-line" x="220" y="172" width="252" height="6" rx="3"/>
+            <rect class="art-line-soft" x="220" y="186" width="230" height="6" rx="3"/>
+            <rect class="art-line-soft" x="220" y="200" width="240" height="6" rx="3"/>
+            <rect class="art-line-soft" x="220" y="214" width="186" height="6" rx="3"/>
+
+            <rect class="art-sheet" x="220" y="238" width="252" height="86" rx="8" stroke-width="1"/>
+            <line class="art-rule" x1="220" y1="266" x2="472" y2="266"/>
+            <rect class="art-line" x="234" y="250" width="60" height="5" rx="2.5"/>
+            <rect class="art-line" x="330" y="250" width="52" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="234" y="278" width="74" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="330" y="278" width="60" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="234" y="296" width="64" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="330" y="296" width="70" height="5" rx="2.5"/>
+
+            <rect class="art-line-soft" x="220" y="342" width="120" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="220" y="354" width="96" height="5" rx="2.5"/>
+
+            <circle cx="438" cy="346" r="34" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".55"/>
+            <circle cx="438" cy="346" r="34" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="150 214" stroke-linecap="round"/>
+            <text class="art-mono" x="438" y="352" text-anchor="middle">48H</text>
+            <text class="art-label" x="438" y="366" text-anchor="middle" font-size="6.5">DELIVERY</text>
+          </g>
+
+          <g>
+            <rect class="art-pill" x="52" y="128" width="104" height="34" rx="17"/>
+            <text class="art-pill-text" x="104" y="149" text-anchor="middle">KO SOURCE</text>
+            <path d="M160 145 h22" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M177 140 l5 5 -5 5" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g>
+            <rect class="art-pill" x="330" y="408" width="182" height="26" rx="13"/>
+            <text class="art-pill-text" x="421" y="425" text-anchor="middle" font-size="8.5">FOB · MOQ · LEAD TIME</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">48<small>H</small></div>
+          <div class="stat-label">Standard 초안 납기 · 자료 전달 후</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3<small>MIN</small></div>
+          <div class="stat-label">바이어가 문서를 이해하는 목표 시간</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">20<small>BUYERS</small></div>
+          <div class="stat-label">Global Turnkey 타겟 바이어 리스트</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why JBRO</p>
+        <h2>번역은 문장을 바꾸고,<br>JBRO는 구매 결정의 순서를 바꿉니다.</h2>
+        <p class="sec-lead">해외 바이어는 스펙 목록보다 “우리 라인에 왜 필요한가”를 먼저 확인합니다. JBRO는 그 순서에 맞춰 문서를 다시 설계합니다.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.4"/>
+            </svg>
+            <span class="card-num">01</span>
+          </div>
+          <h3>단순 번역이 아닌<br>B2B 바이어·투자자 설득 구조</h3>
+          <p>문제 → 제품 → 근거 → 요청의 순서로 문서를 다시 세웁니다. 첫 장에서 결론을 말하고, 마지막 장에서 다음 행동을 분명히 요청합니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/>
+            </svg>
+            <span class="card-num">02</span>
+          </div>
+          <h3>무역·수출·산업재·K-뷰티<br>실무 용어 최적화</h3>
+          <p>Incoterms, MOQ, lead time, certification, private label. 협상 테이블에서 실제로 쓰이는 표현으로 씁니다. 기계번역이 흔드는 뉘앙스는 실무자가 잡습니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8"/><path d="M9 2.5h6"/>
+            </svg>
+            <span class="card-num">03</span>
+          </div>
+          <h3>48시간 초고속 납품</h3>
+          <p>자료 전달 후 48시간 안에 Standard 초안, 72시간 안에 Pro 덱. 전시회·RFQ처럼 일정이 급한 상황에 맞춰 움직입니다.</p>
+        </article>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col">
+          <p class="compare-label">번역만 의뢰하면</p>
+          <ul>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>국문 순서를 그대로 옮긴 영문</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>제품 설명이 문서의 대부분</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>가격·MOQ·리드타임은 따로 정리</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>바이어가 다음 질문을 직접 만들어야 함</li>
+          </ul>
+        </div>
+        <div class="compare-col is-jbro">
+          <p class="compare-label">JBRO와 함께라면</p>
+          <ul>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>바이어가 읽는 순서로 재배열한 구조</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>구매 근거와 예상 반론에 대한 답변 포함</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>스펙·조건을 한 장의 표로 정리</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>JBRO 실무 검수를 거친 문장과 톤</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGES ================= -->
+  <section class="section" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Packages</p>
+        <h2>세 가지 패키지, 하나의 기준 —<br>바이어가 바로 답할 수 있는 문서</h2>
+        <p class="sec-lead">모든 패키지는 JBRO 실무 검수를 거칩니다. 지금 필요한 깊이만큼 고르세요. 티어를 누르면 납기·산출물·추가 옵션을 바로 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="tier-switch" role="tablist" aria-label="패키지 선택" data-tabgroup>
+        <button class="tier-btn" role="tab" id="tab-standard" aria-controls="panel-standard" aria-selected="false" tabindex="-1">
+          <span class="t-name">Standard</span>
+          <span class="t-price">1,500,000원</span>
+        </button>
+        <button class="tier-btn" role="tab" id="tab-pro" aria-controls="panel-pro" aria-selected="true" tabindex="0">
+          <span class="t-name">Pro</span>
+          <span class="t-price">2,500,000원</span>
+          <span class="t-flag">추천</span>
+        </button>
+        <button class="tier-btn" role="tab" id="tab-turnkey" aria-controls="panel-turnkey" aria-selected="false" tabindex="-1">
+          <span class="t-name">Global Turnkey</span>
+          <span class="t-price">3,500,000원</span>
+        </button>
+      </div>
+
+      <div class="panel" id="panel-standard" role="tabpanel" aria-labelledby="tab-standard" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div class="panel-head">
+            <div class="panel-kicker"><h3>Standard</h3><span class="pill">First contact</span></div>
+            <p class="panel-tagline">첫 접촉에서 보낼 수 있는 가장 짧고 단단한 문서.</p>
+            <p class="price">1,500,000<span class="won">원</span></p>
+            <p class="price-note">최종 견적은 작업 범위 확인 후 확정됩니다</p>
+            <dl class="kv">
+              <div><dt>예상 납기</dt><dd class="mono">48시간</dd></div>
+              <div><dt>분량</dt><dd>영문 1~2페이지</dd></div>
+              <div><dt>형식</dt><dd>PDF</dd></div>
+              <div><dt>추가 옵션</dt><dd>일문·중문 버전 (별도 견적)</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="deliv-label">산출물</p>
+            <ul class="deliv">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>영문 1~2p 바이어 1차 제안서</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>영문 콜드메일 템플릿 (제목 + 본문)</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>문서 구조 설계 · 영문 작성 · JBRO 실무 검수</li>
+            </ul>
+            <p class="fit"><b>적합</b>첫 바이어 컨택, 전시회 사전 안내, 카탈로그 대체용 문서가 필요할 때</p>
+            <div class="panel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:jbkim@jbrocap.com?subject=48H%20English%20IR%20%26%20Buyer%20Deck%20Inquiry%20-%20Standard">Standard로 문의</a>
+              <a class="btn btn-ghost btn-sm" href="#samples">산출물 샘플 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" tabindex="0">
+        <div class="panel-grid">
+          <div class="panel-head">
+            <div class="panel-kicker"><h3>Pro</h3><span class="pill is-rec">추천</span><span class="pill">Negotiation</span></div>
+            <p class="panel-tagline">실제 협상 자리에서 쓰는 덱과 답변 준비.</p>
+            <p class="price">2,500,000<span class="won">원</span></p>
+            <p class="price-note">최종 견적은 작업 범위 확인 후 확정됩니다</p>
+            <dl class="kv">
+              <div><dt>예상 납기</dt><dd class="mono">72시간</dd></div>
+              <div><dt>분량</dt><dd>피치덱 10~12장</dd></div>
+              <div><dt>형식</dt><dd>PDF · PPT</dd></div>
+              <div><dt>추가 옵션</dt><dd>일문·중문 버전 · 추가 페이지 (별도 견적)</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="deliv-label">산출물</p>
+            <ul class="deliv">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>영문 피치덱 10~12장</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>제품·스펙 요약표 (1페이지)</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>바이어 Q&amp;A 10선과 답변</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>Standard 산출물 전체 포함</li>
+            </ul>
+            <p class="fit"><b>적합</b>견적·샘플 요청 단계, 파트너 미팅, 담당자 교체 후 처음 덱을 만들어야 할 때</p>
+            <div class="panel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:jbkim@jbrocap.com?subject=48H%20English%20IR%20%26%20Buyer%20Deck%20Inquiry%20-%20Pro">Pro로 문의</a>
+              <a class="btn btn-ghost btn-sm" href="#samples">산출물 샘플 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-turnkey" role="tabpanel" aria-labelledby="tab-turnkey" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div class="panel-head">
+            <div class="panel-kicker"><h3>Global Turnkey</h3><span class="pill">Market entry</span></div>
+            <p class="panel-tagline">문서에서 끝내지 않고, 보낼 곳까지 정리합니다.</p>
+            <p class="price">3,500,000<span class="won">원</span></p>
+            <p class="price-note">최종 견적은 작업 범위 확인 후 확정됩니다</p>
+            <dl class="kv">
+              <div><dt>예상 납기</dt><dd class="mono">5영업일</dd></div>
+              <div><dt>구성</dt><dd>Pro 전체 + 웹 + 바이어 리스트</dd></div>
+              <div><dt>형식</dt><dd>PDF · PPT · 웹 링크</dd></div>
+              <div><dt>추가 옵션</dt><dd>바이어 리스트 확장 (별도 견적)</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="deliv-label">산출물</p>
+            <ul class="deliv">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>Pro 전체 (피치덱 · 스펙표 · Q&amp;A 10선)</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>영문 1페이지 소개 웹 (링크 배포용)</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>타겟 해외 바이어 20곳 리스트 (회사 · 담당 · 접점)</li>
+            </ul>
+            <p class="fit"><b>적합</b>신규 시장 첫 진입, 수출 전담 조직 없이 바이어 접점을 만들어야 할 때</p>
+            <div class="panel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:jbkim@jbrocap.com?subject=48H%20English%20IR%20%26%20Buyer%20Deck%20Inquiry%20-%20Global%20Turnkey">Global Turnkey로 문의</a>
+              <a class="btn btn-ghost btn-sm" href="#samples">산출물 샘플 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note-line"><b>추가 옵션</b>일문·중문 버전, 바이어 리스트 확장, 추가 페이지·수정 범위는 착수 전 협의 후 별도 견적으로 합산됩니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Package comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">구성</th>
+              <th scope="col" class="cell">Standard<small>1,500,000원</small></th>
+              <th scope="col" class="cell col-pro">Pro<small>2,500,000원</small></th>
+              <th scope="col" class="cell">Global Turnkey<small>3,500,000원</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">영문 바이어 제안서</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">영문 콜드메일 템플릿</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">영문 피치덱 (10~12장)</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">제품·스펙 요약표</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">바이어 Q&amp;A 10선</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">영문 1페이지 소개 웹</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">타겟 바이어 20곳 리스트</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">JBRO 실무 검수</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">납기</th>
+              <td class="cell">48시간</td>
+              <td class="cell">72시간</td>
+              <td class="cell">5영업일</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Process · 48H</p>
+        <h2>자료를 주시면, 48시간 뒤에는<br>보낼 수 있는 문서가 있습니다.</h2>
+        <p class="sec-lead">네 단계뿐입니다. 준비해야 할 것은 완벽한 원고가 아니라, 지금 가지고 있는 자료입니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 01</span><span class="step-tag">10분</span></div>
+          <h3>국문 자료·링크 전달</h3>
+          <p>소개서, 카탈로그, 홈페이지 링크, 기존 제안서 중 있는 것만 보내주세요. 정리되어 있지 않아도 됩니다.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 02</span><span class="step-tag">Draft</span></div>
+          <h3>영문 구조 설계·초안 작성</h3>
+          <p>바이어 관점에서 목차와 논리를 다시 짭니다. 스펙은 표로, 주장은 근거와 함께 영문으로 씁니다.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 03</span><span class="step-tag">Review</span></div>
+          <h3>JBRO 실무 검수 및 디자인</h3>
+          <p>무역·산업재 실무자가 용어와 톤을 검수하고, 3분 안에 읽히는 레이아웃으로 정리합니다.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 04</span><span class="step-tag">48H</span></div>
+          <h3>PDF/PPT/웹 최종 납품</h3>
+          <p>필요한 형식으로 전달합니다. 콜드메일 템플릿까지 함께 받아 바로 발송할 수 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= SAMPLES ================= -->
+  <section class="section" id="samples">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Sample Output</p>
+        <h2>결과물의 밀도를 미리 확인하세요.</h2>
+        <p class="sec-lead">실제 납품 구성과 같은 형식의 샘플입니다. 고객사명과 수치는 자리표시자로 두었고, 과장된 실적 수치는 넣지 않았습니다.</p>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="산출물 샘플 선택" data-tabgroup>
+        <button class="seg-btn" role="tab" id="tab-s1" aria-controls="panel-s1" aria-selected="true" tabindex="0">영문 바이어 1p 요약서</button>
+        <button class="seg-btn" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="false" tabindex="-1">피치덱 목차 (10장)</button>
+        <button class="seg-btn" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" tabindex="-1">영문 아웃바운드 메일 샘플</button>
+      </div>
+
+      <div class="doc" id="panel-s1" role="tabpanel" aria-labelledby="tab-s1" tabindex="0">
+        <div class="doc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Buyer brief · 1 page<span class="spacer"></span>Sample</div>
+        <div class="doc-body">
+          <div class="sample-meta"><span class="blue">JBRO · Buyer Brief</span><span>Confidential</span><span>EN</span></div>
+          <p class="sample-title"><span class="ph">[Product]</span> for <span class="ph">[Buyer Market]</span> — supplier brief</p>
+          <p class="sample-sub"><span class="ph">[Company]</span> · <span class="ph">[Category]</span> manufacturer, Korea · FOB <span class="ph">[Port]</span></p>
+
+          <div class="sample-grid">
+            <div class="sample-sec">
+              <h4>Why now</h4>
+              <p><span class="ph">[Buyer]</span> is qualifying a second source for <span class="ph">[category]</span> in <span class="ph">[market]</span>. <span class="ph">[Company]</span> already supplies <span class="ph">[segment]</span> in <span class="ph">[existing market]</span> and can hold <span class="ph">[monthly capacity]</span> per month from <span class="ph">[port]</span>.</p>
+            </div>
+            <div class="sample-sec">
+              <h4>What we offer</h4>
+              <ul>
+                <li><span class="ph">[Product]</span>: <span class="ph">[key spec 1]</span>, <span class="ph">[key spec 2]</span>, <span class="ph">[certification]</span></li>
+                <li>MOQ <span class="ph">[MOQ]</span> · Lead time <span class="ph">[xx]</span> days · FOB <span class="ph">[port]</span></li>
+                <li>Packaging: <span class="ph">[retail / bulk]</span>, private label available</li>
+              </ul>
+            </div>
+            <div class="sample-sec">
+              <h4>Proof</h4>
+              <p>Certifications: <span class="ph">[ISO / CE / FDA / GMP]</span>. Production: <span class="ph">[line count]</span> lines, <span class="ph">[capacity]</span>. Export history: <span class="ph">[markets]</span>.</p>
+            </div>
+            <div class="sample-sec">
+              <h4>Next step</h4>
+              <p>Send your target spec and volume — we will return a quotation and a sample schedule within <span class="ph">[x]</span> business days.</p>
+            </div>
+          </div>
+
+          <div class="sample-foot"><span>자리표시자([ ])는 실제 데이터로 교체됩니다.</span><span>1페이지 · 영문 · PDF</span></div>
+        </div>
+      </div>
+
+      <div class="doc" id="panel-s2" role="tabpanel" aria-labelledby="tab-s2" tabindex="0" hidden>
+        <div class="doc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Pitch deck · table of contents<span class="spacer"></span>Sample</div>
+        <div class="doc-body">
+          <div class="sample-meta"><span class="blue">JBRO · Pitch Deck</span><span>10–12 slides</span><span>EN</span></div>
+          <p class="sample-title">바이어가 덱을 넘기는 순서 = 설득의 순서</p>
+          <p class="sample-sub">각 장은 한 문장으로 결론을 말하고, 다음 장에서 근거를 댑니다. 실제 구성은 제품과 시장에 따라 조정됩니다.</p>
+
+          <ol class="slides">
+            <li><span class="n">01</span><span><span class="t">Cover — 회사·제품·연락처</span><span class="d">한 장만 봐도 무엇을 파는 회사인지 남는 표지</span></span></li>
+            <li><span class="n">02</span><span><span class="t">The Ask — 이번 미팅에서 원하는 것</span><span class="d">샘플·견적·방문 중 무엇을 요청하는지 먼저 밝힙니다</span></span></li>
+            <li><span class="n">03</span><span><span class="t">Problem — 바이어가 겪는 조달 문제</span><span class="d">단가, 리드타임, 인증, 공급 안정성 중 해당 항목</span></span></li>
+            <li><span class="n">04</span><span><span class="t">Market — 수요가 있는 채널과 지역</span><span class="d">채널·가격대·경쟁 구도를 짧게 정리</span></span></li>
+            <li><span class="n">05</span><span><span class="t">Product — 제품·스펙·차별점</span><span class="d">사진보다 수치와 비교가 먼저</span></span></li>
+            <li><span class="n">06</span><span><span class="t">Proof — 인증·생산능력·레퍼런스 구조</span><span class="d">확인 가능한 자료 기준으로만</span></span></li>
+            <li><span class="n">07</span><span><span class="t">Commercials — MOQ·가격·Incoterms·리드타임</span><span class="d">협상의 기준선을 먼저 제시</span></span></li>
+            <li><span class="n">08</span><span><span class="t">Risk &amp; QA — 클레임·검수·포장</span><span class="d">바이어가 가장 먼저 묻는 리스크에 선제 답변</span></span></li>
+            <li><span class="n">09</span><span><span class="t">Roadmap — 첫 오더 이후의 확장</span><span class="d">장기 거래로 이어지는 그림</span></span></li>
+            <li><span class="n">10</span><span><span class="t">Next Step — 요청 사항과 일정</span><span class="d">회신 기한과 담당자를 명시</span></span></li>
+          </ol>
+
+          <div class="sample-foot"><span>Pro · Global Turnkey 기본 구성 (10~12장)</span><span>PPT · PDF</span></div>
+        </div>
+      </div>
+
+      <div class="doc" id="panel-s3" role="tabpanel" aria-labelledby="tab-s3" tabindex="0" hidden>
+        <div class="doc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Outbound email · sample<span class="spacer"></span>Sample</div>
+        <div class="doc-body">
+          <div class="sample-meta"><span class="blue">JBRO · Cold Email</span><span>Under 120 words</span><span>EN</span></div>
+          <p class="sample-title">첫 메일은 문서를 설명하지 않고, 읽을 이유를 줍니다.</p>
+          <p class="sample-sub">제목 40자 이내, 본문 120단어 이내. JBRO가 실제 발송에 쓰는 기본 형식입니다.</p>
+
+          <div class="mail">
+            <div class="mail-head">
+              <div class="mail-row"><b>To</b><span><span class="ph">[first name]@[buyer company].com</span></span></div>
+              <div class="mail-row"><b>Subject</b><span><span class="ph">[Product]</span> supplier for <span class="ph">[Buyer Company]</span> — spec sheet attached</span></div>
+            </div>
+            <div class="mail-body">
+              <p>Dear <span class="ph">[First name]</span>,</p>
+              <p>I'm <span class="ph">[Name]</span> from <span class="ph">[Company]</span>, a <span class="ph">[category]</span> manufacturer in Korea. We supply <span class="ph">[product]</span> to <span class="ph">[segment]</span> and ship FOB <span class="ph">[port]</span>.</p>
+              <p>I'm writing because <span class="ph">[Buyer Company]</span> carries <span class="ph">[product]</span> in <span class="ph">[channel]</span>. We can meet <span class="ph">[spec]</span> with <span class="ph">[certification]</span> at MOQ <span class="ph">[MOQ]</span>.</p>
+              <p>Attached is a one-page brief with specs and terms. If it fits, I can send samples within <span class="ph">[x]</span> days.</p>
+              <p class="mail-sign">Best regards,<br><span class="ph">[Name]</span> · <span class="ph">[Title]</span>, <span class="ph">[Company]</span><br><span class="ph">[phone]</span> · <span class="ph">[email]</span></p>
+            </div>
+          </div>
+
+          <div class="sample-foot"><span>Standard 패키지에 콜드메일 템플릿 포함</span><span>영문 · 텍스트</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Before you send</p>
+        <h2>시작하기 전에<br>가장 많이 받는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>국문 자료가 정리되어 있지 않아도 되나요?</summary>
+          <p class="a">네. 소개서, 카탈로그, 홈페이지 링크, 기존 제안서 중 있는 것만 보내주시면 됩니다. 자료 전달에 걸리는 시간은 10분 안팎입니다. 정리되지 않은 자료는 JBRO가 구조를 잡는 단계에서 정리합니다.</p>
+        </details>
+        <details>
+          <summary>48시간은 언제부터 계산되나요?</summary>
+          <p class="a">자료 전달과 작업 범위가 확정된 시점부터입니다. Standard는 48시간, Pro는 72시간, Global Turnkey는 5영업일이 기준입니다. 범위가 넓어지는 경우 시작 전에 일정을 다시 안내드립니다.</p>
+        </details>
+        <details>
+          <summary>어떤 형식으로 받게 되나요?</summary>
+          <p class="a">PDF, PPT, 웹 링크 중 협의한 형식으로 전달합니다. 콜드메일 템플릿은 바로 복사해 쓸 수 있는 텍스트로 함께 드립니다.</p>
+        </details>
+        <details>
+          <summary>일문·중문 등 다른 언어도 가능한가요?</summary>
+          <p class="a">가능합니다. 영문 버전을 기준으로 일문·중문 버전을 추가하는 방식이며, 분량과 범위를 확인한 뒤 별도 견적으로 안내드립니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-section" id="contact">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <p class="eyebrow">Start · 48H</p>
+          <h2>지금 자료를 보내주시면,<br>48시간 뒤 바이어에게 보낼 문서가 준비됩니다.</h2>
+          <p>국문 소개서 링크 한 줄로 충분합니다. 범위와 일정은 회신으로 확정하고, 그때 납기 시계가 시작됩니다.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:jbkim@jbrocap.com?subject=48H%20English%20IR%20%26%20Buyer%20Deck%20Inquiry">이메일로 문의하기 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline-light" href="#packages">패키지 다시 보기</a>
+          </div>
+          <p class="cta-mail-note">jbkim@jbrocap.com</p>
+        </div>
+
+        <div class="cta-sig">
+          <div>
+            <div class="sig-name">JB Kim</div>
+            <div class="sig-role">Managing Partner, JBRO Capital</div>
+          </div>
+          <a class="sig-mail" href="mailto:jbkim@jbrocap.com?subject=48H%20English%20IR%20%26%20Buyer%20Deck%20Inquiry">jbkim@jbrocap.com</a>
+        </div>
+
+        <p class="prompt-line"><a href="mailto:jbkim@jbrocap.com">48시간 영문 IR·바이어 제안서 패키지 문의를 진행하고 싶어요.</a></p>
+      </div>
+
+      <footer class="site-footer">
+        <div class="foot-in">
+          <span>© 2026 JBRO Capital · Global Deck Desk</span>
+          <span>KST · 영업일 기준</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var groups = document.querySelectorAll('[data-tabgroup]');
+  for (var g = 0; g < groups.length; g++) {
+    (function (group) {
+      var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (t) {
+        return document.getElementById(t.getAttribute('aria-controls'));
+      });
+
+      function select(index, moveFocus) {
+        for (var i = 0; i < tabs.length; i++) {
+          var on = i === index;
+          tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          tabs[i].setAttribute('tabindex', on ? '0' : '-1');
+          if (panels[i]) {
+            if (on) { panels[i].removeAttribute('hidden'); }
+            else { panels[i].setAttribute('hidden', ''); }
+          }
+        }
+        if (moveFocus && tabs[index]) { tabs[index].focus(); }
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i, false); });
+        tab.addEventListener('keydown', function (event) {
+          var key = event.key;
+          var next = null;
+          if (key === 'ArrowRight' || key === 'ArrowDown') { next = (i + 1) % tabs.length; }
+          else if (key === 'ArrowLeft' || key === 'ArrowUp') { next = (i - 1 + tabs.length) % tabs.length; }
+          else if (key === 'Home') { next = 0; }
+          else if (key === 'End') { next = tabs.length - 1; }
+          if (next !== null) {
+            event.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+    })(groups[g]);
+  }
+})();
+</script>
+</body>
+</html>

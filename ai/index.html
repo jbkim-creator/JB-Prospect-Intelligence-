@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F172A">
+<title>JBRO · AI 검색 노출 &amp; 24시간 응대 자동화</title>
+<meta name="description" content="고객이 AI에게 묻고 야간에 문의하는 시대. AI 검색 노출·다국어 예약과 24시간 부재중 응대 자동화를 업종별 두 트랙으로 제공합니다. JBRO AI SOLUTIONS.">
+<style>
+  /* ============ tokens ============ */
+  :root{
+    color-scheme: light dark;
+    --bg:#F8FAFC;
+    --bg-soft:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F5F9;
+    --ink:#0F172A;
+    --ink-2:#1E293B;
+    --muted:#5A6478;
+    --muted-2:#7C879B;
+    --line:rgba(15,23,42,.10);
+    --line-strong:rgba(15,23,42,.16);
+    --blue:#2563EB;
+    --blue-strong:#1D4ED8;
+    --btn-blue:#2563EB;
+    --btn-blue-hover:#1D4ED8;
+    --blue-soft:rgba(37,99,235,.09);
+    --head-bg:rgba(248,250,252,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 36px -12px rgba(15,23,42,.14);
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:Pretendard,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --max:1140px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B1220;
+      --bg-soft:#0F172A;
+      --surface:#111B2E;
+      --surface-2:#16223A;
+      --ink:#F8FAFC;
+      --ink-2:#E2E8F0;
+      --muted:#9AA8BE;
+      --muted-2:#7E8DA5;
+      --line:rgba(248,250,252,.10);
+      --line-strong:rgba(248,250,252,.18);
+      --blue:#60A5FA;
+      --blue-strong:#3B82F6;
+      --btn-blue:#2563EB;
+      --btn-blue-hover:#1D4ED8;
+      --blue-soft:rgba(96,165,250,.13);
+      --head-bg:rgba(11,18,32,.82);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+
+  /* ============ base ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--blue-soft);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+  .mono{font-family:var(--mono);letter-spacing:0;font-variant-ligatures:none}
+  .section{padding:clamp(52px,7.5vw,92px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);margin:0;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;flex:0 0 auto}
+  h2{
+    font-size:clamp(23px,3.3vw,33px);line-height:1.3;letter-spacing:-.032em;
+    font-weight:750;margin:14px 0 0;
+  }
+  h3{letter-spacing:-.02em}
+  .sec-lead{color:var(--muted);margin:12px 0 0;font-size:clamp(14.5px,1.5vw,16px);max-width:46em}
+  .sec-head{max-width:48rem}
+
+  /* ============ header ============ */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:var(--head-bg);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;gap:18px;min-height:60px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;flex:0 0 auto;min-width:0}
+  .brand-mark{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.2em}
+  .brand-sub{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .head-nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--muted)}
+  .head-nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+  .head-nav a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+  .head-cta{margin-left:auto;flex:0 0 auto}
+  .head-nav + .head-cta{margin-left:0}
+  @media (max-width:859px){
+    .head-nav{display:none}
+    .head-cta{margin-left:auto}
+  }
+
+  /* ============ buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 20px;border-radius:10px;border:1px solid transparent;
+    font-size:14.5px;font-weight:650;line-height:1.2;text-decoration:none;
+    cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease,color .18s ease;
+    min-width:0;text-align:center;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--btn-blue);color:#fff;box-shadow:0 6px 18px -8px rgba(37,99,235,.7)}
+  .btn-primary:hover{background:var(--btn-blue-hover);color:#fff}
+  .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-sm{padding:9px 14px;font-size:13px;border-radius:9px}
+  .btn-block{width:100%}
+  .btn .arr{font-family:var(--mono);font-size:13px;opacity:.75}
+
+  /* ============ hero ============ */
+  .hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,74px) 0 clamp(40px,5vw,64px)}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:78%;
+    background:
+      radial-gradient(46% 60% at 22% 30%, var(--blue-soft), transparent 70%),
+      radial-gradient(38% 52% at 84% 12%, rgba(37,99,235,.06), transparent 72%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(70% 60% at 50% 20%, #000 0%, transparent 78%);
+    opacity:.32;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,5vw,54px);align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;
+    color:var(--ink-2);text-transform:uppercase;box-shadow:0 1px 0 rgba(15,23,42,.03);
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);flex:0 0 auto}
+  h1{
+    font-size:clamp(27px,4.4vw,44px);line-height:1.28;letter-spacing:-.038em;
+    font-weight:800;margin:20px 0 0;text-wrap:balance;
+  }
+  h1 .em{
+    background:linear-gradient(transparent 64%, var(--blue-soft) 64%);
+    padding:0 .04em;
+  }
+  .lede{font-size:clamp(14.8px,1.6vw,16.6px);line-height:1.78;color:var(--muted);margin:18px 0 0;max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:26px;padding-top:18px;
+    border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+  .hero-meta b{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--ink);letter-spacing:0}
+
+  /* hero art */
+  .hero-art{width:100%;height:auto;max-width:520px;margin:0 auto;color:var(--ink)}
+  .art-sheet{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  .art-sheet-back{fill:var(--surface);stroke:var(--line);stroke-width:1;opacity:.55}
+  .art-rule{stroke:var(--line-strong);stroke-width:1}
+  .art-title{fill:var(--ink)}
+  .art-line{fill:var(--line-strong)}
+  .art-line-soft{fill:var(--line)}
+  .art-accent{fill:var(--blue)}
+  .art-blue-block{fill:var(--blue-soft);stroke:none}
+  .art-bubble{fill:var(--surface-2);stroke:var(--line);stroke-width:1}
+  .art-label{fill:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.16em}
+  .art-mono{fill:var(--ink);font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .art-ko{fill:var(--ink-2);font-family:var(--sans);font-size:10.5px;letter-spacing:-.01em}
+  .art-ko-sm{fill:var(--muted);font-family:var(--sans);font-size:9px;letter-spacing:-.01em}
+  .art-pill{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  .art-pill-text{fill:var(--ink-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
+  .art-tick{stroke:var(--blue);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:879px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-art{max-width:400px;margin:10px auto 0;order:2}
+    .hero-copy{order:1}
+  }
+
+  /* ============ stats ============ */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    overflow:hidden;box-shadow:var(--shadow);margin-top:clamp(30px,5vw,48px);
+  }
+  .stat{padding:20px 22px;border-right:1px solid var(--line);min-width:0}
+  .stat:last-child{border-right:0}
+  .stat-num{font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .stat-num small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .stat-label{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  @media (max-width:639px){
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .stat{border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;padding:15px 18px}
+    .stat:last-child{border-bottom:0}
+    .stat-label{margin-top:0}
+  }
+
+  /* ============ why ============ */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(26px,4vw,38px)}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:11px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(20px,2.4vw,26px);
+  }
+  .card:hover{border-color:var(--line-strong)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card-icon{width:34px;height:34px;color:var(--blue);flex:0 0 auto}
+  .card-num{font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:.12em}
+  .card h3{font-size:16.5px;line-height:1.45;margin:2px 0 0;font-weight:700}
+  .card p{margin:0;font-size:14px;line-height:1.72;color:var(--muted)}
+  @media (max-width:859px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+  /* ============ compare ============ */
+  .compare{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);
+  }
+  .compare-col{padding:clamp(20px,2.6vw,26px);min-width:0}
+  .compare-col + .compare-col{border-left:1px solid var(--line)}
+  .compare-col.is-jbro{background:var(--blue-soft)}
+  .compare-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:8px;
+  }
+  .compare-col.is-jbro .compare-label{color:var(--blue)}
+  .compare ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .compare li{display:flex;gap:10px;font-size:13.8px;line-height:1.6;color:var(--muted);min-width:0}
+  .compare-col.is-jbro li{color:var(--ink-2)}
+  .mark{flex:0 0 auto;width:15px;height:15px;margin-top:4px;color:var(--muted-2)}
+  .compare-col.is-jbro .mark{color:var(--blue)}
+  @media (max-width:679px){
+    .compare{grid-template-columns:minmax(0,1fr)}
+    .compare-col + .compare-col{border-left:0;border-top:1px solid var(--line)}
+  }
+
+  /* ============ tracks ============ */
+  .tracks{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+    margin-top:clamp(24px,3.6vw,34px);padding:6px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  }
+  .track-btn{
+    display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+    padding:15px 16px;border:0;border-radius:9px;background:transparent;
+    color:var(--muted);cursor:pointer;min-width:0;text-align:left;
+    transition:background .18s ease,color .18s ease;
+  }
+  .track-btn:hover{color:var(--ink);background:var(--surface-2)}
+  .track-btn .tr-kicker{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;
+  }
+  .track-btn .tr-name{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  .track-btn .tr-for{font-size:11.8px;line-height:1.4;opacity:.9}
+  .track-btn .tr-price{font-family:var(--mono);font-size:11px;letter-spacing:0;margin-top:2px}
+  .track-btn[aria-selected="true"]{background:var(--btn-blue);color:#fff;box-shadow:0 6px 16px -10px rgba(37,99,235,.9)}
+  .track-btn[aria-selected="true"] .tr-kicker,
+  .track-btn[aria-selected="true"] .tr-price{opacity:.92}
+
+  .panel{
+    margin-top:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);
+    padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);
+  }
+  .panel-head-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+  .panel-head-row h3{font-size:clamp(18px,2.3vw,23px);margin:0;font-weight:750;letter-spacing:-.025em}
+  .panel-tagline{font-size:13.6px;color:var(--muted);margin:8px 0 0;max-width:52em;line-height:1.7}
+  .pill{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
+  .pill.is-rec{background:var(--btn-blue);border-color:transparent;color:#fff}
+
+  /* plan cards */
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+  .plan{
+    position:relative;display:flex;flex-direction:column;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(18px,2.2vw,24px);
+  }
+  .plan.is-rec{border-color:rgba(37,99,235,.5);box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 34px -18px rgba(37,99,235,.5)}
+  .plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .plan-name{margin:0;font-size:16px;font-weight:750;letter-spacing:-.02em}
+  .plan-tag{font-size:12.8px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+  .plan-price-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .plan-price{font-family:var(--mono);font-size:clamp(24px,3.2vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .plan-price .won{font-size:.44em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .plan-price-note{font-size:11.5px;color:var(--muted-2);margin-top:6px;font-family:var(--mono);letter-spacing:0}
+  .plan-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;flex:1 1 auto;align-content:start}
+  .plan-list li{display:flex;gap:9px;font-size:13.3px;line-height:1.62;color:var(--ink-2);min-width:0}
+  .plan-list .chk{flex:0 0 auto;width:15px;height:15px;margin-top:4px;color:var(--blue)}
+  .plan-fit{
+    margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.3px;line-height:1.6;color:var(--muted);display:flex;gap:8px;
+  }
+  .plan-fit b{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);flex:0 0 auto;padding-top:2px}
+  .plan-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .plan-actions .btn{flex:1 1 auto}
+  @media (max-width:899px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+  /* calc */
+  .calc{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);padding:clamp(18px,2.6vw,26px)}
+  .calc-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+  .calc-head h3{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.02em}
+  .calc-head .calc-tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .calc p{margin:8px 0 0;font-size:13.4px;line-height:1.72;color:var(--muted);max-width:54em}
+  .calc .table-wrap{margin-top:16px;background:var(--surface)}
+
+  /* track B */
+  .panel-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.6vw,40px);margin-top:20px}
+  .panel-head{min-width:0}
+  .panel-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .price{font-family:var(--mono);font-size:clamp(26px,3.8vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+  .price .won{font-size:.46em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .price-note{font-size:12.3px;color:var(--muted-2);margin-top:8px}
+  .kv{display:grid;gap:0;margin:18px 0 0;border-top:1px solid var(--line)}
+  .kv div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .kv dt{color:var(--muted);margin:0;flex:0 0 auto}
+  .kv dd{margin:0;text-align:right;font-weight:600;min-width:0}
+  .kv dd.mono{font-family:var(--mono);font-weight:600;letter-spacing:0}
+  .deliv-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .deliv{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px}
+  .deliv li{display:flex;gap:10px;font-size:14px;line-height:1.62;min-width:0;color:var(--ink-2)}
+  .deliv li b{font-weight:700;color:var(--ink)}
+  .deliv .chk{flex:0 0 auto;width:16px;height:16px;margin-top:4px;color:var(--blue)}
+  .fit{
+    display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-2);
+    font-size:13px;color:var(--ink-2);line-height:1.6;margin:0 0 18px;
+  }
+  .fit b{font-weight:650;color:var(--muted);flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:8px}
+  @media (max-width:819px){.panel-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:639px){
+    .tracks{grid-template-columns:minmax(0,1fr)}
+  }
+
+  /* ============ matrix ============ */
+  .table-wrap{
+    margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;
+  }
+  table{border-collapse:collapse;width:100%;min-width:600px;font-size:13.6px}
+  caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:14px 16px 0}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap}
+  thead th small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:2px}
+  tbody th{font-weight:500;color:var(--ink-2);width:34%}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.cell{text-align:center;width:22%}
+  .yes{display:inline-flex;width:18px;height:18px;color:var(--blue)}
+  .na{color:var(--muted-2);font-family:var(--mono);font-size:12px}
+  .col-pro{background:var(--blue-soft)}
+  tfoot td,tfoot th{border-top:1px solid var(--line);background:var(--surface-2);font-weight:650}
+  tfoot td.cell{font-family:var(--mono);font-size:12.5px}
+  .table-note{font-size:12px;color:var(--muted-2);margin:10px 0 0;line-height:1.6}
+
+  /* ============ steps ============ */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
+  .step{
+    position:relative;min-width:0;padding:22px;border:1px solid var(--line);
+    border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px;
+  }
+  .step::before{
+    content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--blue),transparent);
+  }
+  .step-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .step-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--blue)}
+  .step-tag{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:2px 7px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);white-space:nowrap;
+  }
+  .step h3{font-size:15.5px;margin:0;line-height:1.4;font-weight:700}
+  .step p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  @media (max-width:679px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+  /* ============ faq ============ */
+  .faq{margin-top:clamp(24px,3.4vw,32px);border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;
+    padding:17px 2px;font-size:15px;font-weight:650;line-height:1.5;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;font-family:var(--mono);font-size:16px;color:var(--blue);line-height:1.3}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{margin:0;padding:0 2px 20px;color:var(--muted);font-size:14.2px;line-height:1.78;max-width:54em}
+
+  /* ============ cta ============ */
+  .cta-section{padding:clamp(40px,6vw,72px) 0 calc(28px + env(safe-area-inset-bottom))}
+  .cta-card{
+    position:relative;overflow:hidden;border-radius:22px;
+    padding:clamp(26px,5vw,56px);
+    background:linear-gradient(152deg,#0F172A 0%,#1E293B 62%,#16233D 100%);
+    color:#F8FAFC;border:1px solid rgba(248,250,252,.14);
+    box-shadow:0 30px 70px -34px rgba(15,23,42,.55);
+  }
+  .cta-card::before{
+    content:"";position:absolute;inset:auto -20% -60% 40%;height:120%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(37,99,235,.42), transparent 70%);
+    pointer-events:none;
+  }
+  .cta-card::after{
+    content:"24H";position:absolute;top:-10px;right:12px;
+    font-family:var(--mono);font-size:clamp(80px,16vw,150px);font-weight:700;
+    color:rgba(248,250,252,.045);letter-spacing:-.06em;line-height:1;pointer-events:none;
+  }
+  .cta-inner{position:relative;z-index:1;max-width:44rem}
+  .cta-card .eyebrow{color:#93C5FD}
+  .cta-card h2{color:#F8FAFC;margin-top:12px}
+  .cta-card p{color:#C9D5E8;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.75;margin:14px 0 0}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .cta-card .btn-primary{background:#2563EB}
+  .cta-card .btn-primary:hover{background:#3B82F6}
+  .btn-outline-light{border-color:rgba(248,250,252,.28);color:#F8FAFC;background:transparent}
+  .btn-outline-light:hover{border-color:rgba(248,250,252,.6);background:rgba(248,250,252,.06)}
+  .cta-mail-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#9FB3D1;margin-top:12px}
+  .cta-sig{
+    display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:flex-end;
+    margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:1px solid rgba(248,250,252,.16);
+    position:relative;z-index:1;
+  }
+  .sig-name{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+  .sig-role{font-size:12.5px;color:#A9BAD4;margin-top:2px}
+  .sig-contact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
+  .sig-mail,.sig-tel{font-family:var(--mono);font-size:12px;color:#C9D5E8;text-decoration:none;border-bottom:1px solid rgba(201,213,232,.35);padding-bottom:2px}
+  .sig-mail:hover,.sig-tel:hover{color:#fff;border-bottom-color:#fff}
+  .prompt-line{margin:16px 0 0;font-size:12.8px;position:relative;z-index:1}
+  .prompt-line a{color:#BBD1FF;text-decoration:none;border-bottom:1px solid rgba(187,209,255,.42);padding-bottom:1px}
+  .prompt-line a:hover{color:#fff;border-bottom-color:#fff}
+  .site-footer{padding:22px 0 10px;border-top:1px solid var(--line);margin-top:clamp(28px,4vw,40px)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:11.5px;color:var(--muted-2);font-family:var(--mono);letter-spacing:.03em}
+  .foot-in span{min-width:0}
+  .foot-in a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+  .foot-in a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="JBRO AI Solutions 홈으로">
+      <span class="brand-mark">JBRO</span>
+      <span class="brand-sub">AI Solutions</span>
+    </a>
+    <nav class="head-nav" aria-label="섹션 바로가기">
+      <a href="#why">왜 지금</a>
+      <a href="#packages">솔루션</a>
+      <a href="#matrix">비교</a>
+      <a href="#process">도입 절차</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="#contact">무료 진단</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="dot" aria-hidden="true"></span>JBRO AI SOLUTIONS</p>
+          <h1>고객이 <span class="em">ChatGPT</span>에 묻고 <br>야간에 문의할 때, <br>귀사는 답하고 있습니까?</h1>
+          <p class="lede">클리닉·로컬 매장은 AI 검색 결과와 외국인 예약에서, 인테리어·법무·세무·프랜차이즈는 야간·주말·현장 미팅 중 놓친 고단가 문의에서 고객을 잃습니다. JBRO는 이 두 지점을 각각 다른 트랙으로 막습니다 — AI 검색 노출·다국어 예약, 그리고 24시간 부재중 응대 자동화.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#packages">패키지 보기 <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#contact">무료 진단 요청</a>
+          </div>
+          <div class="hero-meta">
+            <span>트랙 A <b>월 29만 원~</b></span>
+            <span>트랙 B <b>200만 원 + 월 30만 원</b></span>
+            <span>구축 목표 <b>2주</b></span>
+          </div>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 560 440" role="img" aria-labelledby="artTitle artDesc">
+          <title id="artTitle">새벽 문의에 AI가 1차 응답하고 예약을 확정하는 모습</title>
+          <desc id="artDesc">02:14에 들어온 예약 문의에 AI가 가능한 시간을 안내하고 예약이 확정된 예시 화면과, 24시간 응대 표시가 함께 있는 그림입니다.</desc>
+
+          <g transform="rotate(-6 300 230)" opacity=".85">
+            <rect class="art-sheet-back" x="150" y="74" width="300" height="310" rx="14"/>
+          </g>
+          <g transform="rotate(-3 320 220)" opacity=".95">
+            <rect class="art-sheet-back" x="176" y="58" width="300" height="310" rx="14"/>
+          </g>
+
+          <g>
+            <rect class="art-sheet" x="196" y="40" width="316" height="330" rx="14"/>
+            <text class="art-label" x="222" y="70">JBRO AI · AUTO REPLY</text>
+            <text class="art-label" x="486" y="70" text-anchor="end">02:14</text>
+            <line class="art-rule" x1="222" y1="82" x2="486" y2="82"/>
+
+            <rect class="art-bubble" x="222" y="96" width="200" height="46" rx="10"/>
+            <text class="art-ko" x="238" y="116">야간에 예약 문의가</text>
+            <text class="art-ko" x="238" y="131">들어왔어요</text>
+
+            <rect class="art-blue-block" x="282" y="152" width="204" height="66" rx="10"/>
+            <text class="art-ko" x="298" y="172">가능한 시간 3개와</text>
+            <text class="art-ko" x="298" y="187">예약 링크를 안내</text>
+            <text class="art-label" x="298" y="205" style="font-size:8px">AUTO · INSTANT</text>
+
+            <path class="art-tick" d="M240 243 l6 7 12-14"/>
+            <text class="art-ko" x="266" y="244">예약 확정</text>
+            <text class="art-label" x="266" y="258" style="font-size:8px">10:30 · STAFF NOTIFIED</text>
+            <line class="art-rule" x1="222" y1="272" x2="486" y2="272"/>
+
+            <rect class="art-line" x="222" y="288" width="140" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="222" y="301" width="176" height="5" rx="2.5"/>
+            <rect class="art-line-soft" x="222" y="314" width="156" height="5" rx="2.5"/>
+            <rect class="art-accent" x="222" y="330" width="34" height="4" rx="2"/>
+
+            <circle cx="446" cy="306" r="34" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".55"/>
+            <circle cx="446" cy="306" r="34" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="150 214" stroke-linecap="round"/>
+            <text class="art-mono" x="446" y="312" text-anchor="middle">24H</text>
+            <text class="art-label" x="446" y="326" text-anchor="middle" style="font-size:6.5px">COVERAGE</text>
+          </g>
+
+          <g>
+            <rect class="art-pill" x="38" y="140" width="132" height="34" rx="17"/>
+            <text class="art-pill-text" x="104" y="161" text-anchor="middle">AFTER HOURS</text>
+            <path d="M176 157 h18" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M189 152 l5 5 -5 5" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g>
+            <rect class="art-pill" x="286" y="400" width="230" height="26" rx="13"/>
+            <text class="art-pill-text" x="401" y="417" text-anchor="middle" style="font-size:8.5px">AI SEARCH · 다국어 예약</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">24<small>H</small></div>
+          <div class="stat-label">야간·주말 포함 응대 커버리지</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2<small>WEEKS</small></div>
+          <div class="stat-label">트랙 B 구축 완료 목표</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0<small>%</small></div>
+          <div class="stat-label">예약 건당 수수료 · 월 정액 구조</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why now</p>
+        <h2>문의는 영업시간 밖에 오고,<br>첫 답을 기다리는 사이 비교는 끝납니다.</h2>
+        <p class="sec-lead">고객은 이미 검색창 대신 AI에게 묻고, 밤 10시에 예약을 문의합니다. 두 흐름 모두 “즉시 답이 있는 곳”으로 쏠립니다.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>
+            </svg>
+            <span class="card-num">01</span>
+          </div>
+          <h3>AI 검색에 인용되지 않으면<br>후보에 없습니다</h3>
+          <p>고객이 “동네 피부과 추천”을 AI에게 물으면, AI는 인용할 수 있는 페이지를 골라 답합니다. FAQ·구조화 데이터(스키마)·리뷰가 정리되지 않은 사이트는 그 답에서 빠집니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8"/><path d="M9 2.5h6"/>
+            </svg>
+            <span class="card-num">02</span>
+          </div>
+          <h3>영업시간 밖 문의는<br>다음 영업일에 식습니다</h3>
+          <p>야간·주말·점심시간·현장 미팅 중에 들어온 문의는 답이 늦는 만큼 다른 곳과 비교됩니다. 문의 1건의 계약 가치가 큰 업종일수록 이 구간의 손실이 큽니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/>
+            </svg>
+            <span class="card-num">03</span>
+          </div>
+          <h3>외국인 고객은<br>통하는 언어로만 예약합니다</h3>
+          <p>영어·일어·중어로 묻는 고객에게 한국어 자동응답만 돌아가면, 예약은 다음 후보로 넘어갑니다. 안내와 예약이 같은 언어로 이어져야 성사됩니다.</p>
+        </article>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col">
+          <p class="compare-label">지금</p>
+          <ul>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>AI 검색 답변에 브랜드가 인용되지 않음</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>문의 채널이 전화·카톡 하나, 영업시간에 묶임</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>야간 문의는 다음 날 오전에야 확인</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>예약은 사람이 받아 일정을 조율</li>
+          </ul>
+        </div>
+        <div class="compare-col is-jbro">
+          <p class="compare-label">JBRO 도입 후</p>
+          <ul>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>FAQ·스키마·리뷰 정비로 AI가 인용할 근거 확보</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>홈페이지·전화·문자·카톡을 한 흐름으로 접수</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>접수 직후 1차 응답 — 야간·주말 포함</li>
+            <li><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>가능한 시간을 제시하고 그 자리에서 예약 확정</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGES / TRACKS ================= -->
+  <section class="section" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Two tracks</p>
+        <h2>업종이 다르면,<br>막아야 할 구멍도 다릅니다.</h2>
+        <p class="sec-lead">AI 검색과 다국어 예약이 급한 매장, 야간 고단가 문의를 잡아야 하는 전문 업종. 두 트랙 중 필요한 쪽만 고르면 됩니다.</p>
+      </div>
+
+      <div class="tracks" role="tablist" aria-label="솔루션 트랙 선택" data-tabgroup>
+        <button class="track-btn" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" tabindex="0">
+          <span class="tr-kicker">Track A</span>
+          <span class="tr-name">AI 검색 노출 · 다국어 예약</span>
+          <span class="tr-for">클리닉 · 외국인 상권 매장</span>
+          <span class="tr-price">월 29만 원부터</span>
+        </button>
+        <button class="track-btn" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1">
+          <span class="tr-kicker">Track B</span>
+          <span class="tr-name">24시간 AI 상담 · 부재중 자동화</span>
+          <span class="tr-for">인테리어 · 법무 · 세무 · 프랜차이즈</span>
+          <span class="tr-price">200만 원 + 월 30만 원</span>
+        </button>
+      </div>
+
+      <!-- TRACK A -->
+      <div class="panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" tabindex="0">
+        <div class="panel-head-row">
+          <h3>AI 검색에 나오고, 외국인 예약을 받는 구성</h3>
+          <span class="pill">Monthly</span>
+        </div>
+        <p class="panel-tagline">AI 검색에서 인용될 근거를 만들고, 그 유입을 다국어 예약까지 이어 붙입니다. 세 단계 중 지금 필요한 깊이만 고르세요.</p>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top">
+              <h4 class="plan-name">Starter</h4>
+            </div>
+            <p class="plan-tag">AI 검색에 이름이 보이기 시작하는 최소 구성.</p>
+            <div class="plan-price-wrap">
+              <p class="plan-price">290,000<span class="won">원 / 월</span></p>
+              <p class="plan-price-note">예약 건당 수수료 없음</p>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>AI 검색 노출 진단 (월 1회 점검)</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>FAQ 정리 · 구조화 데이터(스키마) 정비</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>리뷰 관리 기본 세팅</li>
+            </ul>
+            <p class="plan-fit"><b>적합</b>AI 검색에서 이름이 안 나오기 시작한 매장</p>
+            <div class="plan-actions">
+              <a class="btn btn-ghost btn-sm btn-block" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20Track%20A%20Starter%20%EB%AC%B8%EC%9D%98">Starter 상담</a>
+            </div>
+          </article>
+
+          <article class="plan is-rec">
+            <div class="plan-top">
+              <h4 class="plan-name">Growth</h4>
+              <span class="pill is-rec">추천</span>
+            </div>
+            <p class="plan-tag">Starter에 24시간 다국어 응대와 부재중 자동 회신을 더한 구성.</p>
+            <div class="plan-price-wrap">
+              <p class="plan-price">490,000<span class="won">원 / 월</span></p>
+              <p class="plan-price-note">예약 건당 수수료 없음</p>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>Starter 전체 포함</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>24시간 다국어 예약·문의 응대</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>부재중 자동 회신 (전화 · 문자 · 카카오채널)</li>
+            </ul>
+            <p class="plan-fit"><b>적합</b>응대가 영업시간에 묶여 있는 매장, 외국인 비중이 높은 상권</p>
+            <div class="plan-actions">
+              <a class="btn btn-primary btn-sm btn-block" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20Track%20A%20Growth%20%EB%AC%B8%EC%9D%98">Growth 상담</a>
+            </div>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <h4 class="plan-name">Pro</h4>
+            </div>
+            <p class="plan-tag">Growth에 언어별 전용 랜딩과 월간 리포트를 더한 구성.</p>
+            <div class="plan-price-wrap">
+              <p class="plan-price">890,000<span class="won">원 / 월</span></p>
+              <p class="plan-price-note">예약 건당 수수료 없음</p>
+            </div>
+            <ul class="plan-list">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>Growth 전체 포함</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>영 · 일 · 중 다국어 전용 랜딩</li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg>월간 리포트 (노출 · 문의 · 예약)</li>
+            </ul>
+            <p class="plan-fit"><b>적합</b>외국인 신환 유입을 랜딩부터 직접 만들고 싶은 매장</p>
+            <div class="plan-actions">
+              <a class="btn btn-ghost btn-sm btn-block" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20Track%20A%20Pro%20%EB%AC%B8%EC%9D%98">Pro 상담</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="calc">
+          <div class="calc-head">
+            <h3>수수료 대신 정액 — 예약이 늘수록 차이가 벌어집니다</h3>
+            <span class="calc-tag">Cost structure</span>
+          </div>
+          <p>외부 예약 플랫폼은 예약 건당 10% 안팎의 중개 수수료가 붙습니다. 트랙 A는 예약 건수와 무관한 월 정액이라, 예약이 늘어도 비용이 함께 늘지 않습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>월 예약 결제액 기준 예시</caption>
+              <thead>
+                <tr>
+                  <th scope="col">월 예약 결제액</th>
+                  <th scope="col" class="cell">외부 플랫폼 (건당 10%)</th>
+                  <th scope="col" class="cell col-pro">JBRO Starter</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">500만 원</th>
+                  <td class="cell">50만 원</td>
+                  <td class="cell col-pro">29만 원</td>
+                </tr>
+                <tr>
+                  <th scope="row">1,000만 원</th>
+                  <td class="cell">100만 원</td>
+                  <td class="cell col-pro">29만 원</td>
+                </tr>
+                <tr>
+                  <th scope="row">2,000만 원</th>
+                  <td class="cell">200만 원</td>
+                  <td class="cell col-pro">29만 원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">예시 계산입니다. 실제 수수료율과 정산 방식은 플랫폼별로 다르며, JBRO 비용에는 예약 중개 수수료가 포함되지 않습니다.</p>
+        </div>
+      </div>
+
+      <!-- TRACK B -->
+      <div class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden>
+        <div class="panel-head-row">
+          <h3>놓치는 고단가 문의를 24시간 1차 상담으로</h3>
+          <span class="pill">Build + Care</span>
+        </div>
+        <p class="panel-tagline">야간·주말·현장 미팅 중에 들어온 문의를 24시간 AI가 1차 상담하고, 즉시 예약·일정 확정까지 연결합니다.</p>
+
+        <div class="panel-grid">
+          <div class="panel-head">
+            <div class="panel-kicker"><span class="pill">인테리어 · 법무 · 세무 · 프랜차이즈</span></div>
+            <p class="price">2,000,000<span class="won">원</span></p>
+            <p class="price-note">구축비 1회 · 월 관리 300,000원</p>
+            <dl class="kv">
+              <div><dt>구축 목표</dt><dd class="mono">2주</dd></div>
+              <div><dt>응대 시간</dt><dd>24시간 (야간·주말 포함)</dd></div>
+              <div><dt>접수 채널</dt><dd>홈페이지 폼 · 전화 · 문자 · 카카오채널</dd></div>
+              <div><dt>리포트</dt><dd>주간 응대 리포트</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="deliv-label">구축 범위</p>
+            <ul class="deliv">
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg><span><b>즉시 1차 응답</b> — 담당자 부재와 무관하게 접수 직후 회신</span></li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg><span><b>문의 구조화</b> — 지역·평수·예산·일정·세목 등 핵심 항목을 정해진 양식으로 정리</span></li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg><span><b>담당자 배분</b> — 내부 규칙에 따라 담당·지사·세목별 자동 전달, 긴급 건 우선 표시</span></li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg><span><b>예약·일정 확정</b> — 가능한 시간을 제시하고 고객이 그 자리에서 확정</span></li>
+              <li><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.9 4.8"/></svg><span><b>주간 응대 리포트</b> — 문의·예약 흐름과 응대 문구·시나리오 수정안</span></li>
+            </ul>
+            <p class="fit"><b>적합</b>문의 1건의 계약 가치가 수백만~억대인 업종</p>
+            <div class="panel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20Track%20B%2024%EC%8B%9C%EA%B0%84%20%EC%9E%90%EB%8F%99%ED%99%94%20%EB%AC%B8%EC%9D%98">무료 진단 요청</a>
+              <a class="btn btn-ghost btn-sm" href="#process">도입 절차 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MATRIX ================= -->
+  <section class="section" id="matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Track A comparison</p>
+        <h2>무엇이 늘고 무엇이 빠지는지<br>한 표로 확인하세요.</h2>
+        <p class="sec-lead">트랙 A 세 단계의 포함 범위입니다. 여기 없는 항목은 진단에서 필요 여부를 함께 판단합니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Track A · package comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">구성</th>
+              <th scope="col" class="cell">Starter<small>월 29만 원</small></th>
+              <th scope="col" class="cell">Growth<small>월 49만 원</small></th>
+              <th scope="col" class="cell col-pro">Pro<small>월 89만 원</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">AI 검색 노출 진단</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">FAQ · 구조화 데이터(스키마) 정비</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">리뷰 관리</th>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">24시간 다국어 예약·문의 응대</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">부재중 자동 회신</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">영 · 일 · 중 다국어 전용 랜딩</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row">월간 리포트</th>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell"><span class="na" aria-label="미포함">–</span></td>
+              <td class="cell col-pro"><svg class="yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="포함"><path d="M4 10.5 8 14.5 16 5.5"/></svg></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">월 이용료</th>
+              <td class="cell">29만 원</td>
+              <td class="cell">49만 원</td>
+              <td class="cell">89만 원</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-note">트랙 B는 위 티어와 별도로 구축비 200만 원 + 월 관리 30만 원 단일 구성입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Process · 3 steps</p>
+        <h2>진단 한 장에서 시작해<br>2주 안에 응대가 돌아갑니다.</h2>
+        <p class="sec-lead">준비할 것은 완벽한 자료가 아니라, 지금 문의가 들어오는 창구와 홈페이지 주소입니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 01</span><span class="step-tag">Free</span></div>
+          <h3>무료 1장 AI·응대 진단 리포트</h3>
+          <p>AI 검색에서 브랜드가 인용되는지, 부재중 문의가 어디서 끊기는지 1장으로 정리해 드립니다. 비용 없이 받는 첫 산출물입니다.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 02</span><span class="step-tag">Scope</span></div>
+          <h3>맞춤 패키지·범위 확정</h3>
+          <p>진단 결과를 기준으로 트랙과 티어, 응대 범위를 정합니다. 필요한 것만 담아 비용과 일정을 확정합니다.</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-num">STEP 03</span><span class="step-tag">Live</span></div>
+          <h3>구축 및 운영 시작</h3>
+          <p>트랙 B는 2주 내 구축 완료를 목표로 합니다. 오픈 후에는 리포트를 기준으로 응대 문구와 시나리오를 계속 다듬습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Before you start</p>
+        <h2>시작하기 전에<br>가장 많이 받는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>무료 진단에서는 무엇을 확인하나요?</summary>
+          <p class="a">브랜드·업종 관련 질문을 주요 AI 검색에 넣어 지금 인용되는지, 인용된다면 어떤 페이지가 근거로 쓰이는지 확인합니다. 함께 문의 접수 경로(전화·문자·카톡·폼)와 응대가 끊기는 시간대를 정리해 1장 리포트로 드립니다.</p>
+        </details>
+        <details>
+          <summary>기존 예약 플랫폼이나 홈페이지가 있어도 가능한가요?</summary>
+          <p class="a">가능합니다. 기존 플랫폼을 바로 정리하지 않고 JBRO 응대를 먼저 붙여 병행한 뒤, 진단 결과와 실제 예약 흐름을 보고 유지·전환을 함께 결정하는 방식을 권합니다. 중복 비용이 생기지 않도록 범위는 착수 전에 맞춥니다.</p>
+        </details>
+        <details>
+          <summary>AI가 잘못 답하면 어떻게 하나요?</summary>
+          <p class="a">응대 범위를 매장이 확인해 준 정보(진료·시술 항목, 영업시간, 가격, 예약 가능 시간 등)로 제한하고, 범위를 벗어나거나 확정이 어려운 문의는 담당자에게 넘기도록 설계합니다. 주간 리포트에서 잘못된 응대가 나온 항목을 찾아 문구를 수정합니다.</p>
+        </details>
+        <details>
+          <summary>트랙 B의 2주는 무엇을 기준으로 하나요?</summary>
+          <p class="a">착수와 채널 연동, 시나리오 설계, 테스트를 포함한 구축 완료 목표입니다. 자료 제공이나 채널 접근 권한이 늦어지면 일정이 함께 조정되며, 지연이 예상되면 미리 알려 드립니다.</p>
+        </details>
+        <details>
+          <summary>두 트랙을 함께 할 수 있나요?</summary>
+          <p class="a">가능합니다. 다만 트랙 A의 예약·문의 응대와 트랙 B의 상담 자동화는 겹치는 부분이 있어, 범위에서 조정해 같은 기능에 비용이 두 번 붙지 않도록 구성합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-section" id="contact">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <p class="eyebrow">Free diagnostic</p>
+          <h2>무료 1장 진단으로<br>시작합니다.</h2>
+          <p>브랜드명과 홈페이지 주소만 주시면 됩니다. AI 검색 인용 여부와 부재중 문의 흐름을 1장으로 정리해 드리고, 그 위에서 필요한 트랙만 고르시면 됩니다.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%9A%94%EC%B2%AD">이메일로 진단 요청 <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline-light" href="#packages">패키지 다시 보기</a>
+          </div>
+          <p class="cta-mail-note">jbkim@jbrocap.com · 010-4333-7219</p>
+        </div>
+
+        <div class="cta-sig">
+          <div>
+            <div class="sig-name">JB Kim</div>
+            <div class="sig-role">Managing Partner, JBRO Capital</div>
+          </div>
+          <div class="sig-contact">
+            <a class="sig-mail" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%9A%94%EC%B2%AD">jbkim@jbrocap.com</a>
+            <a class="sig-tel" href="tel:+821043337219">010-4333-7219</a>
+          </div>
+        </div>
+
+        <p class="prompt-line"><a href="mailto:jbkim@jbrocap.com">AI 자동화 서비스 도입 문의를 진행하고 싶어요.</a></p>
+      </div>
+
+      <footer class="site-footer">
+        <div class="foot-in">
+          <span>© 2026 JBRO Capital · AI Solutions Desk</span>
+          <span><a href="/">jbrocap.com 메인으로</a></span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var groups = document.querySelectorAll('[data-tabgroup]');
+  for (var g = 0; g < groups.length; g++) {
+    (function (group) {
+      var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (t) {
+        return document.getElementById(t.getAttribute('aria-controls'));
+      });
+
+      function select(index, moveFocus) {
+        for (var i = 0; i < tabs.length; i++) {
+          var on = i === index;
+          tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          tabs[i].setAttribute('tabindex', on ? '0' : '-1');
+          if (panels[i]) {
+            if (on) { panels[i].removeAttribute('hidden'); }
+            else { panels[i].setAttribute('hidden', ''); }
+          }
+        }
+        if (moveFocus && tabs[index]) { tabs[index].focus(); }
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i, false); });
+        tab.addEventListener('keydown', function (event) {
+          var key = event.key;
+          var next = null;
+          if (key === 'ArrowRight' || key === 'ArrowDown') { next = (i + 1) % tabs.length; }
+          else if (key === 'ArrowLeft' || key === 'ArrowUp') { next = (i - 1 + tabs.length) % tabs.length; }
+          else if (key === 'Home') { next = 0; }
+          else if (key === 'End') { next = tabs.length - 1; }
+          if (next !== null) {
+            event.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+    })(groups[g]);
+  }
+})();
+</script>
+</body>
+</html>
