@@ -96,6 +96,23 @@
   .notice{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--teal-soft);border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);border-radius:14px;padding:18px 20px;font-size:.93rem;color:var(--ink-2)}
   .notice b{color:var(--ink)}
 
+  /* direct provider (Osome) */
+  .direct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .direct-main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,28px);box-shadow:var(--shadow)}
+  .direct-main h3{margin:0 0 4px;font-size:1.12rem;letter-spacing:-.01em}
+  .direct-main .lead{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .direct-list{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:.93rem}
+  .direct-list li{margin-bottom:8px}
+  .direct-list b{color:var(--ink-2)}
+  .direct-cta{display:flex;flex-direction:column;gap:12px;justify-content:center;background:var(--surface);border:1px solid var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow);border-radius:var(--radius);padding:clamp(22px,3vw,28px)}
+  .direct-cta .direct-lead{margin:0;font-weight:800;font-size:1.06rem;letter-spacing:-.01em}
+  .direct-cta p{margin:0;color:var(--muted);font-size:.9rem}
+  .direct-cta .btn{width:100%}
+  .affiliate{margin:0;color:var(--muted);font-size:.8rem;line-height:1.5}
+  .direct-strip{display:grid;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 22px}
+  .direct-strip p{margin:0;font-size:.93rem;color:var(--ink-2)}
+  .direct-strip a{font-weight:700}
+
   /* form */
   form#diagnostic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3.4vw,36px);box-shadow:var(--shadow)}
   fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
@@ -147,7 +164,7 @@
   :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   @media (max-width:720px){
     nav.top-nav{display:none}
-    .grid,.grid.three{grid-template-columns:1fr}
+    .grid,.grid.three,.direct{grid-template-columns:1fr}
     h1{max-width:none}
     .consent p{margin-left:0}
   }
@@ -163,6 +180,7 @@
     <nav class="top-nav" aria-label="Sections">
       <a href="#paths">Korea / Singapore</a>
       <a href="#packages">Packages</a>
+      <a href="#osome">Direct via Osome</a>
       <a href="#diagnostic">Free diagnostic</a>
       <a href="../privacy.html">Privacy</a>
     </nav>
@@ -226,6 +244,31 @@
           </dl>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="osome">
+    <div class="wrap">
+      <h2>Direct Singapore incorporation &amp; accounting (via Osome)</h2>
+      <p class="sub">Some founders do not need the diagnostic first. If the direction is already settled — a Singapore Pte Ltd, a resident director, an office address and the accounting that follows — Osome runs that as one service. The link below goes straight to Osome's application, and you contract with Osome directly from there. Everything else on this page stays available if you would rather compare routes first.</p>
+      <div class="direct">
+        <div class="direct-main">
+          <h3>Go direct if</h3>
+          <p class="lead">This route is the shorter one when the answer to all three is yes.</p>
+          <ul class="direct-list">
+            <li><b>Singapore is the country.</b> You are incorporating there, not weighing Korea against it.</li>
+            <li><b>You want one provider.</b> ACRA incorporation, registered office, corporate secretary, nominee director, bookkeeping, GST and annual filing handled by the same firm.</li>
+            <li><b>You are ready to file.</b> The company name, share structure and directors are decided, so what is left is the paperwork.</li>
+          </ul>
+        </div>
+        <aside class="direct-cta">
+          <p class="direct-lead">Ready to start now?</p>
+          <p>Open Osome's Singapore application and set the company up yourself with their team.</p>
+          <a class="btn" href="https://osome.com/sg/r/2N6C7Q2X" target="_blank" rel="noopener noreferrer">Apply with Osome <span aria-hidden="true">↗</span></a>
+          <p class="affiliate">Partner referral link: JBRO Capital may earn a referral fee from Osome at no extra cost to you.</p>
+        </aside>
+      </div>
+      <p class="plan-note">Not decided yet, or the Korea side is the question? <a href="#diagnostic">Start the free diagnostic</a> — nine questions, under four minutes, answered by a person within one business day.</p>
     </div>
   </section>
 
@@ -305,6 +348,11 @@
     <div class="wrap">
       <h2>Free 15-minute diagnostic</h2>
       <p class="sub">Nine questions. Takes under four minutes. Nothing is filed and nothing is shared with a partner unless you tick the box that says so.</p>
+
+      <div class="direct-strip">
+        <p>Already set on a Singapore Pte Ltd and want the filing started today? <a href="https://osome.com/sg/r/2N6C7Q2X" target="_blank" rel="noopener noreferrer">Apply directly with Osome ↗</a></p>
+        <p class="affiliate">Partner referral link: JBRO Capital may earn a referral fee from Osome at no extra cost to you.</p>
+      </div>
 
       <noscript>
         <p>This form needs JavaScript. You can email the same answers to <a href="mailto:jbkim@jbrocap.com?subject=Asia%20setup%20diagnostic">jbkim@jbrocap.com</a> and we will reply within one business day.</p>
