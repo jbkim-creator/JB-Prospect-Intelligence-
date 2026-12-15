@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://jbrocap.com/ai/">
+<link rel="alternate" hreflang="ko" href="https://jbrocap.com/ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JBRO AI Solutions">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 1장 AI 검색 진단 — 매장명·인스타·원하는 검색어만">
+<meta property="og:description" content="매장명, 인스타(또는 사이트), 원하는 주력 검색어 1줄로 신청. 그 검색어로 AI가 매장을 답하는지, 야간 문의가 어디서 끊기는지, 쓰던 예약·CRM과 어디까지 연동되는지를 1장으로 정리합니다.">
+<meta property="og:url" content="https://jbrocap.com/ai/">
+<meta property="og:image" content="https://jbrocap.com/assets/jbro-official-logo.webp">
+<meta property="og:image:alt" content="JBRO Capital official logo">
+<meta name="twitter:card" content="summary_large_image">
 <title>JBRO · AI 검색 노출 &amp; 24시간 응대 자동화</title>
 <meta name="description" content="고객이 AI에게 묻고 야간에 문의하는 시대. AI 검색 노출·다국어 예약과 24시간 부재중 응대 자동화를 업종별 두 트랙으로 제공합니다. JBRO AI SOLUTIONS.">
 <style>
@@ -464,7 +475,125 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
   }
+
+  /* ============ diagnostic form ============ */
+  .diag-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(16px,2.6vw,28px);margin-top:clamp(24px,3.6vw,34px);align-items:start}
+  .diag-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,28px);box-shadow:var(--shadow);min-width:0}
+  .diag-card h3{margin:0;font-size:17px;line-height:1.4;font-weight:750;letter-spacing:-.02em}
+  .diag-card .hint{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .field{display:flex;flex-direction:column;gap:6px;margin-top:15px;min-width:0}
+  .field label{font-size:13px;font-weight:650;color:var(--ink-2);display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+  .field .req{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--blue);text-transform:uppercase}
+  .field .opt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted-2);text-transform:uppercase}
+  .field input,.field select{width:100%;min-height:46px;padding:11px 13px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg-soft);color:var(--ink);font:inherit;font-size:15px;line-height:1.4}
+  .field input::placeholder{color:var(--muted-2)}
+  .field input:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .field .note{font-size:12px;line-height:1.55;color:var(--muted)}
+  .consent{display:flex;gap:9px;align-items:flex-start;margin-top:17px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .consent input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--blue)}
+  .consent a{color:var(--blue)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .diag-submit{margin-top:16px}
+  .diag-submit .btn{min-height:48px}
+  .diag-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .diag-note a{color:var(--blue)}
+  .diag-err{margin:12px 0 0;padding:11px 13px;border-radius:10px;border:1px solid rgba(185,28,28,.34);background:rgba(185,28,28,.07);color:#B91C1C;font-size:13px;line-height:1.6}
+  .diag-err a{color:inherit;text-decoration:underline}
+  .diag-done{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,28px);box-shadow:var(--shadow);min-width:0}
+  .diag-done .done-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--blue-soft);color:var(--blue)}
+  .diag-done h3{margin:14px 0 0;font-size:18px;letter-spacing:-.02em}
+  .diag-done p{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .diag-done .receipt{margin:12px 0 0;font-family:var(--mono);font-size:13.5px;color:var(--ink);letter-spacing:.02em}
+  .diag-side{display:grid;gap:12px;min-width:0}
+  .diag-side .card{padding:clamp(16px,2.2vw,22px);gap:9px}
+  .diag-side .card h3{font-size:15.5px}
+  .diag-side .card p{font-size:13.4px;line-height:1.68}
+  .diag-side ol{margin:0;padding-left:17px;font-size:13.4px;line-height:1.68;color:var(--muted)}
+  .diag-side ol li{margin-top:5px}
+  .diag-side ol b{color:var(--ink-2);font-weight:650}
+  .diag-side .fine{font-size:12.5px;line-height:1.6;color:var(--muted-2)}
+  @media (max-width:859px){.diag-grid{grid-template-columns:minmax(0,1fr)}}
+  /* sticky mobile CTA */
+  .sticky-cta{display:none}
+  @media (max-width:679px){
+    .sticky-cta{display:flex;gap:8px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:70;
+      padding:9px clamp(14px,4vw,18px) calc(9px + env(safe-area-inset-bottom));
+      background:var(--head-bg);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+      border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;
+      transition:transform .22s ease,visibility .22s ease}
+    .sticky-cta.is-on{transform:none;visibility:visible}
+    .sticky-cta .btn{min-height:46px}
+    .sticky-cta .btn-primary{flex:1 1 auto}
+    .sticky-cta .btn-ghost{flex:0 0 auto}
+    body{padding-bottom:78px}
+    .btn-sm{min-height:44px}
+    .head-cta .btn-sm{padding:11px 16px}
+  }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "무료 진단에서는 무엇을 확인하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "원장님이 적어 주신 주력 검색어(예: “이태원 곱슬머리 전문 미용실”)를 주요 AI 검색에 그대로 넣어 지금 인용되는지, 인용된다면 어떤 페이지가 근거로 쓰이는지 확인합니다. 저희가 임의로 정한 카테고리로 대신하지 않습니다. 같은 문장의 영문 버전도 함께 확인하고, 문의 접수 경로(전화·문자·카톡·DM·폼)와 응대가 끊기는 시간대를 정리해 1장 리포트로 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "기존 예약 플랫폼이나 자체 CRM이 있어도 가능한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "가능합니다. 지금 쓰는 시스템을 그대로 두고 ① 위젯 삽입(사이트 코드를 거의 고치지 않고 응대 창만 얹기) → ② 예약·상담 레코드를 API/Webhook으로 주고받기 → ③ 확정·리마인드까지 양방향 자동화 순서로 붙입니다. 네이버 예약·카카오채널·자체 홈페이지·자체 CRM 모두 같은 순서로 검토하고, 실제 범위는 진단에서 API·Webhook 유무를 확인한 뒤 확정합니다. 중복 비용이 생기지 않도록 범위는 착수 전에 맞춥니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "AI가 잘못 답하면 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "응대 범위를 매장이 확인해 준 정보(진료·시술 항목, 영업시간, 가격, 예약 가능 시간 등)로 제한하고, 범위를 벗어나거나 확정이 어려운 문의는 담당자에게 넘기도록 설계합니다. 주간 리포트에서 잘못된 응대가 나온 항목을 찾아 문구를 수정합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "트랙 B의 2주는 무엇을 기준으로 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "착수와 채널 연동, 시나리오 설계, 테스트를 포함한 구축 완료 목표입니다. 자료 제공이나 채널 접근 권한이 늦어지면 일정이 함께 조정되며, 지연이 예상되면 미리 알려 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "주력 검색어는 몇 개까지 넣을 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "1개면 충분하고 2~3개면 더 정확합니다. 고객이 실제로 칠 법한 문장 그대로 주시면 됩니다. 여러 개를 주시면 검색어별로 인용 여부를 나눠 표시하고, 어떤 검색어를 먼저 잡아야 하는지 우선순위를 함께 적어 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "상호가 여러 개로 검색되는 경우도 잡히나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. AI와 구글에 상호가 다르게 표기되면(예: 영문 상호가 옛 이름으로 남아 있는 경우) 같은 매장으로 인식되지 않아 인용이 갈립니다. 진단에서 표기 불일치를 항목으로 잡고, 어느 표기로 통일할지 함께 정합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "두 트랙을 함께 할 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "가능합니다. 다만 트랙 A의 예약·문의 응대와 트랙 B의 상담 자동화는 겹치는 부분이 있어, 범위에서 조정해 같은 기능에 비용이 두 번 붙지 않도록 구성합니다."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -481,7 +610,7 @@
       <a href="#process">도입 절차</a>
     </nav>
     <div class="head-cta">
-      <a class="btn btn-primary btn-sm" href="#contact">무료 진단</a>
+      <a class="btn btn-primary btn-sm" href="#diagnose">무료 진단</a>
     </div>
   </div>
 </header>
@@ -497,13 +626,14 @@
           <h1>고객이 <span class="em">ChatGPT</span>에 묻고 <br>야간에 문의할 때, <br>귀사는 답하고 있습니까?</h1>
           <p class="lede">클리닉·로컬 매장은 AI 검색 결과와 외국인 예약에서, 인테리어·법무·세무·프랜차이즈는 야간·주말·현장 미팅 중 놓친 고단가 문의에서 고객을 잃습니다. JBRO는 이 두 지점을 각각 다른 트랙으로 막습니다 — AI 검색 노출·다국어 예약, 그리고 24시간 부재중 응대 자동화.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#packages">패키지 보기 <span class="arr" aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="#contact">무료 진단 요청</a>
+            <a class="btn btn-primary" href="#diagnose">무료 1장 진단 신청 <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#packages">패키지 보기</a>
           </div>
           <div class="hero-meta">
             <span>트랙 A <b>월 29만 원~</b></span>
             <span>트랙 B <b>200만 원 + 월 30만 원</b></span>
             <span>구축 목표 <b>2주</b></span>
+            <span>연동 <b>기존 예약·CRM 그대로</b></span>
           </div>
         </div>
 
@@ -575,6 +705,119 @@
           <div class="stat-num">0<small>%</small></div>
           <div class="stat-label">예약 건당 수수료 · 월 정액 구조</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DIAGNOSTIC FORM ================= -->
+  <section class="section" id="diagnose">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Free diagnostic · 1 min</p>
+        <h2>매장명, 인스타(또는 사이트),<br>원하는 검색어 1줄. 이게 전부입니다.</h2>
+        <p class="sec-lead">진단 기준은 저희가 임의로 고른 카테고리가 아니라 <b>원장님이 쓰고 싶은 주력 검색어</b>입니다. 그 검색어로 AI가 매장을 답하는지, 야간·주말 문의가 어디서 끊기는지, 지금 쓰는 예약·CRM과 어디까지 연동되는지를 1장으로 정리해 이메일로 보내드립니다. 비용은 없습니다.</p>
+      </div>
+
+      <div class="diag-grid">
+        <form class="diag-card" id="diagForm" action="#diagnose" novalidate aria-labelledby="diagFormTitle">
+          <h3 id="diagFormTitle">무료 1장 진단 신청</h3>
+          <p class="hint">미용실·네일·피부과·필라테스처럼 동네 상권에서 장사하는 매장도 같은 기준으로 진단합니다.</p>
+
+          <div class="field">
+            <label for="d-store">매장명 <span class="req">필수</span></label>
+            <input id="d-store" name="store" type="text" maxlength="120" placeholder="예: 살롱부클레" autocomplete="organization" required>
+          </div>
+
+          <div class="field">
+            <label for="d-channel">인스타그램 또는 홈페이지 <span class="req">필수</span></label>
+            <input id="d-channel" name="channel" type="text" maxlength="180" placeholder="예: @salonboucle 또는 salon-boucle.com" autocomplete="url" required>
+            <span class="note">둘 중 하나만 주셔도 됩니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="d-keyword">원하는 주력 검색어 <span class="req">필수</span></label>
+            <input id="d-keyword" name="keyword" type="text" maxlength="100" placeholder="예: 이태원 곱슬머리 전문 미용실" required>
+            <span class="note">고객이 AI에게 물었으면 하는 문장 그대로 적어 주세요. 그 문장으로 진단합니다. 2~3개면 더 정확합니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="d-email">리포트 받으실 이메일 <span class="req">필수</span></label>
+            <input id="d-email" name="email" type="email" maxlength="200" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="d-stack">지금 쓰는 예약·CRM <span class="opt">선택</span></label>
+            <select id="d-stack" name="stack">
+              <option value="">고르지 않아도 됩니다</option>
+              <option value="네이버 예약">네이버 예약</option>
+              <option value="카카오채널 예약">카카오채널 예약</option>
+              <option value="인스타 DM 접수">인스타 DM으로 접수</option>
+              <option value="자체 홈페이지·자체 CRM">자체 홈페이지·자체 CRM</option>
+              <option value="기타 예약 플랫폼">기타 예약 플랫폼</option>
+              <option value="아직 없음">아직 따로 없음</option>
+            </select>
+            <span class="note">고르시면 연동 가능 범위를 진단에 함께 담아 드립니다.</span>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="d-website">Website</label>
+            <input id="d-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consent" for="d-consent">
+            <input id="d-consent" name="consent" type="checkbox" required>
+            <span>진단 리포트 발송과 이에 대한 후속 연락을 위해 매장명·인스타/사이트 주소·희망 검색어·이메일(선택 항목 포함)을 수집·이용하는 데 동의합니다. 보관은 제출 후 6개월이며, <a href="/privacy.html">개인정보 처리방침</a>에 따라 열람·정정·삭제를 요청할 수 있습니다. 동의하지 않으시면 폼으로 접수할 수 없습니다.</span>
+          </label>
+
+          <div class="diag-submit">
+            <button class="btn btn-primary btn-block" id="diagSubmit" type="submit">무료 1장 진단 신청</button>
+          </div>
+          <p class="diag-note">결제 없음 · 영업일 1일 안에 1장 리포트를 이메일로 보내드립니다.</p>
+          <p class="diag-err" id="diagErr" role="alert" hidden></p>
+          <p class="diag-note">폼이 동작하지 않으면 <a href="mailto:jbkim@jbrocap.com?subject=%5BJBRO%5D%20%EB%AC%B4%EB%A3%8C%201%EC%9E%A5%20AI%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">매장명·인스타/사이트·검색어를 이메일로 보내주세요</a>. 같은 내용으로 접수됩니다.</p>
+        </form>
+
+        <div class="diag-done" id="diagDone" hidden>
+          <span class="done-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 5.5"/></svg>
+          </span>
+          <h3>신청이 접수되었습니다.</h3>
+          <p>영업일 1일 안에 진단 리포트 1장을 이메일로 보내드립니다. 접수번호는 아래와 같습니다.</p>
+          <p class="receipt" id="diagReceipt"></p>
+          <p>급하시면 010-4333-7219로 전화 주세요. 리포트를 보낸 뒤 원하실 때 30분 통화로 결과를 설명해 드립니다.</p>
+        </div>
+
+        <aside class="diag-side" aria-label="진단 안내">
+          <article class="card">
+            <h3>이미 쓰는 예약·CRM, 그대로 두고 붙입니다</h3>
+            <p>네이버 예약, 카카오채널, 자체 홈페이지·자체 CRM 모두 해당합니다. 갈아엎지 않고 세 단계로 붙입니다.</p>
+            <ol>
+              <li><b>위젯 삽입</b> — 사이트 코드를 거의 고치지 않고 응대 창만 얹기</li>
+              <li><b>레코드 연동</b> — 예약·상담 내역을 API/Webhook으로 주고받기</li>
+              <li><b>양방향 자동화</b> — 확정·리마인드까지 자동 처리</li>
+            </ol>
+            <p>어디까지 가능한지는 지금 쓰시는 시스템에 API·Webhook이 있는지만 확인되면 확정해 드립니다.</p>
+          </article>
+
+          <article class="card">
+            <h3>리포트 1장에 담기는 것</h3>
+            <ol>
+              <li>지정하신 주력 검색어 3개 × AI 답변 인용 여부(국문·영문)</li>
+              <li>영업시간 밖 문의가 끊기는 지점(전화·문자·카톡·DM)</li>
+              <li>지금 쓰는 예약·CRM과 연동 가능한 범위</li>
+            </ol>
+            <p class="fine">측정 시각과 실제 질문 문장을 그대로 적어, 나중에 같은 질문으로 다시 재어 볼 수 있게 드립니다.</p>
+          </article>
+
+          <article class="card">
+            <h3>신청한 뒤 순서</h3>
+            <ol>
+              <li>영업일 1일 안에 리포트 1장을 이메일로</li>
+              <li>원하시면 30분 통화로 결과 설명</li>
+              <li>필요한 범위만 그때 확정 — 신청만으로 결제나 계약은 없습니다</li>
+            </ol>
+          </article>
+        </aside>
       </div>
     </div>
   </section>
@@ -911,7 +1154,7 @@
         <li class="step">
           <div class="step-head"><span class="step-num">STEP 01</span><span class="step-tag">Free</span></div>
           <h3>무료 1장 AI·응대 진단 리포트</h3>
-          <p>AI 검색에서 브랜드가 인용되는지, 부재중 문의가 어디서 끊기는지 1장으로 정리해 드립니다. 비용 없이 받는 첫 산출물입니다.</p>
+          <p>지정하신 주력 검색어로 AI 검색 인용 여부를 확인하고, 부재중 문의가 어디서 끊기는지, 지금 쓰는 예약·CRM과 어디까지 연동되는지를 1장으로 정리해 드립니다. 비용 없이 받는 첫 산출물입니다.</p>
         </li>
         <li class="step">
           <div class="step-head"><span class="step-num">STEP 02</span><span class="step-tag">Scope</span></div>
@@ -937,11 +1180,11 @@
       <div class="faq">
         <details>
           <summary>무료 진단에서는 무엇을 확인하나요?</summary>
-          <p class="a">브랜드·업종 관련 질문을 주요 AI 검색에 넣어 지금 인용되는지, 인용된다면 어떤 페이지가 근거로 쓰이는지 확인합니다. 함께 문의 접수 경로(전화·문자·카톡·폼)와 응대가 끊기는 시간대를 정리해 1장 리포트로 드립니다.</p>
+          <p class="a">원장님이 적어 주신 주력 검색어(예: “이태원 곱슬머리 전문 미용실”)를 주요 AI 검색에 그대로 넣어 지금 인용되는지, 인용된다면 어떤 페이지가 근거로 쓰이는지 확인합니다. 저희가 임의로 정한 카테고리로 대신하지 않습니다. 같은 문장의 영문 버전도 함께 확인하고, 문의 접수 경로(전화·문자·카톡·DM·폼)와 응대가 끊기는 시간대를 정리해 1장 리포트로 드립니다.</p>
         </details>
         <details>
-          <summary>기존 예약 플랫폼이나 홈페이지가 있어도 가능한가요?</summary>
-          <p class="a">가능합니다. 기존 플랫폼을 바로 정리하지 않고 JBRO 응대를 먼저 붙여 병행한 뒤, 진단 결과와 실제 예약 흐름을 보고 유지·전환을 함께 결정하는 방식을 권합니다. 중복 비용이 생기지 않도록 범위는 착수 전에 맞춥니다.</p>
+          <summary>기존 예약 플랫폼이나 자체 CRM이 있어도 가능한가요?</summary>
+          <p class="a">가능합니다. 지금 쓰는 시스템을 그대로 두고 ① 위젯 삽입(사이트 코드를 거의 고치지 않고 응대 창만 얹기) → ② 예약·상담 레코드를 API/Webhook으로 주고받기 → ③ 확정·리마인드까지 양방향 자동화 순서로 붙입니다. 네이버 예약·카카오채널·자체 홈페이지·자체 CRM 모두 같은 순서로 검토하고, 실제 범위는 진단에서 API·Webhook 유무를 확인한 뒤 확정합니다. 중복 비용이 생기지 않도록 범위는 착수 전에 맞춥니다.</p>
         </details>
         <details>
           <summary>AI가 잘못 답하면 어떻게 하나요?</summary>
@@ -950,6 +1193,14 @@
         <details>
           <summary>트랙 B의 2주는 무엇을 기준으로 하나요?</summary>
           <p class="a">착수와 채널 연동, 시나리오 설계, 테스트를 포함한 구축 완료 목표입니다. 자료 제공이나 채널 접근 권한이 늦어지면 일정이 함께 조정되며, 지연이 예상되면 미리 알려 드립니다.</p>
+        </details>
+        <details>
+          <summary>주력 검색어는 몇 개까지 넣을 수 있나요?</summary>
+          <p class="a">1개면 충분하고 2~3개면 더 정확합니다. 고객이 실제로 칠 법한 문장 그대로 주시면 됩니다. 여러 개를 주시면 검색어별로 인용 여부를 나눠 표시하고, 어떤 검색어를 먼저 잡아야 하는지 우선순위를 함께 적어 드립니다.</p>
+        </details>
+        <details>
+          <summary>상호가 여러 개로 검색되는 경우도 잡히나요?</summary>
+          <p class="a">네. AI와 구글에 상호가 다르게 표기되면(예: 영문 상호가 옛 이름으로 남아 있는 경우) 같은 매장으로 인식되지 않아 인용이 갈립니다. 진단에서 표기 불일치를 항목으로 잡고, 어느 표기로 통일할지 함께 정합니다.</p>
         </details>
         <details>
           <summary>두 트랙을 함께 할 수 있나요?</summary>
@@ -966,10 +1217,10 @@
         <div class="cta-inner">
           <p class="eyebrow">Free diagnostic</p>
           <h2>무료 1장 진단으로<br>시작합니다.</h2>
-          <p>브랜드명과 홈페이지 주소만 주시면 됩니다. AI 검색 인용 여부와 부재중 문의 흐름을 1장으로 정리해 드리고, 그 위에서 필요한 트랙만 고르시면 됩니다.</p>
+          <p>매장명, 인스타(또는 사이트), 원하는 검색어 1줄이면 신청됩니다. AI 검색 인용 여부와 부재중 문의 흐름, 지금 쓰는 예약·CRM과의 연동 가능 범위를 1장으로 정리해 드리고, 그 위에서 필요한 트랙만 고르시면 됩니다.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%9A%94%EC%B2%AD">이메일로 진단 요청 <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline-light" href="#packages">패키지 다시 보기</a>
+            <a class="btn btn-primary" href="#diagnose">진단 신청서 작성 <span class="arr" aria-hidden="true">↑</span></a>
+            <a class="btn btn-outline-light" href="mailto:jbkim@jbrocap.com?subject=JBRO%20AI%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%9A%94%EC%B2%AD">이메일로 바로 보내기</a>
           </div>
           <p class="cta-mail-note">jbkim@jbrocap.com · 010-4333-7219</p>
         </div>
@@ -1039,6 +1290,185 @@
       });
     })(groups[g]);
   }
+})();
+</script>
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <a class="btn btn-primary" href="#diagnose">무료 1장 진단 신청</a>
+  <a class="btn btn-ghost" href="tel:+821043337219">전화</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- 모바일 하단 고정 CTA: 히어로를 지나면 나타난다 ---- */
+  var sticky = document.getElementById("stickyCta");
+  var stickyOff = false;
+  if (sticky) {
+    var heroEnd = function () {
+      var hero = document.querySelector(".hero");
+      return hero ? hero.offsetTop + hero.offsetHeight - 120 : 600;
+    };
+    var overlaps = function (el) {
+      if (!el) return false;
+      var top = el.offsetTop, bottom = top + el.offsetHeight;
+      return bottom > window.scrollY && top < window.scrollY + window.innerHeight;
+    };
+    var onScroll = function () {
+      var on = !stickyOff && window.scrollY > heroEnd();
+      if (on && (overlaps(document.getElementById("diagnose")) || overlaps(document.getElementById("contact")))) on = false;
+      sticky.classList.toggle("is-on", on);
+      sticky.setAttribute("aria-hidden", on ? "false" : "true");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
+  /* ---- 무료 1장 진단 신청 ---- */
+  var API = "https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g";
+  var form = document.getElementById("diagForm");
+  if (!form) return;
+
+  var errBox = document.getElementById("diagErr");
+  var done = document.getElementById("diagDone");
+  var receiptEl = document.getElementById("diagReceipt");
+  var submit = document.getElementById("diagSubmit");
+  var lastPayload = "", requestKey = "";
+
+  var params = new URLSearchParams(location.search);
+  var ref = (params.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
+  var utm = ["source", "medium", "campaign"].map(function (k) {
+    var v = (params.get("utm_" + k) || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 24);
+    return v ? "utm_" + k + "=" + v : "";
+  }).filter(Boolean).join("&");
+
+  function val(name) {
+    var el = form.elements[name];
+    return el ? String(el.value || "").trim() : "";
+  }
+  function cut(text, limit) { return text.length > limit ? text.slice(0, limit) : text; }
+  function neededBy() {
+    return new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+  }
+  function fallbackUuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+
+  function payload() {
+    var store = val("store"), channel = val("channel"), keyword = val("keyword");
+    var email = val("email").toLowerCase(), stack = val("stack");
+    return {
+      requestKey: requestKey,
+      kind: "rfq",
+      language: "ko",
+      originPage: "direct",
+      channel: "direct",
+      consent: true,
+      authorized: false,
+      website: val("website"),
+      company: cut(store, 120),
+      contact: cut(store, 100),
+      email: email,
+      item: cut("[AI-DIAG] " + store + " — " + keyword, 180),
+      quantity: cut("진단 1장", 40),
+      location: cut("국내 매장", 100),
+      neededBy: neededBy(),
+      condition: cut("채널 " + channel + " · 예약/CRM " + (stack || "미응답"), 100),
+      notes: cut([
+        "매장명: " + store,
+        "인스타/사이트: " + channel,
+        "원하는 검색어: " + keyword,
+        "예약·CRM: " + (stack || "미응답"),
+        "이메일: " + email,
+        "유입: /ai/ 진단 폼" + (ref ? " ref=" + ref : ""),
+        utm
+      ].filter(Boolean).join(" | "), 500)
+    };
+  }
+
+  function mailtoHref() {
+    var body = [
+      "매장명: " + val("store"),
+      "인스타/사이트: " + val("channel"),
+      "원하는 검색어: " + val("keyword"),
+      "이메일: " + val("email"),
+      "예약·CRM: " + (val("stack") || "미응답")
+    ].join("\r\n");
+    return "mailto:jbkim@jbrocap.com?subject=" +
+      encodeURIComponent("[JBRO] 무료 1장 AI 진단 신청") + "&body=" + encodeURIComponent(body);
+  }
+
+  function showError(html) {
+    errBox.innerHTML = html;
+    errBox.hidden = false;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (submit.disabled) return;
+    errBox.hidden = true;
+
+    if (!form.reportValidity()) {
+      showError("표시된 항목을 확인해 주세요. 필수 항목과 동의가 필요합니다.");
+      return;
+    }
+    if (val("website")) return; /* 허니팟 */
+
+    var body = payload();
+    var serialized = JSON.stringify(body);
+    if (serialized !== lastPayload || !requestKey) {
+      requestKey = (window.crypto && crypto.randomUUID && crypto.randomUUID()) || fallbackUuid();
+      body.requestKey = requestKey;
+    }
+    lastPayload = JSON.stringify(body);
+    submit.disabled = true;
+    submit.textContent = "보내는 중…";
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (result) {
+        if (response.ok && /^JB-[0-9A-F]{16}$/.test(result.receipt || "")) {
+          receiptEl.textContent = result.receipt;
+          form.hidden = true;
+          done.hidden = false;
+          done.focus && done.setAttribute("tabindex", "-1");
+          done.focus();
+          stickyOff = true;
+          if (sticky) { sticky.classList.remove("is-on"); sticky.setAttribute("aria-hidden", "true"); }
+          return;
+        }
+        if (response.status === 429) {
+          showError("지금 접수가 몰려 잠시 제한되었습니다. 몇 분 뒤 다시 시도하시거나 <a href=\"" + mailtoHref() + "\">같은 내용을 이메일로 보내주세요</a>.");
+          return;
+        }
+        requestKey = "";
+        showError("접수를 확인하지 못했습니다. 다시 시도하시거나 <a href=\"" + mailtoHref() + "\">같은 내용을 이메일로 보내주세요</a>.");
+      });
+    }).catch(function () {
+      requestKey = "";
+      showError("연결이 끊겼습니다. 다시 시도하시거나 <a href=\"" + mailtoHref() + "\">같은 내용을 이메일로 보내주세요</a>.");
+    }).then(function () {
+      submit.disabled = false;
+      submit.textContent = "무료 1장 진단 신청";
+    });
+  });
+
+  /* 폼에서 Enter로 제출될 때 새로고침되지 않도록 */
+  form.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && event.target.tagName === "INPUT") {
+      event.preventDefault();
+      submit.click();
+    }
+  });
 })();
 </script>
 </body>
