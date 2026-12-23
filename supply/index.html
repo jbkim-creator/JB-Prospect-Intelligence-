@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JBRO Supply Routing Desk | Compliant APAC Alternative Sourcing</title>
+  <meta name="description" content="Independent Korea–Singapore sourcing desk helping importers and manufacturers build compliant China+1 and tariff/regulation-ready alternative supply routes. Success-fee basis, zero upfront cost." />
+  <link rel="canonical" href="https://jbrocap.com/supply/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --navy: #0f2342;
+      --navy-hover: #183663;
+      --accent: #0f766e;
+      --soft: #eef5f4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      font-size: 16px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+    }
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--navy); color: #fff; }
+    .hero {
+      padding: 72px 0 56px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.4vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--line); }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .trust-item strong { display: block; font-size: 13px; color: var(--navy); margin-bottom: 2px; }
+    .trust-item span { font-size: 12.5px; color: var(--muted); }
+    section { padding: 56px 0; }
+    .section-title { font-size: 24px; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 8px; }
+    .section-sub { font-size: 15px; color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card-num { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+    .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .card ul { list-style: none; font-size: 13px; color: #374151; }
+    .card li { padding: 4px 0; border-top: 1px solid #f3f4f6; }
+    .compliance-box {
+      background: var(--surface);
+      border: 1px solid #ccfbf1;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 14px;
+      color: #1f2937;
+    }
+    .intake-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .form-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: #b91c1c;
+      line-height: 1.5;
+    }
+    .form-msg a { color: #b91c1c; text-decoration: underline; }
+    .success-box {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      border-radius: 12px;
+      padding: 24px;
+      outline: none;
+    }
+    .success-box h3 { font-size: 18px; color: #065f46; margin-bottom: 8px; }
+    .success-box p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+    .ok-ref {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+    .ok-ref strong {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-left: 6px;
+    }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .tab-row {
+      display: inline-flex;
+      background: #eef2f7;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 28px 0 40px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    [data-hidden="true"] { display: none !important; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .grid-3, .trust-strip, form { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../" style="text-decoration:none;">JBRO CAPITAL <span class="brand-tag">Supply Routing</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow" data-en="Compliant China+1 & Regulatory Routing Desk" data-ko="합법 대체 공급선 · 규제 통과 브로커리지">Compliant China+1 &amp; Regulatory Routing Desk</div>
+        <h1 data-en="Don't just find the cheapest factory — build supply routes that actually clear customs." data-ko="제일 싼 공장이 아니라, 관세·인허가 막히지 않고 실제 통관되는 대체 공급선을 연결합니다.">Don't just find the cheapest factory — build supply routes that actually clear customs.</h1>
+        <p class="lead" data-en="Operating through Korea and Singapore entities, JBRO matches importers and manufacturers with vetted, compliant APAC alternative suppliers — zero upfront retainer, success-fee only." data-ko="한국·싱가포르 양면 법인 구조를 바탕으로, 관세·인증·납기 리스크를 줄이는 합법 APAC 대체 공급선과 해외 바이어를 선비용 없이(성공보수 기반) 매칭합니다.">Operating through Korea and Singapore entities, JBRO matches importers and manufacturers with vetted, compliant APAC alternative suppliers — zero upfront retainer, success-fee only.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#intake" onclick="selectTab('buyer')" data-en="Request Alternative Supply" data-ko="대체 공급선 요청">Request Alternative Supply</a>
+          <a class="btn btn-secondary" href="#intake" onclick="selectTab('maker')" data-en="Export Your Production" data-ko="한국 제조사 해외 진출 문의">Export Your Production</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong data-en="Dual Hub (KR + SG)" data-ko="한국 + 싱가포르 허브">Dual Hub (KR + SG)</strong>
+            <span data-en="On-ground Korea checks, Singapore contracting." data-ko="국내 현장·등기 확인, 싱가포르 국제 계약.">On-ground Korea checks, Singapore contracting.</span>
+          </div>
+          <div class="trust-item">
+            <strong data-en="100% Legal Routes" data-ko="합법 통관 원칙">100% Legal Routes</strong>
+            <span data-en="No illegal transshipment or sanctions evasion." data-ko="원산지 세탁·제재 회피 일체 취급 불가.">No illegal transshipment or sanctions evasion.</span>
+          </div>
+          <div class="trust-item">
+            <strong data-en="Success-Fee Model" data-ko="성공보수 기반">Success-Fee Model</strong>
+            <span data-en="3–8% trade (2–5% heavy equipment), no retainer." data-ko="일반 3~8%, 대형 장비 2~5% (리테이너 0원).">3–8% trade (2–5% heavy equipment), no retainer.</span>
+          </div>
+          <div class="trust-item">
+            <strong data-en="Deposit / LC Safe" data-ko="선금·LC 안전 절차">Deposit / LC Safe</strong>
+            <span data-en="Direct inspection & written registration first." data-ko="사전 서면 등록 및 실사 확인 후 계약.">Direct inspection &amp; written registration first.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" data-en="Where We Add Value" data-ko="집중 취급 영역">Where We Add Value</h2>
+        <p class="section-sub" data-en="Three supply-chain bottlenecks where regulatory readiness and verified origin matter more than unit price alone." data-ko="단순 단가 경쟁보다 규제 적합성과 검증된 원산지가 더 중요한 3가지 영역입니다.">Three supply-chain bottlenecks where regulatory readiness and verified origin matter more than unit price alone.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-num">01 · CHINA+1 &amp; TARIFFS</div>
+            <h3 data-en="Tariff-Resilient Alternative Sourcing" data-ko="관세·공급망 다변화 소싱">Tariff-Resilient Alternative Sourcing</h3>
+            <p data-en="Replace single-country concentration with verified Korean and Southeast Asian manufacturing or scrap/raw-material routes." data-ko="단일 국가 의존도를 낮추고 한국·동남아·미국/EU 합법 원산지 대체 제조·원료 공급선 확보.">Replace single-country concentration with verified Korean and Southeast Asian manufacturing or scrap/raw-material routes.</p>
+            <ul>
+              <li data-en="Industrial parts, piping & cooling components" data-ko="산업용 부품·배관·냉각 설비 자재">Industrial parts, piping &amp; cooling components</li>
+              <li data-en="Recycled metals & industrial raw materials (PSIC-ready)" data-ko="비철·재생 원료 (수입 요건 사전 점검)">Recycled metals &amp; industrial raw materials (PSIC-ready)</li>
+              <li data-en="Origin documentation verified before shipment" data-ko="선적 전 원산지·통관 서류 체크">Origin documentation verified before shipment</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-num">02 · REGULATORY OEM</div>
+            <h3 data-en="Export-Ready Korean OEM (MoCRA / CPNP)" data-ko="규제 대응 한국 OEM·제조 매칭">Export-Ready Korean OEM (MoCRA / CPNP)</h3>
+            <p data-en="Connect global indie brands and distributors with Korean OEMs prepared for US, EU, and Middle East compliance." data-ko="미국(MoCRA)·EU(CPNP)·중동 수출 인증에 대응 가능한 한국 제조사와 해외 바이어를 연결합니다.">Connect global indie brands and distributors with Korean OEMs prepared for US, EU, and Middle East compliance.</p>
+            <ul>
+              <li data-en="Cosmetics & skincare (MoCRA / CPNP-ready labs)" data-ko="화장품·스킨케어 (MoCRA / CPNP 대응)">Cosmetics &amp; skincare (MoCRA / CPNP-ready labs)</li>
+              <li data-en="Specialty F&B & functional packaging OEM" data-ko="특수 식음료·기능성 패키징 OEM">Specialty F&amp;B &amp; functional packaging OEM</li>
+              <li data-en="No retainer — commission only on closed orders" data-ko="고정 월비용 0원, 실제 수주 시에만 수수료">No retainer — commission only on closed orders</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-num">03 · LEAD-TIME RESCUE</div>
+            <h3 data-en="Immediate Surplus & Replacement Assets" data-ko="납기 단축용 잉여·대체 산업장비">Immediate Surplus &amp; Replacement Assets</h3>
+            <p data-en="Bypass 12+ month OEM lead times with verified surplus power generation, switchgear, and factory automation units." data-ko="1년 이상 걸리는 신품 납기를 대신할 검증된 발전·배전·자동화 잉여 장비를 매칭합니다.">Bypass 12+ month OEM lead times with verified surplus power generation, switchgear, and factory automation units.</p>
+            <ul>
+              <li data-en="50 Hz / 60 Hz gas turbines & power packages" data-ko="50Hz / 60Hz 가스터빈·발전 패키지">50 Hz / 60 Hz gas turbines &amp; power packages</li>
+              <li data-en="Unused industrial automation & electrical lots" data-ko="미사용 자동화·전력기기 잉여 로트">Unused industrial automation &amp; electrical lots</li>
+              <li data-en="Buyer registration & written fee protection" data-ko="바이어 서면 등록·비우회 보호 조건">Buyer registration &amp; written fee protection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="compliance-box" data-en="Compliance Statement: JBRO only brokers lawful alternative manufacturing, certified goods, and properly documented origin changes. We do not participate in illegal transshipment, origin falsification, or sanctions evasion." data-ko="준법 고지: JBRO는 합법적인 대체 제조, 정식 인증 제품, 적법한 원산지 서류가 확인되는 거래만 중개합니다. 불법 환적·원산지 세탁·제재 회피는 일체 취급하지 않습니다.">Compliance Statement: JBRO only brokers lawful alternative manufacturing, certified goods, and properly documented origin changes. We do not participate in illegal transshipment, origin falsification, or sanctions evasion.</div>
+      </div>
+    </section>
+
+    <section id="intake" style="padding-top: 8px;">
+      <div class="container">
+        <div class="intake-wrap">
+          <div class="tab-row">
+            <button class="tab-btn active" id="tab-buyer" type="button" onclick="selectTab('buyer')" data-en="I Need Alternative Supply" data-ko="대체 공급선이 필요합니다">I Need Alternative Supply</button>
+            <button class="tab-btn" id="tab-maker" type="button" onclick="selectTab('maker')" data-en="I Am a Manufacturer" data-ko="해외 바이어 찾는 제조사입니다">I Am a Manufacturer</button>
+          </div>
+
+          <form id="form-buyer" novalidate>
+            <div>
+              <label for="b-contact" data-en="Name & Title" data-ko="성함 / 직책">Name &amp; Title</label>
+              <input id="b-contact" name="contact" type="text" required autocomplete="name" placeholder="e.g. Jordan Lee, VP Sourcing" />
+            </div>
+            <div>
+              <label for="b-email" data-en="Work Email" data-ko="회사 이메일">Work Email</label>
+              <input id="b-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com" />
+            </div>
+            <div>
+              <label for="b-company" data-en="Company & Destination Country" data-ko="회사명 / 도착 국가">Company &amp; Destination Country</label>
+              <input id="b-company" name="company" type="text" required autocomplete="organization" placeholder="e.g. Acme Imports (USA)" />
+            </div>
+            <div>
+              <label for="b-routing" data-en="Routing Need" data-ko="필요한 유형">Routing Need</label>
+              <select id="b-routing" name="routing">
+                <option value="china-plus-1">China+1 / Tariff-resilient alternative</option>
+                <option value="oem">MoCRA / CPNP-ready Korean OEM</option>
+                <option value="equipment">Surplus / replacement industrial equipment</option>
+                <option value="raw">Recycled / raw materials (compliant origin)</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="b-details" data-en="Product, Target Volume, Current Bottleneck & Required Certs" data-ko="품목, 물량, 현재 막힌 규제/관세, 필요한 인증">Product, Target Volume, Current Bottleneck &amp; Required Certs</label>
+              <textarea id="b-details" name="details" placeholder="Describe what you currently source, target volume, destination port/country, and certifications required."></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="b-website">Website</label>
+              <input id="b-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="form-msg full" id="msg-buyer" role="alert" hidden></p>
+            <div class="full">
+              <button class="btn btn-primary" type="submit" data-en="Submit Routing Request" data-ko="대체 공급선 문의 접수">Submit Routing Request</button>
+            </div>
+          </form>
+
+          <div class="success-box" id="ok-buyer" hidden tabindex="-1" role="status">
+            <h3 data-en="Request received" data-ko="접수되었습니다">Request received</h3>
+            <p data-en="Thank you — we have logged your routing request and will reply to your work email within one business day. All sourcing follows written registration, lawful origin checks, and success-fee terms." data-ko="문의가 정상 접수되었습니다. 영업일 기준 1일 이내에 회사 이메일로 회신드립니다. 모든 거래는 서면 등록, 합법 원산지 확인 및 성공보수 약정을 기준으로 진행됩니다.">Thank you — we have logged your routing request and will reply to your work email within one business day. All sourcing follows written registration, lawful origin checks, and success-fee terms.</p>
+            <p class="ok-ref"><span data-en="Reference:" data-ko="접수번호:">Reference:</span><strong id="receipt-buyer"></strong></p>
+            <button class="btn btn-secondary" type="button" onclick="resetForm('buyer')" data-en="Send another request" data-ko="새 문의 보내기">Send another request</button>
+          </div>
+
+          <form id="form-maker" data-hidden="true" novalidate>
+            <div>
+              <label for="m-contact" data-en="Name & Title" data-ko="성함 / 직책">Name &amp; Title</label>
+              <input id="m-contact" name="contact" type="text" required autocomplete="name" placeholder="예: 김철수 영업본부장" />
+            </div>
+            <div>
+              <label for="m-email" data-en="Work Email" data-ko="회사 이메일">Work Email</label>
+              <input id="m-email" name="email" type="email" required autocomplete="email" placeholder="name@company.co.kr" />
+            </div>
+            <div>
+              <label for="m-company" data-en="Company" data-ko="회사명">Company</label>
+              <input id="m-company" name="company" type="text" required autocomplete="organization" placeholder="회사명" />
+            </div>
+            <div>
+              <label for="m-market" data-en="Target Export Market" data-ko="희망 수출 시장">Target Export Market</label>
+              <input id="m-market" name="market" type="text" placeholder="e.g. US / EU / Middle East / SEA" />
+            </div>
+            <div class="full">
+              <label for="m-details" data-en="Products, Certifications (FDA/MoCRA/CPNP/CE) & MOQ" data-ko="주력 품목, 보유 인증 및 MOQ">Products, Certifications (FDA/MoCRA/CPNP/CE) &amp; MOQ</label>
+              <textarea id="m-details" name="details" placeholder="보유 인증, 생산 가능 물량, 희망 조건을 간단히 적어 주세요."></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="m-website">Website</label>
+              <input id="m-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="form-msg full" id="msg-maker" role="alert" hidden></p>
+            <div class="full">
+              <button class="btn btn-primary" type="submit" data-en="Request Export Matching" data-ko="수출 매칭 상담 신청">Request Export Matching</button>
+            </div>
+          </form>
+
+          <div class="success-box" id="ok-maker" hidden tabindex="-1" role="status">
+            <h3 data-en="Request received" data-ko="접수되었습니다">Request received</h3>
+            <p data-en="Thank you — we have logged your export matching request and will reply to your work email within one business day. All sourcing follows written registration, lawful origin checks, and success-fee terms." data-ko="상담 신청이 정상 접수되었습니다. 영업일 기준 1일 이내에 회사 이메일로 회신드립니다. 모든 거래는 서면 등록, 합법 원산지 확인 및 성공보수 약정을 기준으로 진행됩니다.">Thank you — we have logged your export matching request and will reply to your work email within one business day. All sourcing follows written registration, lawful origin checks, and success-fee terms.</p>
+            <p class="ok-ref"><span data-en="Reference:" data-ko="접수번호:">Reference:</span><strong id="receipt-maker"></strong></p>
+            <button class="btn btn-secondary" type="button" onclick="resetForm('maker')" data-en="Send another request" data-ko="새 문의 보내기">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--navy);">JBRO CAPITAL PTE. LTD.</strong> · Singapore (UEN 202410383Z)<br />
+        Korea Office: 제이브로캐피탈 유한책임회사 · <a href="mailto:jbkim@jbrocap.com" style="color: var(--navy);">jbkim@jbrocap.com</a>
+      </div>
+      <div data-en="All sourcing transactions follow written registration, lawful origin checks, and success-fee terms." data-ko="모든 거래는 서면 등록, 합법 원산지 확인 및 성공보수 약정을 기준으로 진행됩니다.">All sourcing transactions follow written registration, lawful origin checks, and success-fee terms.</div>
+    </div>
+  </footer>
+
+  <script>
+    var API = "https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake";
+    var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g";
+    var RECEIPT = /^JB-[0-9A-F]{16}$/;
+
+    var TEXT = {
+      en: {
+        sending: "Sending…",
+        required: "Please complete the highlighted fields with a valid work email.",
+        invalid: "Something in the form was not accepted. Please check the fields and try again, or <a href=\"MAILTO\">send the same details by email</a>.",
+        limited: "Too many enquiries from this connection just now. Please try again in a few minutes, or <a href=\"MAILTO\">send the same details by email</a>.",
+        conflict: "This request was already submitted. Please send a fresh one, or <a href=\"MAILTO\">email us</a>.",
+        unknown: "We could not confirm receipt. Please try again, or <a href=\"MAILTO\">send the same details by email</a>.",
+        network: "The connection failed. Please try again, or <a href=\"MAILTO\">send the same details by email</a>."
+      },
+      ko: {
+        sending: "보내는 중…",
+        required: "표시된 필수 항목과 회사 이메일을 확인해 주세요.",
+        invalid: "일부 항목이 접수되지 않았습니다. 입력 내용을 확인해 다시 시도하시거나 <a href=\"MAILTO\">같은 내용을 이메일로 보내주세요</a>.",
+        limited: "지금 접수가 몰려 잠시 제한되었습니다. 몇 분 뒤 다시 시도하시거나 <a href=\"MAILTO\">같은 내용을 이메일로 보내주세요</a>.",
+        conflict: "이미 접수된 요청입니다. 새로 작성해 다시 보내시거나 <a href=\"MAILTO\">이메일로 연락 주세요</a>.",
+        unknown: "접수를 확인하지 못했습니다. 다시 시도하시거나 <a href=\"MAILTO\">같은 내용을 이메일로 보내주세요</a>.",
+        network: "연결이 끊겼습니다. 다시 시도하시거나 <a href=\"MAILTO\">같은 내용을 이메일로 보내주세요</a>."
+      }
+    };
+
+    function curLang() {
+      return document.documentElement.lang === "ko" ? "ko" : "en";
+    }
+    function cut(text, limit) {
+      text = String(text == null ? "" : text).trim();
+      return text.length > limit ? text.slice(0, limit) : text;
+    }
+    function val(form, name) {
+      var el = form.elements[name];
+      return el ? String(el.value || "").trim() : "";
+    }
+    function optionLabel(form, name) {
+      var el = form.elements[name];
+      if (!el || el.selectedIndex < 0 || !el.options[el.selectedIndex]) return "";
+      return cut(String(el.options[el.selectedIndex].text || "").trim(), 100);
+    }
+    function neededBy() {
+      return new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+    }
+    function fallbackUuid() {
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0;
+        return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+    function formOf(role) {
+      return document.getElementById(role === "buyer" ? "form-buyer" : "form-maker");
+    }
+
+    function mailtoHref(role) {
+      var f = formOf(role);
+      var lines = role === "buyer" ? [
+        "Name & title: " + val(f, "contact"),
+        "Work email: " + val(f, "email"),
+        "Company & destination: " + val(f, "company"),
+        "Routing need: " + optionLabel(f, "routing"),
+        "Details: " + val(f, "details")
+      ] : [
+        "Name & title: " + val(f, "contact"),
+        "Work email: " + val(f, "email"),
+        "Company: " + val(f, "company"),
+        "Target export market: " + val(f, "market"),
+        "Products / certs / MOQ: " + val(f, "details")
+      ];
+      var subject = role === "buyer"
+        ? "[Supply Desk - Buyer] Routing request"
+        : "[Supply Desk - Manufacturer] Export matching request";
+      return "mailto:jbkim@jbrocap.com?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\r\n"));
+    }
+
+    function buildPayload(role, requestKey) {
+      var f = formOf(role);
+      var lang = curLang();
+      var contact = cut(val(f, "contact"), 100);
+      var email = cut(val(f, "email"), 200).toLowerCase();
+      var company = cut(val(f, "company") || "Not specified", 120);
+      var details = val(f, "details");
+
+      if (role === "buyer") {
+        var routing = optionLabel(f, "routing") || "Not specified";
+        var notes = cut([
+          "Supply Desk / Buyer",
+          "Routing need: " + routing,
+          "Details: " + (details || "-"),
+          "Page: /supply/ (buyer, " + lang + ")"
+        ].join(" | "), 500);
+        return {
+          requestKey: requestKey,
+          kind: "rfq",
+          language: lang,
+          originPage: "direct",
+          channel: "direct",
+          consent: true,
+          website: val(f, "website"),
+          company: company,
+          contact: contact,
+          email: email,
+          item: cut("[Supply Desk - Buyer] " + routing, 180),
+          quantity: "Not specified",
+          location: "Buyer enquiry — not specified",
+          neededBy: neededBy(),
+          condition: cut("Routing: " + routing, 100),
+          notes: notes
+        };
+      }
+
+      var market = val(f, "market");
+      var makerNotes = cut([
+        "Supply Desk / Manufacturer",
+        "Target market: " + (market || "-"),
+        "Products / certs / MOQ: " + (details || "-"),
+        "Page: /supply/ (maker, " + lang + ")"
+      ].join(" | "), 500);
+      return {
+        requestKey: requestKey,
+        kind: "rfq",
+        language: lang,
+        originPage: "direct",
+        channel: "direct",
+        consent: true,
+        website: val(f, "website"),
+        company: company,
+        contact: contact,
+        email: email,
+        item: cut("[Supply Desk - Manufacturer] Export matching", 180),
+        quantity: "Not specified",
+        location: cut(market || "Target market — not specified", 100),
+        neededBy: neededBy(),
+        condition: cut("Market: " + (market || "Not specified"), 100),
+        notes: makerNotes
+      };
+    }
+
+    function showMsg(role, key) {
+      var box = document.getElementById("msg-" + role);
+      box.innerHTML = TEXT[curLang()][key].replace("MAILTO", mailtoHref(role));
+      box.hidden = false;
+    }
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
+      document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    }
+
+    function selectTab(tab) {
+      var isBuyer = tab === "buyer";
+      document.getElementById("tab-buyer").classList.toggle("active", isBuyer);
+      document.getElementById("tab-maker").classList.toggle("active", !isBuyer);
+      document.getElementById("form-buyer").setAttribute("data-hidden", isBuyer ? "false" : "true");
+      document.getElementById("form-maker").setAttribute("data-hidden", isBuyer ? "true" : "false");
+      document.getElementById("ok-buyer").hidden = true;
+      document.getElementById("ok-maker").hidden = true;
+      document.getElementById("msg-buyer").hidden = true;
+      document.getElementById("msg-maker").hidden = true;
+    }
+
+    function resetForm(role) {
+      document.getElementById("ok-" + role).hidden = true;
+      var form = formOf(role);
+      form.setAttribute("data-hidden", "false");
+      form.reset();
+      var first = form.querySelector("input:not([type=hidden]), select, textarea");
+      if (first) first.focus();
+    }
+
+    function attachForm(role) {
+      var form = formOf(role);
+      var msg = document.getElementById("msg-" + role);
+      var okBox = document.getElementById("ok-" + role);
+      var receiptEl = document.getElementById("receipt-" + role);
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var lastSnapshot = "";
+      var requestKey = "";
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (submitBtn.disabled) return;
+        msg.hidden = true;
+        msg.innerHTML = "";
+
+        if (!form.reportValidity()) {
+          showMsg(role, "required");
+          return;
+        }
+        if (val(form, "website")) return; /* honeypot */
+
+        var draft = buildPayload(role, "");
+        var snapshot = JSON.stringify(draft);
+        if (snapshot !== lastSnapshot || !requestKey) {
+          requestKey = (window.crypto && crypto.randomUUID && crypto.randomUUID()) || fallbackUuid();
+        }
+        var body = buildPayload(role, requestKey);
+        lastSnapshot = snapshot;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = TEXT[curLang()].sending;
+
+        try {
+          var response = await fetch(API, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": KEY,
+              "Authorization": "Bearer " + KEY
+            },
+            body: JSON.stringify(body),
+            signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+          });
+          var result = await response.json().catch(function () { return {}; });
+
+          if (response.ok && RECEIPT.test(result.receipt || "")) {
+            receiptEl.textContent = result.receipt;
+            form.setAttribute("data-hidden", "true");
+            okBox.hidden = false;
+            form.reset();
+            lastSnapshot = "";
+            requestKey = "";
+            if (okBox.focus) okBox.focus();
+            return;
+          }
+          if (response.status === 429) { showMsg(role, "limited"); return; }
+          if (response.status === 409) { requestKey = ""; showMsg(role, "conflict"); return; }
+          if (response.status === 400) { requestKey = ""; showMsg(role, "invalid"); return; }
+          requestKey = "";
+          showMsg(role, "unknown");
+        } catch (err) {
+          requestKey = "";
+          showMsg(role, "network");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitBtn.getAttribute("data-" + curLang()) || "";
+        }
+      });
+    }
+
+    attachForm("buyer");
+    attachForm("maker");
+  </script>
+</body>
+</html>
