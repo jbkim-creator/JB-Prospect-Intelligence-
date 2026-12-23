@@ -348,11 +348,188 @@
       color: var(--muted);
     }
     .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .show-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      white-space: nowrap;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi .k {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .kpi .v {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi .v.small { font-size: 16px; }
+    .kpi .s { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
+    }
+    .ba-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ba-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .ba-head.before { background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca; }
+    .ba-head.after { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+    .ba-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      white-space: nowrap;
+    }
+    .ba-code {
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: #1f2937;
+      overflow-x: auto;
+    }
+    .ba-line { display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+    .ba-line + .ba-line { border-top: 1px dashed #f3f4f6; }
+    .ba-lno { color: #9ca3af; user-select: none; }
+    mark.pii { background: #fee2e2; color: #991b1b; border-radius: 3px; padding: 0 2px; }
+    .tok { background: #e0e7ff; color: #1e3a8a; border-radius: 3px; padding: 0 3px; font-weight: 600; }
+    .ba-cap { font-size: 12.5px; color: var(--muted); margin-top: 12px; max-width: 860px; }
+    .pos-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .pos-box h3 { font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+    .pos-box p { font-size: 13.5px; color: var(--muted); }
+    .chain-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: var(--navy);
+    }
+    .chip b { color: var(--accent); font-weight: 700; }
+    .legal-line {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 880px;
+    }
+    .legal-line strong { color: var(--navy); }
+    .callout-link { margin-top: 4px; font-size: 13px; }
+    .callout-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .quick-head { margin: 2px 0 2px; }
+    .q-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .quick-title { font-size: 18px; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .quick-sub { font-size: 13px; color: var(--muted); }
+    .qgroup {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fbfcfd;
+    }
+    .qhead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .qnum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .qname { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .qgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .qgrid-2 { grid-template-columns: repeat(2, 1fr); }
+    .divider { border-top: 1px solid var(--line); margin: 2px 0 0; }
+    .reply-head { font-size: 12.5px; font-weight: 600; color: #374151; }
+    html[lang="en"] [data-lang-block="ko"],
+    html[lang="ko"] [data-lang-block="en"] { display: none; }
     [data-hidden="true"] { display: none !important; }
     [hidden] { display: none !important; }
     @media (max-width: 820px) {
       .grid-3, .steps, .trust-strip, form { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 36px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .ba-grid { grid-template-columns: 1fr; }
+      .qgrid, .qgrid-2 { grid-template-columns: 1fr; }
+      .show-head { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -487,7 +664,111 @@
             <li data-en="Audio / Speech — separated audio tracks + STT transcript + speaker/emotion labels from the same conversation" data-ko="음성·어학 — 같은 대화의 분리 오디오 + STT 전사문 + 화자·감정 라벨">Audio / Speech — separated audio tracks + STT transcript + speaker/emotion labels from the same conversation</li>
             <li data-en="Video — multi-camera raw + edited pairs + workflow metadata from the same shoot" data-ko="영상 — 같은 촬영분의 멀티카메라 원본 + 편집본 + 작업 메타데이터">Video — multi-camera raw + edited pairs + workflow metadata from the same shoot</li>
           </ul>
+          <p class="callout-link"><a href="#showcase" data-en="See the verified Before → After packaging example (100% synthetic demo) ↓" data-ko="검증된 Before → After 패키징 예시 보기 (100% 합성 데모) ↓">See the verified Before → After packaging example (100% synthetic demo) ↓</a></p>
         </div>
+      </div>
+    </section>
+
+    <section id="showcase" style="padding-top: 8px;">
+      <div class="container">
+        <div class="show-head">
+          <div>
+            <div class="card-num" data-en="VERIFIED DE-IDENTIFICATION &amp; PACKAGING · SYNTHETIC DEMO" data-ko="검증된 비식별화·패키징 · 합성 데모">VERIFIED DE-IDENTIFICATION &amp; PACKAGING · SYNTHETIC DEMO</div>
+            <h2 class="section-title" data-en="Before → After: what a buyer-ready package looks like" data-ko="Before → After: 바이어가 검토할 수 있는 패키지의 모습">Before → After: what a buyer-ready package looks like</h2>
+            <p class="section-sub" data-en="A 100% synthetic demo bundle — fictional companies, people, and figures only — run through the same packaging pipeline we use for rights holders. No real client or deal data is included." data-ko="가상의 회사·인물·수치로만 만든 100% 합성 데모 번들을 실제 패키징 파이프라인에 통과시킨 결과입니다. 실제 고객·딜 정보는 전혀 포함되어 있지 않습니다.">A 100% synthetic demo bundle — fictional companies, people, and figures only — run through the same packaging pipeline we use for rights holders. No real client or deal data is included.</p>
+          </div>
+          <span class="demo-badge" data-en="100% Synthetic Demo" data-ko="합성 데모 샘플">100% Synthetic Demo</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k" data-en="MASKED → RESIDUE" data-ko="마스킹 → 잔존">MASKED → RESIDUE</div>
+            <div class="v">200 → 0</div>
+            <div class="s" data-en="125 entity hits + 75 regex PII hits removed across TXT, XLSX metadata/sheets/XML, and JSON. 0 residue." data-ko="엔티티 125건 + 정규식 PII 75건을 TXT·XLSX 메타/시트/XML·JSON에서 제거. 잔존 0건.">125 entity hits + 75 regex PII hits removed across TXT, XLSX metadata/sheets/XML, and JSON. 0 residue.</div>
+          </div>
+          <div class="kpi">
+            <div class="k" data-en="LIVE EXCEL FORMULAS" data-ko="엑셀 수식 보존">LIVE EXCEL FORMULAS</div>
+            <div class="v">57 / 57</div>
+            <div class="s" data-en="Every formula preserved identically cell by cell — 0 mismatches, numeric values unchanged." data-ko="모든 수식을 셀 좌표별로 정확히 동일하게 보존 — 불일치 0건, 숫자 셀 값도 동일.">Every formula preserved identically cell by cell — 0 mismatches, numeric values unchanged.</div>
+          </div>
+          <div class="kpi">
+            <div class="k">chain_id</div>
+            <div class="v small">CHAIN-ACC5FBA8C64D</div>
+            <div class="s" data-en="Provenance manifest links source hash → output hash → catalog row → QA report." data-ko="출처 매니페스트가 원본 해시 → 출력 해시 → 카탈로그 행 → QA 리포트를 연결합니다.">Provenance manifest links source hash → output hash → catalog row → QA report.</div>
+          </div>
+          <div class="kpi">
+            <div class="k" data-en="QA AUDIT LOG" data-ko="QA 감사 로그">QA AUDIT LOG</div>
+            <div class="v">13 / 13</div>
+            <div class="s" data-en="Independent checks PASS — manifest.json · catalog.csv · qa_report.md packaged together." data-ko="독립 검증 전 항목 PASS — manifest.json · catalog.csv · qa_report.md를 함께 패키징.">Independent checks PASS — manifest.json · catalog.csv · qa_report.md packaged together.</div>
+          </div>
+        </div>
+
+        <div data-lang-block="en">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-head before"><span>BEFORE — original (rights holder only)</span><span class="ba-tag">PII EXPOSED</span></div>
+              <div class="ba-code">
+                <div class="ba-line"><span class="ba-lno">04</span><span>Project Hangang — teaser &amp; IC memo excerpt</span></div>
+                <div class="ba-line"><span class="ba-lno">05</span><span>Prepared by: <mark class="pii">Harin Jung</mark>, Partner, <mark class="pii">Hangyeol M&amp;A Advisory</mark> (<mark class="pii">hjung@hangyeol-advisory.example</mark>, <mark class="pii">02-555-0199</mark>)</span></div>
+                <div class="ba-line"><span class="ba-lno">10</span><span>- Target: <mark class="pii">Taeyang Logistics Co., Ltd.</mark> (TAEYANG LOGISTICS CO., LTD.) — operating 3 logistics centers</span></div>
+                <div class="ba-line"><span class="ba-lno">17</span><span>- Established Mar 2011 · Business reg. no. <mark class="pii">123-45-67890</mark> · Corporate reg. no. <mark class="pii">134511-1234567</mark></span></div>
+                <div class="ba-line"><span class="ba-lno">38</span><span>- <mark class="pii">Dohyun Kim</mark>, CFO (<mark class="pii">Taeyang Logistics</mark>): <mark class="pii">dohyun.kim@taeyanglogistics.example</mark> / <mark class="pii">010-1234-5678</mark>, RRN <mark class="pii">850315-1234567</mark> (shareholder register)</span></div>
+              </div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-head after"><span>AFTER — de-identified package</span><span class="ba-tag">TOKENIZED</span></div>
+              <div class="ba-code">
+                <div class="ba-line"><span class="ba-lno">04</span><span><span class="tok">[PROJECT_X]</span> — teaser &amp; IC memo excerpt</span></div>
+                <div class="ba-line"><span class="ba-lno">05</span><span>Prepared by: <span class="tok">[PERSON_2]</span>, <span class="tok">[COMPANY_C]</span> (<span class="tok">[EMAIL_1]</span>, <span class="tok">[PHONE_6]</span>)</span></div>
+                <div class="ba-line"><span class="ba-lno">10</span><span>- Target: <span class="tok">[COMPANY_A]</span> (<span class="tok">[COMPANY_A]</span>) — operating 3 logistics centers</span></div>
+                <div class="ba-line"><span class="ba-lno">17</span><span>- Established Mar 2011 · Business reg. no. <span class="tok">[BRN_1]</span> · Corporate reg. no. <span class="tok">[CORP_REG_1]</span></span></div>
+                <div class="ba-line"><span class="ba-lno">38</span><span>- <span class="tok">[PERSON_1]</span> (<span class="tok">[COMPANY_A]</span>): <span class="tok">[EMAIL_2]</span> / <span class="tok">[PHONE_2]</span>, RRN <span class="tok">[RRN_1]</span> (shareholder register)</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="ba-cap"><b>Consistent tokenization</b> — the same entity receives the same token across memo, workbook and transcript. Deal economics (amounts, multiples, structure) stay intact, and the reverse-mapping key is never included in the package.</p>
+        </div>
+
+        <div data-lang-block="ko">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-head before"><span>BEFORE — 원본 (권리자 보관)</span><span class="ba-tag">원문 노출</span></div>
+              <div class="ba-code">
+                <div class="ba-line"><span class="ba-lno">04</span><span>프로젝트 한강 — 티저 및 IC 메모 발췌</span></div>
+                <div class="ba-line"><span class="ba-lno">05</span><span>작성: <mark class="pii">정하린</mark> 파트너, <mark class="pii">한결 M&amp;A 자문</mark> (<mark class="pii">hjung@hangyeol-advisory.example</mark>, <mark class="pii">02-555-0199</mark>)</span></div>
+                <div class="ba-line"><span class="ba-lno">10</span><span>- 매각 대상: (주)<mark class="pii">태양물류</mark> (TAEYANG LOGISTICS CO., LTD.) — 수도권 3개 물류센터 운영</span></div>
+                <div class="ba-line"><span class="ba-lno">17</span><span>- 설립: 2011년 3월, 사업자등록번호 <mark class="pii">123-45-67890</mark>, 법인등록번호 <mark class="pii">134511-1234567</mark></span></div>
+                <div class="ba-line"><span class="ba-lno">38</span><span>- <mark class="pii">김도현</mark> CFO (<mark class="pii">태양물류</mark>): <mark class="pii">dohyun.kim@taeyanglogistics.example</mark> / <mark class="pii">010-1234-5678</mark>, 주민등록번호 <mark class="pii">850315-1234567</mark> (주주명부 기재용)</span></div>
+              </div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-head after"><span>AFTER — 비식별 패키지</span><span class="ba-tag">토큰 치환</span></div>
+              <div class="ba-code">
+                <div class="ba-line"><span class="ba-lno">04</span><span><span class="tok">[PROJECT_X]</span> — 티저 및 IC 메모 발췌</span></div>
+                <div class="ba-line"><span class="ba-lno">05</span><span>작성: <span class="tok">[PERSON_2]</span>, <span class="tok">[COMPANY_C]</span> (<span class="tok">[EMAIL_1]</span>, <span class="tok">[PHONE_6]</span>)</span></div>
+                <div class="ba-line"><span class="ba-lno">10</span><span>- 매각 대상: <span class="tok">[COMPANY_A]</span> (<span class="tok">[COMPANY_A]</span>) — 수도권 3개 물류센터 운영</span></div>
+                <div class="ba-line"><span class="ba-lno">17</span><span>- 설립: 2011년 3월, 사업자등록번호 <span class="tok">[BRN_1]</span>, 법인등록번호 <span class="tok">[CORP_REG_1]</span></span></div>
+                <div class="ba-line"><span class="ba-lno">38</span><span>- <span class="tok">[PERSON_1]</span> (<span class="tok">[COMPANY_A]</span>): <span class="tok">[EMAIL_2]</span> / <span class="tok">[PHONE_2]</span>, 주민등록번호 <span class="tok">[RRN_1]</span> (주주명부 기재용)</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="ba-cap"><b>일관 토큰화</b> — 같은 대상은 메모·재무모델·통화록을 가로질러 항상 같은 토큰을 받습니다. 금액·배수·구조 등 딜의 경제적 내용은 그대로 유지되며, 역매핑 키는 패키지에 포함되지 않습니다.</p>
+        </div>
+
+        <div class="pos-box">
+          <h3 data-en="2027-ready: not just final files" data-ko="2027년 대비: 최종 파일만이 아닙니다">2027-ready: not just final files</h3>
+          <p data-en="Working revisions, edit trails, review comments, and provenance tracking (chain_id) are packaged with care — buyers increasingly value the full working record, not only the polished final output." data-ko="작업 수정본, 편집 이력, 리뷰 코멘트, 그리고 출처 추적(chain_id)까지 함께 정성껏 패키징합니다. 바이어는 완성된 최종 결과물만이 아니라 업무의 전체 이력에 점점 더 높은 가치를 둡니다.">Working revisions, edit trails, review comments, and provenance tracking (chain_id) are packaged with care — buyers increasingly value the full working record, not only the polished final output.</p>
+        </div>
+
+        <div class="chain-chips">
+          <span class="chip"><b>dataset_id</b> JBRO-DP-DEMO-0001</span>
+          <span class="chip"><b>pack_id</b> PK-ACC5FBA8C64D</span>
+          <span class="chip"><b>chain_id</b> CHAIN-ACC5FBA8C64D</span>
+          <span class="chip"><b>complete_chain_linkage</b> true</span>
+          <span class="chip"><b>schema_version</b> 1.0</span>
+        </div>
+
+        <p class="legal-line" data-en="Legal boundary: JBRO provides 1st-pass automated de-identification, schema standardization, a chain_id provenance manifest, and QA audit logs. Final legal, NDA, and PIPA approval stays with the rights holder." data-ko="법적 경계: JBRO는 1차 자동 비식별화, 스키마 표준화, chain_id 출처 매니페스트, QA 감사 로그까지 제공합니다. 최종 법률·NDA·개인정보보호법(PIPA) 승인은 권리 보유자에게 있습니다.">Legal boundary: JBRO provides 1st-pass automated de-identification, schema standardization, a chain_id provenance manifest, and QA audit logs. Final legal, NDA, and PIPA approval stays with the rights holder.</p>
       </div>
     </section>
 
@@ -585,56 +866,121 @@
 
           <form id="form-supplier" data-hidden="true" novalidate>
             <div class="full note-box fee-note" data-en="Rights holders pay JBRO $0 upfront and $0 to check eligibility. Fees are only earned on a closed, signed license (agreed in writing before any buyer introduction)." data-ko="권리 보유사는 JBRO에 선지급금 $0, 자격 확인 비용 $0입니다. 수수료는 서면으로 사전 합의하고 라이선스 계약이 체결·서명된 경우에만 발생합니다(바이어 소개 전 서면 합의).">Rights holders pay JBRO $0 upfront and $0 to check eligibility. Fees are only earned on a closed, signed license (agreed in writing before any buyer introduction).</div>
-            <div>
-              <label for="s-contact" data-en="Name & Title" data-ko="성함 / 직책">Name & Title</label>
-              <input id="s-contact" name="contact" type="text" required autocomplete="name" placeholder="예: 홍길동 대표 / 파트너" />
+            <div class="full quick-head">
+              <span class="q-badge" data-en="ANONYMOUS QUICK CHECK · 4 ITEMS" data-ko="익명 간편 평가 · 4개 항목">ANONYMOUS QUICK CHECK · 4 ITEMS</span>
+              <h3 class="quick-title" data-en="Tell us the 4 basics — no company or client names, no files" data-ko="기본 4가지만 알려주세요 — 회사명·고객명·파일은 필요 없습니다">Tell us the 4 basics — no company or client names, no files</h3>
+              <p class="quick-sub" data-en="Rough answers are fine. These four items are used only for a first-pass fit check; we reply with a reference number." data-ko="대략적인 수준으로만 답해 주세요. 이 4개 항목은 1차 적합성 검토에만 사용하며, 접수번호와 함께 회신드립니다.">Rough answers are fine. These four items are used only for a first-pass fit check; we reply with a reference number.</p>
             </div>
+
+            <div class="full qgroup">
+              <div class="qhead"><span class="qnum">1</span><span class="qname" data-en="Country / Sector / Peak headcount" data-ko="국가 · 업종 · 최대 인원수">Country / Sector / Peak headcount</span></div>
+              <div class="qgrid">
+                <div>
+                  <label for="s-country" data-en="Country" data-ko="국가">Country</label>
+                  <input id="s-country" name="country" type="text" required maxlength="20" placeholder="KR / SG / JP" />
+                </div>
+                <div>
+                  <label for="s-sector" data-en="Sector" data-ko="업종">Sector</label>
+                  <input id="s-sector" name="sector" type="text" required maxlength="30" placeholder="e.g. Financial advisory" />
+                </div>
+                <div>
+                  <label for="s-headcount" data-en="Peak headcount" data-ko="최대 인원수">Peak headcount</label>
+                  <input id="s-headcount" name="headcount" type="text" required maxlength="10" placeholder="e.g. 45" />
+                </div>
+              </div>
+            </div>
+
+            <div class="full qgroup">
+              <div class="qhead"><span class="qnum">2</span><span class="qname" data-en="Records type / System / Rough size &amp; years" data-ko="기록 종류 · 보관 위치 · 대략 규모·연도">Records type / System / Rough size &amp; years</span></div>
+              <div class="qgrid">
+                <div>
+                  <label for="s-category" data-en="Records type" data-ko="기록 종류">Records type</label>
+                  <select id="s-category" name="category">
+                    <option value="audio">Audio / Speech</option>
+                    <option value="video">Video / Multimodal</option>
+                    <option value="finance">Finance / M&amp;A files</option>
+                    <option value="other">Other internal archive</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="s-system" data-en="Where it is stored (system)" data-ko="보관 위치 (시스템)">Where it is stored (system)</label>
+                  <input id="s-system" name="system" type="text" required maxlength="30" placeholder="e.g. Gmail, Drive, NAS, CRM" />
+                </div>
+                <div>
+                  <label for="s-volume" data-en="Rough size &amp; years" data-ko="대략 규모 · 연도">Rough size &amp; years</label>
+                  <input id="s-volume" name="volume" type="text" required maxlength="40" placeholder="e.g. 500 hrs / 2020–2026" />
+                </div>
+              </div>
+            </div>
+
+            <div class="full qgroup">
+              <div class="qhead"><span class="qnum">3</span><span class="qname" data-en="Primary language" data-ko="주 언어">Primary language</span></div>
+              <div class="qgrid qgrid-2">
+                <div>
+                  <label for="s-language" data-en="Primary language" data-ko="주 언어">Primary language</label>
+                  <select id="s-language" name="language">
+                    <option value="ko">Korean / 한국어</option>
+                    <option value="ja">Japanese / 日本語</option>
+                    <option value="en">English</option>
+                    <option value="mix">Korean + English</option>
+                    <option value="other">Other / multilingual</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="full qgroup">
+              <div class="qhead"><span class="qnum">4</span><span class="qname" data-en="Ownership &amp; NDA/consent constraints" data-ko="소유권 · 비밀유지/동의 제약">Ownership &amp; NDA/consent constraints</span></div>
+              <div class="qgrid qgrid-2">
+                <div>
+                  <label for="s-rights" data-en="Ownership &amp; rights status" data-ko="소유권 · 권리 상태">Ownership &amp; rights status</label>
+                  <select id="s-rights" name="rights">
+                    <option value="own">Own work — full licensing rights</option>
+                    <option value="internal">Own work — internal approval needed</option>
+                    <option value="consent">Client / third-party consent needed</option>
+                    <option value="nda">NDA / confidentiality restrictions</option>
+                    <option value="unsure">Not sure yet</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="s-constraints" data-en="NDA / consent constraints (no names)" data-ko="비밀유지·동의 제약 (이름 제외)">NDA / consent constraints (no names)</label>
+                  <input id="s-constraints" name="constraints" type="text" maxlength="50" placeholder="e.g. Client NDA; anonymisation after sign-off" />
+                </div>
+              </div>
+            </div>
+
+            <div class="full divider"></div>
+            <div class="full reply-head" data-en="Reply details — used only to send your reference number (no company or client names needed)" data-ko="회신 정보 — 접수번호 안내에만 사용합니다 (회사명·고객명 불필요)">Reply details — used only to send your reference number (no company or client names needed)</div>
             <div>
               <label for="s-email" data-en="Work Email" data-ko="회사 이메일">Work Email</label>
-              <input id="s-email" name="email" type="email" required autocomplete="email" placeholder="name@company.co.kr" />
+              <input id="s-email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="name@company.co.kr" />
             </div>
             <div>
-              <label for="s-organization" data-en="Organization" data-ko="기관 / 회사명">Organization</label>
-              <input id="s-organization" name="organization" type="text" required autocomplete="organization" placeholder="Organization name" />
+              <label for="s-contact" data-en="Name or initials (optional)" data-ko="성함 또는 이니셜 (선택)">Name or initials (optional)</label>
+              <input id="s-contact" name="contact" type="text" maxlength="100" autocomplete="name" placeholder="e.g. J. Kim" />
             </div>
-            <div>
-              <label for="s-category" data-en="Data Category" data-ko="보유 데이터 유형">Data Category</label>
-              <select id="s-category" name="category">
-                <option value="audio">Audio / Speech / Broadcast</option>
-                <option value="video">Video / Demos / Multi-camera</option>
-                <option value="finance">Own-authored Models / Memos / Teasers</option>
-                <option value="other">Other Internal Archive</option>
-              </select>
+            <div class="full">
+              <label for="s-organization" data-en="Organization (optional — please do not enter client names)" data-ko="기관·회사명 (선택 — 고객사명은 적지 마세요)">Organization (optional — please do not enter client names)</label>
+              <input id="s-organization" name="organization" type="text" maxlength="120" autocomplete="organization" placeholder="Organization name" />
             </div>
-            <div>
-              <label for="s-volume" data-en="Approx. Volume & Years" data-ko="대략 분량 및 연도">Approx. Volume &amp; Years</label>
-              <input id="s-volume" name="volume" type="text" placeholder="e.g. 500 hrs / 30 closed projects (2020–2026)" />
-            </div>
-            <div>
-              <label for="s-rights" data-en="Rights Status" data-ko="권리·NDA 상태">Rights Status</label>
-              <select id="s-rights" name="rights">
-                <option value="own">Own work / full licensing rights</option>
-                <option value="consent">Needs internal / client consent check</option>
-                <option value="unsure">Not sure yet</option>
-              </select>
+            <div class="full">
+              <label for="s-description" data-en="Anything else about the archive (optional — no files or names)" data-ko="아카이브에 대한 추가 설명 (선택 — 파일·이름 제외)">Anything else about the archive (optional — no files or names)</label>
+              <textarea id="s-description" name="description" maxlength="240" placeholder="Format, anonymisation status, or buyer use you have in mind — no files or client names."></textarea>
             </div>
             <div class="full note-box" data-en="Do NOT send files or client names now. We only review rights eligibility and anonymisation feasibility before introducing a buyer under mutual NDA." data-ko="지금 단계에서는 파일이나 고객명을 보내지 마세요. 상호 NDA 체결 전에는 권리 보유 여부와 비식별 처리 가능성만 확인합니다.">Do NOT send files or client names now. We only review rights eligibility and anonymisation feasibility before introducing a buyer under mutual NDA.</div>
-            <div class="full">
-              <textarea id="s-description" name="description" aria-label="Brief description of your archive" placeholder="Brief description of what you hold (e.g. format, language, anonymisation status)."></textarea>
-            </div>
             <div class="hp-field" aria-hidden="true">
               <label for="s-website">Website</label>
               <input id="s-website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <p class="form-msg full" id="msg-supplier" role="alert" hidden></p>
             <div class="full">
-              <button class="btn btn-primary" type="submit" data-en="Request Confidential Consultation" data-ko="비공개 상담 신청">Request Confidential Consultation</button>
+              <button class="btn btn-primary" type="submit" data-en="Submit Anonymous Quick Check" data-ko="익명 간편 평가 접수">Submit Anonymous Quick Check</button>
             </div>
           </form>
 
           <div class="success-box" id="ok-supplier" hidden tabindex="-1" role="status">
             <h3 data-en="Request received" data-ko="접수되었습니다">Request received</h3>
-            <p data-en="Thank you — we have logged your consultation request and will reply to your work email within one business day. No files or client names are shared until a mutual NDA is signed." data-ko="상담 신청이 정상 접수되었습니다. 영업일 기준 1일 이내에 회사 이메일로 회신드립니다. 상호 NDA 체결 전에는 파일이나 고객명을 공유하지 않습니다.">Thank you — we have logged your consultation request and will reply to your work email within one business day. No files or client names are shared until a mutual NDA is signed.</p>
+            <p data-en="Thank you — we have logged your anonymous quick check and will reply to your work email within one business day. No files or client names are shared until a mutual NDA is signed." data-ko="익명 간편 평가가 정상 접수되었습니다. 영업일 기준 1일 이내에 회사 이메일로 회신드립니다. 상호 NDA 체결 전에는 파일이나 고객명을 공유하지 않습니다.">Thank you — we have logged your anonymous quick check and will reply to your work email within one business day. No files or client names are shared until a mutual NDA is signed.</p>
             <p class="ok-ref"><span data-en="Reference:" data-ko="접수번호:">Reference:</span><strong id="receipt-supplier"></strong></p>
             <button class="btn btn-secondary" type="button" onclick="resetForm('supplier')" data-en="Send another request" data-ko="새 문의 보내기">Send another request</button>
           </div>
@@ -719,13 +1065,14 @@
         "License type: " + optionLabel(f, "license"),
         "Specs / budget: " + val(f, "specs")
       ] : [
-        "Name & title: " + val(f, "contact"),
+        "1) Country / Sector / Peak headcount: " + [val(f, "country"), val(f, "sector"), val(f, "headcount")].join(" / "),
+        "2) Records type / System / Size & years: " + [optionLabel(f, "category"), val(f, "system"), val(f, "volume")].join(" / "),
+        "3) Primary language: " + optionLabel(f, "language"),
+        "4) Ownership / NDA consent: " + optionLabel(f, "rights") + (val(f, "constraints") ? " / " + val(f, "constraints") : ""),
         "Work email: " + val(f, "email"),
+        "Name or initials: " + val(f, "contact"),
         "Organization: " + val(f, "organization"),
-        "Data category: " + optionLabel(f, "category"),
-        "Approx. volume & years: " + val(f, "volume"),
-        "Rights status: " + optionLabel(f, "rights"),
-        "Description: " + val(f, "description")
+        "Notes: " + val(f, "description")
       ];
       var subject = role === "buyer"
         ? "[Data Desk - Buyer] Dataset request"
@@ -737,13 +1084,13 @@
     function buildPayload(role, requestKey) {
       var f = formOf(role);
       var lang = curLang();
-      var contact = cut(val(f, "contact"), 100);
       var email = cut(val(f, "email"), 200).toLowerCase();
-      var company = cut(val(f, "company") || val(f, "organization") || contact || "Individual", 120);
       var category = optionLabel(f, "category") || "Not specified";
       var volume = cut(val(f, "volume") || "Not specified", 40);
 
       if (role === "buyer") {
+        var contact = cut(val(f, "contact"), 100);
+        var company = cut(val(f, "company") || val(f, "organization") || contact || "Individual", 120);
         var license = optionLabel(f, "license") || "Not specified";
         var specs = val(f, "specs");
         var notes = cut([
@@ -774,16 +1121,34 @@
         };
       }
 
+      /* Supplier / rights holder — anonymous 4-item quick check.
+         Same website-intake payload shape and field length limits; the 4 items
+         are packed into notes so the existing backend needs no change. */
+      var country = cut(val(f, "country") || "Not specified", 20);
+      var sector = cut(val(f, "sector") || "Not specified", 30);
+      var headcount = cut(val(f, "headcount") || "Not specified", 10);
+      var system = cut(val(f, "system") || "Not specified", 30);
+      var primaryLang = optionLabel(f, "language") || "Not specified";
       var rights = optionLabel(f, "rights") || "Not specified";
-      var description = val(f, "description");
-      var supplierNotes = cut([
-        "Data Desk / Rights holder",
-        "Category: " + category,
-        "Volume / years: " + (val(f, "volume") || "-"),
-        "Rights status: " + rights,
-        "Description: " + (description || "-"),
-        "Page: /data/ (supplier, " + lang + ")"
-      ].join(" | "), 500);
+      var constraints = cut(val(f, "constraints"), 50);
+      var description = cut(val(f, "description"), 240);
+      var supplierContact = cut(val(f, "contact") || "Anonymous", 100);
+      var supplierCompany = cut(
+        val(f, "organization") || "Anonymous rights holder · " + country,
+        120
+      );
+      var supplierNotes = [
+        "Data Desk / Supplier (anonymous 4-item, " + lang + ")",
+        "1) Country/Sector/Headcount: " + [country, sector, headcount].join(" / "),
+        "2) Records/System/Size&Years: " + [category, system, volume].join(" / "),
+        "3) Primary language: " + primaryLang,
+        "4) Ownership/NDA: " + rights + (constraints ? " / " + constraints : "")
+      ].join(" | ");
+      if (description) {
+        var room = 500 - supplierNotes.length - 10;
+        if (room > 8) supplierNotes += " | Note: " + description.slice(0, room);
+      }
+      supplierNotes = cut(supplierNotes, 500);
       return {
         requestKey: requestKey,
         kind: "rfq",
@@ -792,12 +1157,12 @@
         channel: "direct",
         consent: true,
         website: val(f, "website"),
-        company: company,
-        contact: contact,
+        company: supplierCompany,
+        contact: supplierContact,
         email: email,
         item: cut("[Data Desk - Supplier] " + category, 180),
         quantity: volume,
-        location: "Rights holder — not specified",
+        location: cut("Rights holder — " + country, 100),
         neededBy: neededBy(),
         condition: cut("Rights: " + rights, 100),
         notes: supplierNotes
