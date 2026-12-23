@@ -150,6 +150,68 @@
       margin-bottom: 28px;
       max-width: 700px;
     }
+    .hero-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .bench-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .bench {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .bench th, .bench td {
+      text-align: left;
+      padding: 13px 16px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .bench thead th {
+      border-top: none;
+      background: var(--soft);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .bench td { color: #374151; }
+    .bench td.range {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .disclaimer {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 760px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 26px;
+    }
+    .callout .card-num { margin-bottom: 8px; }
+    .callout h2 { font-size: 20px; margin-bottom: 10px; }
+    .callout p { font-size: 14px; color: var(--muted); max-width: 780px; }
+    .callout ul { margin: 12px 0 14px; padding-left: 18px; font-size: 13.5px; color: #374151; }
+    .callout li { padding: 3px 0; }
+    .fee-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 600;
+    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -311,12 +373,13 @@
     <div class="hero">
       <div class="container">
         <div class="eyebrow" data-en="APAC Private Data Licensing Brokerage" data-ko="APAC 비공개 실무 데이터 라이선스 중개">APAC Private Data Licensing Brokerage</div>
-        <h1 data-en="Rights-verified, de-identified real-world datasets sourced directly from APAC holders." data-ko="APAC 권리 보유사에서 직접 확보한 비식별·적법 실무 데이터를 AI 기업과 연결합니다.">Rights-verified, de-identified real-world datasets sourced directly from APAC holders.</h1>
-        <p class="lead" data-en="We broker non-exclusive licensing of proprietary speech, video, and advisory work-product archives between AI labs and operating businesses — zero client names or raw files shared before a mutual NDA." data-ko="AI 기업과 실제 기업·자문사 사이의 음성·영상·금융 실무 문서 비독점 라이선스 거래를 중개합니다. 상호 NDA 체결 전에는 어떠한 파일이나 고객명도 공유하지 않습니다.">We broker non-exclusive licensing of proprietary speech, video, and advisory work-product archives between AI labs and operating businesses — zero client names or raw files shared before a mutual NDA.</p>
+        <h1 data-en="See what your APAC data archive could be worth — free initial check, zero files, zero system access." data-ko="보유하신 APAC 데이터, 얼마의 가치인지 무료로 확인해 보세요 — 파일 제출 0, 시스템 접근 0.">See what your APAC data archive could be worth — free initial check, zero files, zero system access.</h1>
+        <p class="lead" data-en="We broker non-exclusive licensing of rights-verified, de-identified speech, video, and finance/M&amp;A work-product archives between AI labs and operating businesses. Start with an eligibility check — no files, client names, or system access required." data-ko="AI 기업과 실제 기업·자문사 사이의 음성·영상·금융 실무 문서 비독점 라이선스 거래를 중개합니다. 자격 확인부터 시작하세요 — 파일, 고객명, 시스템 접근은 전혀 필요하지 않습니다.">We broker non-exclusive licensing of rights-verified, de-identified speech, video, and finance/M&amp;A work-product archives between AI labs and operating businesses. Start with an eligibility check — no files, client names, or system access required.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#intake" onclick="selectTab('buyer')" data-en="Request a Dataset" data-ko="데이터 수요 문의">Request a Dataset</a>
-          <a class="btn btn-secondary" href="#intake" onclick="selectTab('supplier')" data-en="Monetize Your Archive" data-ko="보유 데이터 라이선스 상담">Monetize Your Archive</a>
+          <a class="btn btn-primary" href="#intake" onclick="selectTab('supplier')" data-en="Free Archive Value Check" data-ko="내 데이터 가치 무료 확인">Free Archive Value Check</a>
+          <a class="btn btn-secondary" href="#intake" onclick="selectTab('buyer')" data-en="Request a Dataset" data-ko="데이터 수요 문의">Request a Dataset</a>
         </div>
+        <p class="hero-note" data-en="Initial review typically within 1 business day. No files or client names before a mutual NDA is signed." data-ko="초기 검토는 보통 영업일 기준 1일 이내에 회신드립니다. 상호 NDA 체결 전에는 파일이나 고객명을 공유하지 않습니다.">Initial review typically within 1 business day. No files or client names before a mutual NDA is signed.</p>
         <div class="trust-strip">
           <div class="trust-item">
             <strong data-en="NDA-First Workflow" data-ko="NDA 우선 절차">NDA-First Workflow</strong>
@@ -373,6 +436,57 @@
               <li data-en="Written rights & engagement-letter review" data-ko="수임계약·저작권·동의 여부 사전 확인">Written rights & engagement-letter review</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" data-en="Published Market Benchmarks (Reference Only)" data-ko="공개 시장 벤치마크 (참고용)">Published Market Benchmarks (Reference Only)</h2>
+        <p class="section-sub" data-en="Publicly reported buyer program ranges, checked December 2026 via public listings. Shown as market context only." data-ko="2026년 12월 공개 리스팅에서 확인한 각 바이어의 공개 프로그램 범위입니다. 시장 참고용으로만 안내합니다.">Publicly reported buyer program ranges, checked December 2026 via public listings. Shown as market context only.</p>
+        <div class="bench-wrap">
+          <table class="bench">
+            <thead>
+              <tr>
+                <th data-en="Archive type" data-ko="데이터 유형">Archive type</th>
+                <th data-en="Published buyer program band" data-ko="공개된 바이어 프로그램 범위">Published buyer program band</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Investment / PE / Advisory firms (Mercor published)" data-ko="투자·PE·자문사 (Mercor 공표)">Investment / PE / Advisory firms (Mercor published)</td>
+                <td class="range" data-en="$50K – $800K / firm" data-ko="$50K – $800K / 법인">$50K – $800K / firm</td>
+              </tr>
+              <tr>
+                <td data-en="PE &amp; Private Credit archives (Workada published)" data-ko="PE·사모대출(Private Credit) 아카이브 (Workada 공표)">PE &amp; Private Credit archives (Workada published)</td>
+                <td class="range" data-en="$25K – $750K / archive" data-ko="$25K – $750K / 아카이브">$25K – $750K / archive</td>
+              </tr>
+              <tr>
+                <td data-en="Credit / IC memos &amp; models (Longitude Labs published)" data-ko="신용·투자위원회(IC) 메모 및 모델 (Longitude Labs 공표)">Credit / IC memos &amp; models (Longitude Labs published)</td>
+                <td class="range" data-en="$25K – $500K / partnership" data-ko="$25K – $500K / 파트너십">$25K – $500K / partnership</td>
+              </tr>
+              <tr>
+                <td data-en="Enterprise records &amp; workflows (Handshake AI published)" data-ko="기업 운영 기록·워크플로 (Handshake AI 공표)">Enterprise records &amp; workflows (Handshake AI published)</td>
+                <td class="range" data-en="$100K – $4M+ (20+ FTE, 3+ yrs)" data-ko="$100K – $4M+ (정규직 20명+, 업력 3년+)">$100K – $4M+ (20+ FTE, 3+ yrs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer" data-en="Third-party published program ranges — NOT an offer or valuation guarantee from JBRO. Actual terms depend on scope, rights status, and buyer demand." data-ko="제3자(바이어)가 공표한 프로그램 범위이며 JBRO의 제안이나 가치 보장이 아닙니다. 실제 조건은 범위, 권리 상태, 바이어 수요에 따라 달라집니다.">Third-party published program ranges — NOT an offer or valuation guarantee from JBRO. Actual terms depend on scope, rights status, and buyer demand.</p>
+      </div>
+    </section>
+
+    <section style="padding-top: 8px;">
+      <div class="container">
+        <div class="callout">
+          <div class="card-num" data-en="COMPLETE-CHAIN PACKAGING" data-ko="완결 세트 패키징">COMPLETE-CHAIN PACKAGING</div>
+          <h2 class="section-title" data-en="Matched complete sets draw more buyer interest than loose files" data-ko="낱개 파일보다 '한 건의 완결 세트'가 바이어 관심을 더 높입니다">Matched complete sets draw more buyer interest than loose files</h2>
+          <p data-en="AI buyers look for context they can trace end to end. When files from the same session or deal stay together, the set is easier to verify, de-identify, and price — so matched complete chains typically draw stronger buyer interest than standalone files." data-ko="AI 바이어는 처음부터 끝까지 맥락을 따라갈 수 있는 데이터를 찾습니다. 같은 세션·같은 딜에서 나온 파일이 함께 있으면 검증·비식별·가격 산정이 쉬워져, 낱개 파일보다 높은 관심을 받습니다.">AI buyers look for context they can trace end to end. When files from the same session or deal stay together, the set is easier to verify, de-identify, and price — so matched complete chains typically draw stronger buyer interest than standalone files.</p>
+          <ul>
+            <li data-en="Finance / M&amp;A — the same deal's model + memo + teaser kept as one set" data-ko="금융·M&amp;A — 같은 딜의 모델 + 메모 + 티저를 하나의 세트로">Finance / M&amp;A — the same deal's model + memo + teaser kept as one set</li>
+            <li data-en="Audio / Speech — separated audio tracks + STT transcript + speaker/emotion labels from the same conversation" data-ko="음성·어학 — 같은 대화의 분리 오디오 + STT 전사문 + 화자·감정 라벨">Audio / Speech — separated audio tracks + STT transcript + speaker/emotion labels from the same conversation</li>
+            <li data-en="Video — multi-camera raw + edited pairs + workflow metadata from the same shoot" data-ko="영상 — 같은 촬영분의 멀티카메라 원본 + 편집본 + 작업 메타데이터">Video — multi-camera raw + edited pairs + workflow metadata from the same shoot</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -470,6 +584,7 @@
           </div>
 
           <form id="form-supplier" data-hidden="true" novalidate>
+            <div class="full note-box fee-note" data-en="Rights holders pay JBRO $0 upfront and $0 to check eligibility. Fees are only earned on a closed, signed license (agreed in writing before any buyer introduction)." data-ko="권리 보유사는 JBRO에 선지급금 $0, 자격 확인 비용 $0입니다. 수수료는 서면으로 사전 합의하고 라이선스 계약이 체결·서명된 경우에만 발생합니다(바이어 소개 전 서면 합의).">Rights holders pay JBRO $0 upfront and $0 to check eligibility. Fees are only earned on a closed, signed license (agreed in writing before any buyer introduction).</div>
             <div>
               <label for="s-contact" data-en="Name & Title" data-ko="성함 / 직책">Name & Title</label>
               <input id="s-contact" name="contact" type="text" required autocomplete="name" placeholder="예: 홍길동 대표 / 파트너" />
