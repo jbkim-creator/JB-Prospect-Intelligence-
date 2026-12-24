@@ -155,6 +155,29 @@
       color: var(--muted);
       margin-top: 14px;
     }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 14px;
+    }
+    .hero-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex: 0 0 auto;
+    }
     .bench-wrap {
       overflow-x: auto;
       background: var(--surface);
@@ -491,6 +514,17 @@
     }
     .quick-title { font-size: 18px; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 4px; }
     .quick-sub { font-size: 13px; color: var(--muted); }
+    .quick-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 3px solid #10b981;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #065f46;
+    }
     .qgroup {
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -550,10 +584,11 @@
     <div class="hero">
       <div class="container">
         <div class="eyebrow" data-en="APAC Private Data Licensing Brokerage" data-ko="APAC 비공개 실무 데이터 라이선스 중개">APAC Private Data Licensing Brokerage</div>
+        <div class="hero-badge" data-en="Limited Intake · 2 KR/JP archives screened per week — Waitlist Open" data-ko="선별 접수 · 주당 2개 아카이브만 심사 — 대기 신청 가능">Limited Intake · 2 KR/JP archives screened per week — Waitlist Open</div>
         <h1 data-en="See what your APAC data archive could be worth — free initial check, zero files, zero system access." data-ko="보유하신 APAC 데이터, 얼마의 가치인지 무료로 확인해 보세요 — 파일 제출 0, 시스템 접근 0.">See what your APAC data archive could be worth — free initial check, zero files, zero system access.</h1>
         <p class="lead" data-en="We broker non-exclusive licensing of rights-verified, de-identified speech, video, and finance/M&amp;A work-product archives between AI labs and operating businesses. Start with an eligibility check — no files, client names, or system access required." data-ko="AI 기업과 실제 기업·자문사 사이의 음성·영상·금융 실무 문서 비독점 라이선스 거래를 중개합니다. 자격 확인부터 시작하세요 — 파일, 고객명, 시스템 접근은 전혀 필요하지 않습니다.">We broker non-exclusive licensing of rights-verified, de-identified speech, video, and finance/M&amp;A work-product archives between AI labs and operating businesses. Start with an eligibility check — no files, client names, or system access required.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#intake" onclick="selectTab('supplier')" data-en="Free Archive Value Check" data-ko="내 데이터 가치 무료 확인">Free Archive Value Check</a>
+          <a class="btn btn-primary" href="#intake" onclick="selectTab('supplier')" data-en="Join Weekly Screening Waitlist →" data-ko="주간 심사 대기 등록하기 →">Join Weekly Screening Waitlist →</a>
           <a class="btn btn-secondary" href="#intake" onclick="selectTab('buyer')" data-en="Request a Dataset" data-ko="데이터 수요 문의">Request a Dataset</a>
         </div>
         <p class="hero-note" data-en="Initial review typically within 1 business day. No files or client names before a mutual NDA is signed." data-ko="초기 검토는 보통 영업일 기준 1일 이내에 회신드립니다. 상호 NDA 체결 전에는 파일이나 고객명을 공유하지 않습니다.">Initial review typically within 1 business day. No files or client names before a mutual NDA is signed.</p>
@@ -870,6 +905,7 @@
               <span class="q-badge" data-en="ANONYMOUS QUICK CHECK · 4 ITEMS" data-ko="익명 간편 평가 · 4개 항목">ANONYMOUS QUICK CHECK · 4 ITEMS</span>
               <h3 class="quick-title" data-en="Tell us the 4 basics — no company or client names, no files" data-ko="기본 4가지만 알려주세요 — 회사명·고객명·파일은 필요 없습니다">Tell us the 4 basics — no company or client names, no files</h3>
               <p class="quick-sub" data-en="Rough answers are fine. These four items are used only for a first-pass fit check; we reply with a reference number." data-ko="대략적인 수준으로만 답해 주세요. 이 4개 항목은 1차 적합성 검토에만 사용하며, 접수번호와 함께 회신드립니다.">Rough answers are fine. These four items are used only for a first-pass fit check; we reply with a reference number.</p>
+              <p class="quick-note" data-en="To preserve de-identification and QA rigor, we review only 2 archives per week in FIFO order. Submit the 4 anonymous fields below to reserve your slot — zero files or client names required before mutual NDA." data-ko="비식별화·QA 품질을 지키기 위해 주당 2개 아카이브만 순차 심사합니다. 상호 NDA 전 파일·고객명 없이 아래 4항목만 제출하시면 대기 슬롯이 예약됩니다.">To preserve de-identification and QA rigor, we review only 2 archives per week in FIFO order. Submit the 4 anonymous fields below to reserve your slot — zero files or client names required before mutual NDA.</p>
             </div>
 
             <div class="full qgroup">
