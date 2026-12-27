@@ -99,7 +99,7 @@ function updateEmailFallback() {
     [translate(mode.location), "location"], [translate(mode.date), "neededBy"],
     [translate(mode.condition), "condition"], [translate(["Notes", "추가 조건"]), "notes"],
   ];
-  const body = fields.map(([label, key]) => label + ": " + form.elements[key].value).join("\r\n");
+  const body = fields.map(([label, key]) => label + ": " + (key === "notes" ? composeKbNotes(form.elements[key].value) : form.elements[key].value)).join("\r\n");
   const subject = "JBRO / " + categoryField.selectedOptions[0].textContent;
   emailFallback.href = "mailto:jbkim@jbrocap.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   emailFallback.textContent = translate(["Open this enquiry in my email app", "입력한 내용으로 이메일 작성"]);
@@ -221,17 +221,12 @@ function kbDetailLines() {
   return lines;
 }
 
-let kbNotesRestore = null;
-
-// Capture phase on document: runs before the module's form submit handler reads FormData.
-document.addEventListener("submit", (event) => {
-  if (event.target !== form) return;
+function composeKbNotes(original) {
   const lines = kbDetailLines();
-  if (!lines.length) return;
-  const notesElement = form.elements.notes;
-  const original = notesElement.value;
+  if (!lines.length) return original;
   const block = lines.join("\n");
   const base = original.trim();
+  if (base.endsWith(block)) return original;
   let composed = block;
   if (base) {
     const separator = "\n\n";
@@ -239,6 +234,18 @@ document.addEventListener("submit", (event) => {
     composed = room > 0 ? base.slice(0, room).trimEnd() + separator + block : block;
   }
   if (composed.length > NOTES_LIMIT) composed = composed.slice(0, NOTES_LIMIT);
+  return composed;
+}
+
+let kbNotesRestore = null;
+
+// Capture phase on document: runs before the module's form submit handler reads FormData.
+document.addEventListener("submit", (event) => {
+  if (event.target !== form) return;
+  const notesElement = form.elements.notes;
+  const original = notesElement.value;
+  const composed = composeKbNotes(original);
+  if (composed === original) return;
   notesElement.value = composed;
   kbNotesRestore = { element: notesElement, value: original };
 }, true);
