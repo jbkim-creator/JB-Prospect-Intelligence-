@@ -8,7 +8,12 @@ import {choices,makePayload,submit} from './website-intake-client.mjs';
 const f=document.querySelector('#request'),status=document.querySelector('#status'),button=document.querySelector('#send');
 const labels={'k-beauty-supply':'K-Beauty supply','k-beauty-buying':'K-Beauty buying','industrial-equipment':'Industrial equipment','industrial-parts-mro':'Industrial parts / MRO','semiconductor-storage':'Semiconductors / storage','distribution-partnership':'Distribution partnership','asset-inventory-sale':'Surplus assets / inventory','special-transaction':'Other business opportunity'};
 function selectCategory(){f.elements.category.replaceChildren(...choices[f.elements.type.value].map(v=>new Option(labels[v],v)));const asset=f.elements.type.value==='LIQUIDATE';document.querySelector('#authority').hidden=!asset;f.elements.authorized.required=asset}
-f.elements.type.addEventListener('change',selectCategory);selectCategory();
+f.elements.type.addEventListener('change',selectCategory);
+let fromBeauty=false;
+try {const ref=new URL(document.referrer);fromBeauty=ref.origin===location.origin && (ref.pathname==='/k-beauty/' || ref.pathname==='/k-beauty/index.html');} catch {}
+if(fromBeauty) f.elements.type.value='BUY';
+selectCategory();
+if(fromBeauty){f.elements.category.value='k-beauty-buying';f.elements.notes.placeholder='Target market, sales channel, target price range, regulatory requirements and launch timeline';}
 let lastPayload='',key=crypto.randomUUID(),complete=false;
 f.addEventListener('input',()=>{if(complete){complete=false;button.disabled=false;status.textContent='';}});
 f.addEventListener('submit',async e=>{e.preventDefault();if(complete)return;button.disabled=true;status.textContent='Submitting…';try{const raw=Object.fromEntries(new FormData(f));raw.consent=f.elements.consent.checked;raw.authorized=f.elements.authorized.checked;const snapshot=JSON.stringify(raw);if(lastPayload!==snapshot){key=crypto.randomUUID();lastPayload=snapshot}const payload=makePayload(raw,key);const receipt=await submit(payload,{url:'https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake',anonJwt:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g"});status.textContent='Request received. Reference: '+receipt;complete=true}catch(err){status.textContent=err.message;button.disabled=false}});
