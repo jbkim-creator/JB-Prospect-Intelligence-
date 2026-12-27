@@ -43,8 +43,14 @@ const errors = {
   unavailable: ["We could not confirm receipt. Retry with the same details, or email jbkim@jbrocap.com if urgent.", "접수를 확인하지 못했습니다. 입력 내용을 그대로 다시 제출하거나 긴급한 건은 jbkim@jbrocap.com으로 보내주세요."],
 };
 
+const kBeautyCategories = new Set(["k-beauty-buying", "k-beauty-supply"]);
+const NOTES_LIMIT = 500;
 const form = document.querySelector("#intake");
 const submit = document.querySelector("#submit");
+const kbExtra = document.querySelector("#kb-extra");
+const kbCategoryField = document.querySelector("#kb-category");
+const kbSkuField = document.querySelector("#kb-sku");
+const quantityLabel = document.querySelector("#quantity-label");
 const error = document.querySelector("#error");
 const authority = document.querySelector("#authority");
 const confirmation = document.querySelector("#confirmation");
@@ -117,6 +123,11 @@ function updateForm() {
   authority.hidden = !isSale;
   form.elements.authorized.disabled = !isSale;
   form.elements.authorized.required = isSale;
+  const isKBeauty = kBeautyCategories.has(categoryField.value);
+  kbExtra.hidden = !isKBeauty;
+  quantityLabel.textContent = isKBeauty
+    ? translate(["Quantity (cartons or units)", "수량 (카톤 또는 개수)"])
+    : translate(["Quantity", "수량"]);
   submit.disabled = pending;
   submit.textContent = pending ? translate(["Submitting…", "접수 중…"]) : translate(["Submit enquiry", "의뢰 접수"]);
   updateEmailFallback();
@@ -199,6 +210,44 @@ document.querySelector("#new-request").addEventListener("click", () => {
   form.hidden = false;
   updateForm();
   form.elements.company.focus();
+});
+
+function kbDetailLines() {
+  if (!kBeautyCategories.has(categoryField.value)) return [];
+  const lines = [];
+  if (kbCategoryField.value) lines.push("Interest category: " + kbCategoryField.value);
+  const sku = kbSkuField.value.replace(/\s+/g, " ").trim();
+  if (sku) lines.push("SKU / EAN: " + sku);
+  return lines;
+}
+
+let kbNotesRestore = null;
+
+// Capture phase on document: runs before the module's form submit handler reads FormData.
+document.addEventListener("submit", (event) => {
+  if (event.target !== form) return;
+  const lines = kbDetailLines();
+  if (!lines.length) return;
+  const notesElement = form.elements.notes;
+  const original = notesElement.value;
+  const block = lines.join("\n");
+  const base = original.trim();
+  let composed = block;
+  if (base) {
+    const separator = "\n\n";
+    const room = NOTES_LIMIT - separator.length - block.length;
+    composed = room > 0 ? base.slice(0, room).trimEnd() + separator + block : block;
+  }
+  if (composed.length > NOTES_LIMIT) composed = composed.slice(0, NOTES_LIMIT);
+  notesElement.value = composed;
+  kbNotesRestore = { element: notesElement, value: original };
+}, true);
+
+// Bubble listener registered after the module handler: restore what the user typed once FormData was read.
+form.addEventListener("submit", () => {
+  if (!kbNotesRestore) return;
+  kbNotesRestore.element.value = kbNotesRestore.value;
+  kbNotesRestore = null;
 });
 
 categoryField.value = initialCategory;

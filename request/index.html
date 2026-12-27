@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Submit industrial equipment, marine and MRO, semiconductor, asset sale or K-Beauty purchase and partnership enquiries.">
   <title>Request a Quotation or Submit an RFQ | Jbro Capital Ltd.</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="intake.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="intake.js?v=3"></script>
 <link rel="canonical" href="https://jbrocap.com/request/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jbro Capital Ltd.">
@@ -47,12 +47,28 @@
         </label>
       </div>
       <p class="terms" id="terms" aria-live="polite"></p>
+      <div class="fields" id="kb-extra" hidden>
+        <label class="wide"><span data-ko="관심 카테고리">Interest category</span>
+          <select id="kb-category">
+            <option value="" data-ko="전체">Not sure</option>
+            <option value="Skincare" data-ko="스킨케어">Skincare</option>
+            <option value="Hair &amp; scalp care" data-ko="헤어·두피 케어">Hair &amp; scalp care</option>
+            <option value="Lip &amp; colour cosmetics" data-ko="립·색조 화장품">Lip &amp; colour cosmetics</option>
+            <option value="Body care" data-ko="바디 케어">Body care</option>
+            <option value="Beauty tools &amp; accessories" data-ko="뷰티 도구·액세서리">Beauty tools &amp; accessories</option>
+            <option value="Nail &amp; lash" data-ko="네일·래시">Nail &amp; lash</option>
+          </select>
+        </label>
+        <label class="wide"><span data-ko="관심 SKU / EAN-13 (선택)">SKU / EAN-13 (optional)</span>
+          <input id="kb-sku" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="COSRX Low pH Good Morning Gel Cleanser · 8809416470511">
+        </label>
+      </div>
       <div class="fields">
         <label><span data-ko="회사명">Company</span><input name="company" autocomplete="organization" maxlength="120" required></label>
         <label><span data-ko="담당자 이름">Contact name</span><input name="contact" autocomplete="name" maxlength="100" required></label>
         <label class="wide"><span data-ko="업무용 이메일">Business email</span><input name="email" autocomplete="email" type="email" maxlength="200" required></label>
         <label><span id="item-label"></span><input name="item" maxlength="180" required></label>
-        <label><span data-ko="수량">Quantity</span><input name="quantity" maxlength="40" required></label>
+        <label><span id="quantity-label"></span><input name="quantity" maxlength="40" required></label>
         <label><span id="location-label"></span><input name="location" maxlength="100" required></label>
         <label><span id="date-label"></span><input name="neededBy" type="date" required></label>
         <label class="wide"><span id="condition-label"></span><input name="condition" maxlength="100" required></label>

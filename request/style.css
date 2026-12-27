@@ -29,6 +29,7 @@ input[type="radio"], input[type="checkbox"] { width: 17px; height: 17px; margin:
 .fields input, .fields select, .fields textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #8ca6a7; border-radius: 7px; background: white; color: var(--ink); font-weight: 400; }
 .fields textarea { resize: vertical; }
 .wide { grid-column: 1 / -1; }
+#kb-extra { margin: 0 0 20px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 10px; background: #f3faf8; }
 .check { margin: 14px 0; font-size: .94rem; }
 .privacy { margin: 18px 0 12px; }
 #submit, #new-request { display: block; min-height: 46px; padding: 9px 16px; border: 0; border-radius: 7px; background: var(--teal); color: white; font-weight: 750; }
