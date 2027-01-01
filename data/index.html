@@ -1405,6 +1405,7 @@
 
     function showMsg(role, key) {
       var box = document.getElementById("msg-" + role);
+      box.setAttribute("data-msg-key", key);
       box.innerHTML = TEXT[curLang()][key].replace("MAILTO", mailtoHref(role));
       box.hidden = false;
     }
@@ -1415,6 +1416,11 @@
       document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
       document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
         el.textContent = el.getAttribute("data-" + lang);
+      });
+      ["buyer", "supplier"].forEach(function (role) {
+        var box = document.getElementById("msg-" + role);
+        var key = box.getAttribute("data-msg-key");
+        if (!box.hidden && key) showMsg(role, key);
       });
     }
 
