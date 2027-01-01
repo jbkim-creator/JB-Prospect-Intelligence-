@@ -555,6 +555,51 @@
     .qgrid-2 { grid-template-columns: repeat(2, 1fr); }
     .divider { border-top: 1px solid var(--line); margin: 2px 0 0; }
     .reply-head { font-size: 12.5px; font-weight: 600; color: #374151; }
+    .opt-details {
+      border: 1px dashed #b8c4d0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .opt-details > summary {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+      padding: 12px 54px 12px 16px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .opt-details > summary::-webkit-details-marker { display: none; }
+    .opt-details > summary::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 18px;
+      line-height: 25px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .opt-details[open] > summary::after { content: "\2212"; }
+    .opt-details > summary:hover { background: var(--soft); }
+    .opt-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .opt-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .opt-hint { font-size: 12px; color: var(--muted); }
+    .opt-details:not([open]) > .opt-body { display: none; }
+    .opt-body {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 2px 16px 16px;
+    }
+    .opt-body .qgroup { background: #fff; }
     html[lang="en"] [data-lang-block="ko"],
     html[lang="ko"] [data-lang-block="en"] { display: none; }
     [data-hidden="true"] { display: none !important; }
@@ -564,7 +609,7 @@
       .hero { padding: 48px 0 36px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .ba-grid { grid-template-columns: 1fr; }
-      .qgrid, .qgrid-2 { grid-template-columns: 1fr; }
+      .qgrid, .qgrid-2, .opt-body { grid-template-columns: 1fr; }
       .show-head { flex-direction: column; }
     }
     @media (max-width: 520px) {
@@ -1051,29 +1096,15 @@
               <p class="quick-note" data-en="To preserve de-identification and QA rigor, we review only 2 archives per week in FIFO order. Submit the 3 required anonymous fields below to reserve your slot — zero files or client names required before mutual NDA." data-ko="비식별화·QA 품질을 지키기 위해 주당 2개 아카이브만 순차 심사합니다. 상호 NDA 전 파일·고객명 없이 아래 필수 3개 항목만 제출하시면 대기 슬롯이 예약됩니다.">To preserve de-identification and QA rigor, we review only 2 archives per week in FIFO order. Submit the 3 required anonymous fields below to reserve your slot — zero files or client names required before mutual NDA.</p>
             </div>
 
-            <div class="full qgroup">
-              <div class="qhead"><span class="qnum">1</span><span class="qname" data-en="Country (required) · Sector / Headcount (optional)" data-ko="국가(필수) · 업종·최대 인원수(선택)">Country (required) · Sector / Headcount (optional)</span></div>
-              <div class="qgrid">
+            <div class="full qgroup essential-group">
+              <div class="qhead"><span class="qnum">✓</span><span class="qname" data-en="Required — 3 basics + work email" data-ko="필수 — 기본 3가지 + 회사 이메일">Required — 3 basics + work email</span></div>
+              <div class="qgrid qgrid-2">
                 <div>
-                  <label for="s-country" data-en="Country" data-ko="국가">Country</label>
+                  <label for="s-country" data-en="Country (required)" data-ko="국가 (필수)">Country (required)</label>
                   <input id="s-country" name="country" type="text" required maxlength="20" placeholder="KR / JP / IN" />
                 </div>
                 <div>
-                  <label for="s-sector" data-en="Sector (optional)" data-ko="업종 (선택)">Sector (optional)</label>
-                  <input id="s-sector" name="sector" type="text" maxlength="30" placeholder="e.g. Industrial machinery" />
-                </div>
-                <div>
-                  <label for="s-headcount" data-en="Peak headcount (optional)" data-ko="최대 인원수 (선택)">Peak headcount (optional)</label>
-                  <input id="s-headcount" name="headcount" type="text" maxlength="10" placeholder="e.g. 45" />
-                </div>
-              </div>
-            </div>
-
-            <div class="full qgroup">
-              <div class="qhead"><span class="qnum">2</span><span class="qname" data-en="Records type (required) · System / Rough size &amp; years (optional)" data-ko="기록 종류(필수) · 보관 위치·대략 규모(선택)">Records type (required) · System / Rough size &amp; years (optional)</span></div>
-              <div class="qgrid">
-                <div>
-                  <label for="s-category" data-en="Records type" data-ko="기록 종류">Records type</label>
+                  <label for="s-category" data-en="Records type (required)" data-ko="기록 종류 (필수)">Records type (required)</label>
                   <select id="s-category" name="category" required>
                     <option value="cad">Industrial CAD, BIM &amp; CAM Engineering Records</option>
                     <option value="video">Real-Workplace Egocentric Video</option>
@@ -1082,21 +1113,7 @@
                   </select>
                 </div>
                 <div>
-                  <label for="s-system" data-en="Where it is stored (system, optional)" data-ko="보관 위치 (시스템, 선택)">Where it is stored (system, optional)</label>
-                  <input id="s-system" name="system" type="text" maxlength="30" placeholder="e.g. NAS, PDM, Drive" />
-                </div>
-                <div>
-                  <label for="s-volume" data-en="Rough size &amp; years (optional)" data-ko="대략 규모 · 연도 (선택)">Rough size &amp; years (optional)</label>
-                  <input id="s-volume" name="volume" type="text" maxlength="40" placeholder="e.g. 50 projects / 2020–2026" />
-                </div>
-              </div>
-            </div>
-
-            <div class="full qgroup">
-              <div class="qhead"><span class="qnum">3</span><span class="qname" data-en="Primary language (required)" data-ko="주 언어 (필수)">Primary language (required)</span></div>
-              <div class="qgrid qgrid-2">
-                <div>
-                  <label for="s-language" data-en="Primary language" data-ko="주 언어">Primary language</label>
+                  <label for="s-language" data-en="Primary language (required)" data-ko="주 언어 (필수)">Primary language (required)</label>
                   <select id="s-language" name="language" required>
                     <option value="ko">Korean / 한국어</option>
                     <option value="ja">Japanese / 日本語</option>
@@ -1105,47 +1122,84 @@
                     <option value="other">Other / multilingual</option>
                   </select>
                 </div>
-              </div>
-            </div>
-
-            <div class="full qgroup">
-              <div class="qhead"><span class="qnum">4</span><span class="qname" data-en="Ownership &amp; NDA/consent constraints (optional)" data-ko="소유권 · 비밀유지/동의 제약 (선택)">Ownership &amp; NDA/consent constraints (optional)</span></div>
-              <div class="qgrid qgrid-2">
                 <div>
-                  <label for="s-rights" data-en="Ownership &amp; rights status" data-ko="소유권 · 권리 상태">Ownership &amp; rights status</label>
-                  <select id="s-rights" name="rights">
-                    <option value="own">Own work — full licensing rights</option>
-                    <option value="internal">Own work — internal approval needed</option>
-                    <option value="consent">Client / third-party consent needed</option>
-                    <option value="nda">NDA / confidentiality restrictions</option>
-                    <option value="unsure">Not sure yet</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="s-constraints" data-en="NDA / consent constraints (no names)" data-ko="비밀유지·동의 제약 (이름 제외)">NDA / consent constraints (no names)</label>
-                  <input id="s-constraints" name="constraints" type="text" maxlength="50" placeholder="e.g. Client NDA; anonymisation after sign-off" />
+                  <label for="s-email" data-en="Work email (required)" data-ko="회사 이메일 (필수)">Work email (required)</label>
+                  <input id="s-email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="name@company.co.kr" />
                 </div>
               </div>
             </div>
 
-            <div class="full divider"></div>
-            <div class="full reply-head" data-en="Reply details — used only to send your reference number (no company or client names needed)" data-ko="회신 정보 — 접수번호 안내에만 사용합니다 (회사명·고객명 불필요)">Reply details — used only to send your reference number (no company or client names needed)</div>
-            <div>
-              <label for="s-email" data-en="Work Email" data-ko="회사 이메일">Work Email</label>
-              <input id="s-email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="name@company.co.kr" />
-            </div>
-            <div>
-              <label for="s-contact" data-en="Name or initials (optional)" data-ko="성함 또는 이니셜 (선택)">Name or initials (optional)</label>
-              <input id="s-contact" name="contact" type="text" maxlength="100" autocomplete="name" placeholder="e.g. J. Kim" />
-            </div>
-            <div class="full">
-              <label for="s-organization" data-en="Organization (optional — please do not enter client names)" data-ko="기관·회사명 (선택 — 고객사명은 적지 마세요)">Organization (optional — please do not enter client names)</label>
-              <input id="s-organization" name="organization" type="text" maxlength="120" autocomplete="organization" placeholder="Organization name" />
-            </div>
-            <div class="full">
-              <label for="s-description" data-en="Anything else about the archive (optional — no files or names)" data-ko="아카이브에 대한 추가 설명 (선택 — 파일·이름 제외)">Anything else about the archive (optional — no files or names)</label>
-              <textarea id="s-description" name="description" maxlength="240" placeholder="Format, rights status, or buyer use you have in mind — no files or client names."></textarea>
-            </div>
+            <details class="full opt-details" id="s-optional">
+              <summary>
+                <span class="opt-title" data-en="Optional details (helps us screen faster)" data-ko="선택 입력 (미리 적어 주시면 검토가 빨라집니다)">Optional details (helps us screen faster)</span>
+                <span class="opt-hint" data-en="Sector, headcount, storage system, size &amp; years, rights status, contact — skip anything you do not know" data-ko="업종, 인원, 보관 시스템, 규모·연도, 권리 상태, 연락처 — 모르는 항목은 건너뛰세요">Sector, headcount, storage system, size &amp; years, rights status, contact — skip anything you do not know</span>
+              </summary>
+              <div class="opt-body">
+                <div class="full qgroup">
+                  <div class="qhead"><span class="qnum">A</span><span class="qname" data-en="Sector &amp; peak headcount (optional)" data-ko="업종·최대 인원수 (선택)">Sector &amp; peak headcount (optional)</span></div>
+                  <div class="qgrid qgrid-2">
+                    <div>
+                      <label for="s-sector" data-en="Sector (optional)" data-ko="업종 (선택)">Sector (optional)</label>
+                      <input id="s-sector" name="sector" type="text" maxlength="30" placeholder="e.g. Industrial machinery" />
+                    </div>
+                    <div>
+                      <label for="s-headcount" data-en="Peak headcount (optional)" data-ko="최대 인원수 (선택)">Peak headcount (optional)</label>
+                      <input id="s-headcount" name="headcount" type="text" maxlength="10" placeholder="e.g. 45" />
+                    </div>
+                  </div>
+                </div>
+                <div class="full qgroup">
+                  <div class="qhead"><span class="qnum">B</span><span class="qname" data-en="Storage system &amp; rough size (optional)" data-ko="보관 시스템·대략 규모 (선택)">Storage system &amp; rough size (optional)</span></div>
+                  <div class="qgrid qgrid-2">
+                    <div>
+                      <label for="s-system" data-en="Where it is stored (system, optional)" data-ko="보관 위치 (시스템, 선택)">Where it is stored (system, optional)</label>
+                      <input id="s-system" name="system" type="text" maxlength="30" placeholder="e.g. NAS, PDM, Drive" />
+                    </div>
+                    <div>
+                      <label for="s-volume" data-en="Rough size &amp; years (optional)" data-ko="대략 규모 · 연도 (선택)">Rough size &amp; years (optional)</label>
+                      <input id="s-volume" name="volume" type="text" maxlength="40" placeholder="e.g. 50 projects / 2020–2026" />
+                    </div>
+                  </div>
+                </div>
+                <div class="full qgroup">
+                  <div class="qhead"><span class="qnum">C</span><span class="qname" data-en="Ownership &amp; NDA/consent constraints (optional)" data-ko="소유권 · 비밀유지/동의 제약 (선택)">Ownership &amp; NDA/consent constraints (optional)</span></div>
+                  <div class="qgrid qgrid-2">
+                    <div>
+                      <label for="s-rights" data-en="Ownership &amp; rights status" data-ko="소유권 · 권리 상태">Ownership &amp; rights status</label>
+                      <select id="s-rights" name="rights">
+                        <option value="own">Own work — full licensing rights</option>
+                        <option value="internal">Own work — internal approval needed</option>
+                        <option value="consent">Client / third-party consent needed</option>
+                        <option value="nda">NDA / confidentiality restrictions</option>
+                        <option value="unsure">Not sure yet</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="s-constraints" data-en="NDA / consent constraints (no names)" data-ko="비밀유지·동의 제약 (이름 제외)">NDA / consent constraints (no names)</label>
+                      <input id="s-constraints" name="constraints" type="text" maxlength="50" placeholder="e.g. Client NDA; anonymisation after sign-off" />
+                    </div>
+                  </div>
+                </div>
+                <div class="full qgroup">
+                  <div class="qhead"><span class="qnum">D</span><span class="qname" data-en="Contact &amp; notes (optional)" data-ko="연락처·메모 (선택)">Contact &amp; notes (optional)</span></div>
+                  <div class="qgrid qgrid-2">
+                    <div>
+                      <label for="s-contact" data-en="Name or initials (optional)" data-ko="성함 또는 이니셜 (선택)">Name or initials (optional)</label>
+                      <input id="s-contact" name="contact" type="text" maxlength="100" autocomplete="name" placeholder="e.g. J. Kim" />
+                    </div>
+                    <div>
+                      <label for="s-organization" data-en="Organization (optional — please do not enter client names)" data-ko="기관·회사명 (선택 — 고객사명은 적지 마세요)">Organization (optional — please do not enter client names)</label>
+                      <input id="s-organization" name="organization" type="text" maxlength="120" autocomplete="organization" placeholder="Organization name" />
+                    </div>
+                    <div class="full">
+                      <label for="s-description" data-en="Anything else about the archive (optional — no files or names)" data-ko="아카이브에 대한 추가 설명 (선택 — 파일·이름 제외)">Anything else about the archive (optional — no files or names)</label>
+                      <textarea id="s-description" name="description" maxlength="240" placeholder="Format, rights status, or buyer use you have in mind — no files or client names."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
             <div class="full note-box" data-en="Do NOT send files or client names now. We only review rights eligibility and anonymisation feasibility before introducing a buyer under mutual NDA." data-ko="지금 단계에서는 파일이나 고객명을 보내지 마세요. 상호 NDA 체결 전에는 권리 보유 여부와 비식별 처리 가능성만 확인합니다.">Do NOT send files or client names now. We only review rights eligibility and anonymisation feasibility before introducing a buyer under mutual NDA.</div>
             <div class="hp-field" aria-hidden="true">
               <label for="s-website">Website</label>
@@ -1171,9 +1225,9 @@
   <footer>
     <div class="container footer-grid">
       <div>
-        <strong style="color: var(--navy);" data-en="JBRO Capital Ltd. (Business Registration No. 791-88-02174, Republic of Korea)" data-ko="제이브로캐피탈 유한책임회사 (사업자등록번호 791-88-02174)">JBRO Capital Ltd. (Business Registration No. 791-88-02174, Republic of Korea)</strong><br />
-        101-402, 39, Nonhyeon-ro 111-gil, Gangnam-gu, Seoul 06122<br />
-        Contact: <a href="mailto:jbkim@jbrocap.com" style="color: var(--navy);">jbkim@jbrocap.com</a> · Data Licensing &amp; Advisory Brokerage · <a href="../privacy-policy.html" style="color: var(--navy);">Privacy</a> · <a href="../terms.html" style="color: var(--navy);">Terms</a>
+        <strong style="color: var(--navy);" data-en="JBRO Capital Ltd. (제이브로캐피탈 유한책임회사) · Business Registration No. 791-88-02174" data-ko="JBRO Capital Ltd. (제이브로캐피탈 유한책임회사) · Business Registration No. 791-88-02174">JBRO Capital Ltd. (제이브로캐피탈 유한책임회사) · Business Registration No. 791-88-02174</strong><br />
+        101-402, 39, Nonhyeon-ro 111-gil, Gangnam-gu, Seoul 06122, Republic of Korea · <a href="mailto:jbkim@jbrocap.com" style="color: var(--navy);">jbkim@jbrocap.com</a><br />
+        Governing law: Republic of Korea · Settlement by invoice with international bank wire (T/T) · Data Licensing &amp; Advisory Brokerage · <a href="../privacy-policy.html" style="color: var(--navy);">Privacy</a> · <a href="../terms.html" style="color: var(--navy);">Terms</a>
       </div>
       <div data-en="All licensing is subject to rights verification, applicable data-protection law, and mutual NDA. Documentation and self-screen materials are not legal advice." data-ko="모든 라이선스 거래는 권리 확인, 관련 개인정보 법령 및 상호 NDA 체결을 전제로 합니다. 문서·자가점검 자료는 법률 자문이 아닙니다.">All licensing is subject to rights verification, applicable data-protection law, and mutual NDA. Documentation and self-screen materials are not legal advice.</div>
     </div>
