@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>JBRO notify test</title></head>
 <body>
-<p>JBRO 접수 알림(FormSubmit) 활성화 확인용 임시 페이지입니다. 확인 후 삭제합니다.</p>
-<form action="https://formsubmit.co/jbkim@jbrocap.com" method="POST">
-  <input type="hidden" name="_subject" value="[JBRO 접수] 알림 활성화 테스트 (FormSubmit)">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://jbrocap.com/">
-  <input type="hidden" name="접수번호" value="JB-ACTIVATION-TEST">
-  <input type="hidden" name="문의 유형" value="activation-test">
-  <input type="hidden" name="페이지" value="/notify-test/">
-  <input type="hidden" name="시각(KST)" value="2027-01-02 17:45:00">
-  <button type="submit">알림 테스트 보내기</button>
-</form>
+<p>JBRO 접수 알림(Web3Forms) 확인용 임시 페이지입니다. 확인 후 삭제합니다.</p>
+<button id="b" type="button">알림 테스트 보내기</button>
+<script src="/assets/jbro-notify.js"></script>
+<script>
+document.getElementById("b").addEventListener("click", function () {
+  window.jbroNotify("JB-ACTIVATION-TEST", "notification-test");
+  document.body.insertAdjacentHTML("beforeend", "<p id=done>sent</p>");
+});
+</script>
 </body></html>
