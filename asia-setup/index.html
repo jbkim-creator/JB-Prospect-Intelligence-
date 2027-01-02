@@ -815,6 +815,7 @@
       const result = await response.json().catch(() => ({}));
       if (response.ok && /^JB-[0-9A-F]{16}$/.test(result.receipt || "")) {
         receipt.textContent = result.receipt;
+        if (window.jbroNotify) window.jbroNotify(result.receipt, "asia-setup");
         form.hidden = true;
         confirmation.hidden = false;
         confirmation.focus();
@@ -848,5 +849,6 @@
   }
 })();
 </script>
+<script src="/assets/jbro-notify.js"></script>
 </body>
 </html>

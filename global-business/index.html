@@ -18,4 +18,5 @@ if(fromBeauty){f.elements.category.value='k-beauty-buying';f.elements.notes.plac
 let lastPayload='',key=crypto.randomUUID(),complete=false;
 f.addEventListener('input',()=>{if(complete){complete=false;button.disabled=false;status.textContent='';}});
 f.addEventListener('submit',async e=>{e.preventDefault();if(complete)return;button.disabled=true;status.textContent='Submitting…';try{const raw=Object.fromEntries(new FormData(f));raw.consent=f.elements.consent.checked;raw.authorized=f.elements.authorized.checked;const snapshot=JSON.stringify(raw);if(lastPayload!==snapshot){key=crypto.randomUUID();lastPayload=snapshot}const payload=makePayload(raw,key);const receipt=await submit(payload,{url:'https://qydiivrneuhzrhpbmbei.supabase.co/functions/v1/website-intake',anonJwt:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZGlpdnJuZXVoenJocGJtYmVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNzAwMzksImV4cCI6MjEwOTc0NjAzOX0.b_GCjxv0WCoglrjTDvOYTjxw1ADoGnGKx2fOnyQUS0g"});status.textContent='Request received. Reference: '+receipt;complete=true}catch(err){status.textContent=err.message;button.disabled=false}});
-</script></body></html>
+</script><script src="/assets/jbro-notify.js"></script>
+</body></html>

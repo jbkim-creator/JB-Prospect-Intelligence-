@@ -23,5 +23,6 @@ export async function submit(payload,{url,anonJwt,fetchImpl=fetch}) {
  if(!r.ok)throw Error(r.status===409?'Request conflict. Start a new request.':r.status===429?'Request limit reached. Try again later.':'Submission unavailable. Retry without changing your request.');
  const j=await r.json();
  if(!/^JB-[0-9A-F]{16}$/.test(j.receipt))throw Error('Invalid receipt; submission not confirmed');
+ try{if(globalThis.jbroNotify)globalThis.jbroNotify(j.receipt,'global-business')}catch(e){}
  return j.receipt;
 }

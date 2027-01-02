@@ -183,6 +183,7 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
     if (response.ok && /^JB-[0-9A-F]{16}$/.test(result.receipt)) {
       document.querySelector("#receipt").textContent = result.receipt;
+      if (window.jbroNotify) window.jbroNotify(result.receipt, "request");
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.focus();

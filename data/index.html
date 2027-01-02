@@ -1492,6 +1492,7 @@
 
           if (response.ok && RECEIPT.test(result.receipt || "")) {
             receiptEl.textContent = result.receipt;
+            if (window.jbroNotify) window.jbroNotify(result.receipt, "data-" + role);
             form.setAttribute("data-hidden", "true");
             okBox.hidden = false;
             form.reset();
@@ -1518,5 +1519,6 @@
     attachForm("buyer");
     attachForm("supplier");
   </script>
+<script src="/assets/jbro-notify.js"></script>
 </body>
 </html>

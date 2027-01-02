@@ -1439,6 +1439,7 @@
       return response.json().catch(function () { return {}; }).then(function (result) {
         if (response.ok && /^JB-[0-9A-F]{16}$/.test(result.receipt || "")) {
           receiptEl.textContent = result.receipt;
+          if (window.jbroNotify) window.jbroNotify(result.receipt, "ai-diagnostic");
           form.hidden = true;
           done.hidden = false;
           done.focus && done.setAttribute("tabindex", "-1");
@@ -1472,5 +1473,6 @@
   });
 })();
 </script>
+<script src="/assets/jbro-notify.js"></script>
 </body>
 </html>
